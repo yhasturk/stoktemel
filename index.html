@@ -294,7 +294,7 @@
         .islem-basarili { animation: yesil-flas 3s ease-out !important; }
 
         /* GÜNCELLE VE SORULDU BUTONLARI (OUTLINE) */
-        .btn-guncelle-tam { width: 100%; height: 100%; min-height: 72px; background: transparent; color: var(--accent-cyan); border: 1.5px solid var(--accent-cyan); padding: 0 2px; font-size: 11px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.2s; letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.3; }
+       .btn-guncelle-tam { width: 100%; height: 100%; min-height: 72px; background: transparent; color: var(--accent-cyan); border: 1.5px solid var(--accent-cyan); padding: 4px 2px; font-size: 12px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.2s; letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.25; gap: 5px; }
         .btn-guncelle-tam:disabled { opacity: 0.5; cursor: not-allowed; transform: none; background: transparent; border-color: var(--border-color); color: var(--text-muted); box-shadow: none; }
         .btn-guncelle-pasif { background: transparent; border: 1.5px solid var(--border-color); color: var(--text-muted); cursor: not-allowed; box-shadow: none; font-size: 10px;}
 
@@ -473,7 +473,7 @@
             .stok-baslik-konteyner { padding-bottom: 6px !important; margin-bottom: 4px !important; }
             .btn-ikon { width: 26px; height: 26px; padding: 4px; }
             .mobil-guncelle-btn-kutu { display: flex; flex-direction: row-reverse; width: 100%; margin-top: 2px; gap: 6px; }
-            .mobil-guncelle-btn-kutu .btn-guncelle-tam { flex: 2; height: 42px; min-height: unset; font-size: 11px; line-height: 1.25; }
+            .mobil-guncelle-btn-kutu .btn-guncelle-tam { flex: 2; height: 42px; min-height: unset; font-size: 11px; line-height: 1.2; gap: 2px; padding: 2px 4px; }
             .mobil-guncelle-btn-kutu .btn-soruldu { flex: 1; height: 42px; min-height: unset; font-size: 11px; flex-direction: row; gap: 4px;}
             .soran-ayrac { display: inline; }
             .soran-ayrac::before { content: " - "; }
@@ -566,6 +566,23 @@
             const h = String(date.getHours()).padStart(2, '0');
             const min = String(date.getMinutes()).padStart(2, '0');
             return `${d}.${m}.${y} / ${h}:${min}`;
+        }
+
+        function tarihFormatlaAkilli(tarihStr) {
+            if (!tarihStr) return '';
+            const parcalar = tarihStr.split(' / ');
+            const tarihKismi = parcalar[0].trim();
+            const saatKismi = parcalar[1] ? ' / ' + parcalar[1].trim() : '';
+
+            const bugun = new Date();
+            const dun = new Date();
+            dun.setDate(bugun.getDate() - 1);
+
+            const fmt = (dt) => String(dt.getDate()).padStart(2, '0') + '.' + String(dt.getMonth() + 1).padStart(2, '0') + '.' + dt.getFullYear();
+
+            if (tarihKismi === fmt(bugun)) return `BUGÜN${saatKismi}`;
+            if (tarihKismi === fmt(dun)) return `DÜN${saatKismi}`;
+            return tarihStr;
         }
 
         function getKategoriStil(kategoriAdi) {
@@ -847,10 +864,12 @@
                 const elTop = document.getElementById(`toplam_${id}`);
                 if (elTop && elTop.getAttribute('data-orj') !== top.toString()) { elTop.classList.remove('islem-basarili'); void elTop.offsetWidth; elTop.classList.add('islem-basarili'); elTop.setAttribute('data-orj', top.toString()); }
 
+                const gTarihAkilli = tarihFormatlaAkilli(yeniTarih);
+                
                 const btnM = document.getElementById(`btn_guncelle_masaustu_${id}`);
                 const btnMob = document.getElementById(`btn_guncelle_mobil_${id}`);
-                if (btnM) btnM.innerHTML = `GÜNCELLE<span style="font-size:9.5px; font-weight:500; white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">${yeniTarih}</span><span style="font-size:9.5px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${guncelleyenAd}</span>`;
-                if (btnMob) btnMob.innerHTML = `GÜNCELLE<span style="font-size:9px; font-weight:500; white-space:nowrap; letter-spacing:-0.3px; font-family:'Inter',sans-serif;">${yeniTarih} - ${guncelleyenAd}</span>`;
+                if (btnM) btnM.innerHTML = `GÜNCELLE<span style="font-size:10.5px; font-weight:600; color:var(--accent-yellow); white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">Son: ${gTarihAkilli}</span><span style="font-size:10.5px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${guncelleyenAd}</span>`;
+                if (btnMob) btnMob.innerHTML = `GÜNCELLE<span style="font-size:9px; font-weight:500; white-space:nowrap; letter-spacing:-0.3px; font-family:'Inter',sans-serif;"><span style="color:var(--accent-yellow); font-weight:600;">En son: ${gTarihAkilli}</span> - ${guncelleyenAd}</span>`;
                 
                 btnElement.classList.remove('islem-basarili-buton'); void btnElement.offsetWidth; btnElement.classList.add('islem-basarili-buton');
                 setTimeout(() => btnElement.disabled = false, 5000);
@@ -1157,12 +1176,14 @@
                 const katBilgi = getKategoriStil(kBuyuk); const kHTML = `${katBilgi.ikon} <span>${kBuyuk || '-'}</span>`;
                 const dDurum = aktifRol !== 'duzenleyici' ? 'disabled' : ''; const rAttr = aktifRol !== 'duzenleyici' ? 'readonly' : '';
                
-                const gTarih = m.guncelleme_tarihi || '';
+                const gTarih = tarihFormatlaAkilli(m.guncelleme_tarihi || '');
                 const gKisi = m.guncelleyen_kisi || '';
-                let tHTML_M = gTarih ? `<span style="font-size:9.5px; font-weight:500; white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">${gTarih}</span>` : '';
-                if (gKisi) tHTML_M += `<span style="font-size:9.5px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${gKisi}</span>`;
-                let mobAlt = [gTarih, gKisi].filter(Boolean).join(' - ');
-                let tHTML_Mob = mobAlt ? `<span style="font-size:9px; font-weight:500; white-space:nowrap; letter-spacing:-0.3px; font-family:'Inter',sans-serif;">${mobAlt}</span>` : '';
+                let tHTML_M = gTarih ? `<span style="font-size:10.5px; font-weight:600; color:var(--accent-yellow); white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">Son: ${gTarih}</span>` : '';
+                if (gKisi) tHTML_M += `<span style="font-size:10.5px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${gKisi}</span>`;
+                let mobParcalar = [];
+                if (gTarih) mobParcalar.push(`<span style="color:var(--accent-yellow); font-weight:600;">En son: ${gTarih}</span>`);
+                if (gKisi) mobParcalar.push(gKisi);
+                let tHTML_Mob = mobParcalar.length > 0 ? `<span style="font-size:9px; font-weight:500; white-space:nowrap; letter-spacing:-0.3px; font-family:'Inter',sans-serif;">${mobParcalar.join(' - ')}</span>` : '';
                 
                 const bGM = aktifRol === 'duzenleyici' ? `<button id="btn_guncelle_masaustu_${m.id}" class="btn-guncelle-tam" onclick="inlineGuncelle('${m.id}', '${m._tablo}', '${oKod}', '${fMar}', '${kBuyuk}', this)">GÜNCELLE${tHTML_M}</button>` : `<button class="btn-guncelle-tam btn-guncelle-pasif" disabled>İZLEME</button>`;
                 const bGMob = aktifRol === 'duzenleyici' ? `<button id="btn_guncelle_mobil_${m.id}" class="btn-guncelle-tam" onclick="inlineGuncelle('${m.id}', '${m._tablo}', '${oKod}', '${fMar}', '${kBuyuk}', this)">GÜNCELLE${tHTML_Mob}</button>` : `<button class="btn-guncelle-tam btn-guncelle-pasif" disabled>İZLEME</button>`;
