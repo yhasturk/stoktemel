@@ -1230,7 +1230,7 @@
 
         async function gYeniVeri(kat, mar, kod, e, a, k, r, raf, hTablo) {
             const btn = document.getElementById('btnModalKaydet'); if(btn) { btn.disabled = true; btn.innerHTML = 'Kaydediliyor...'; }
-            const top = e + a + k; const t = gununTarihiGGAA(); const top = e + a + k; const t = gununTarihiGGAA(); let p = { kategori: kat, marka: mar, kod, ikinci_el: e, arizali: r, toplam: top, raf_no: raf, guncelleme_tarihi: t, guncelleyen_kisi: kullaniciAdiGetir(aktifKullaniciEmail) };
+            const top = e + a + k; const t = gununTarihiGGAA(); let p = { kategori: kat, marka: mar, kod, ikinci_el: e, arizali: r, toplam: top, raf_no: raf, guncelleme_tarihi: t, guncelleyen_kisi: kullaniciAdiGetir(aktifKullaniciEmail) };
             if (hTablo === 'alt_kat') { p.testli = a; p.kutulu = k; } else { p.acik_kutu = a; p.kapali_kutu = k; }
             const { error } = await sbClient.from(hTablo).insert([p]);
             if (!error) { 
