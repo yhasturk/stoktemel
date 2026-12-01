@@ -33,7 +33,7 @@
             --accent-orange: #f59e0b; 
             --accent-red: #ef4444;    
             --accent-purple: #8b5cf6; 
-            --accent-yellow: #fbbf24;
+            --accent-yellow: #fde047;
             --bg-header: rgba(24, 24, 27, 0.85);
             --bg-karsilama: rgba(39, 39, 42, 0.5);
             --bg-ozet-satir: rgba(24, 24, 27, 0.5);
@@ -187,10 +187,10 @@
         .baslik-alt { color: var(--accent-cyan); font-weight: 500; letter-spacing: 1px; }
      
         @keyframes versiyon-nefes {
-            0%, 100% { opacity: 0.6; text-shadow: 0 0 0px rgba(249, 115, 22, 0); }
-            50% { opacity: 1; text-shadow: 0 0 8px rgba(249, 115, 22, 0.55); }
+            0%, 100% { opacity: 0.55; text-shadow: 0 0 0px rgba(253, 224, 71, 0); }
+            50% { opacity: 1; text-shadow: 0 0 10px rgba(253, 224, 71, 0.75); }
         }
-        .versiyon-etiket { font-size: 12px; font-weight: 800; color: var(--accent-green); margin-left: 6px; letter-spacing: 0.5px; vertical-align: middle; animation: versiyon-nefes 2.5s ease-in-out infinite; }
+        .versiyon-etiket { font-size: 12px; font-weight: 800; color: var(--accent-yellow); margin-left: 6px; letter-spacing: 0.5px; vertical-align: middle; animation: versiyon-nefes 2.5s ease-in-out infinite; }
 
         .header { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; position: relative; z-index: 10;}
         .header button { position: relative; z-index: 10; }
@@ -652,7 +652,7 @@
     <div id="anaUygulama">
         <div class="sabit-ust-alan">
             <div class="container ust-bosluklu-container">
-                <h1 class="ana-baslik"><span class="baslik-ana-metin">TEMEL OTOMASYON</span><span class="baslik-ayrac"> | </span><span class="baslik-alt">STOK YÖNETİMİ<span id="versiyonEtiket" class="versiyon-etiket"></span></span></h1>
+                <h1 class="ana-baslik"><span class="baslik-ana-metin">TEMEL OTOMASYON</span><span class="baslik-ayrac"> | </span><span class="baslik-alt">STOK YÖNETİMİ</span><span id="versiyonEtiket" class="versiyon-etiket"></span></h1>
 
                 <div class="header">
                     <input type="text" id="aramaKutusu" placeholder="Malzeme Kodu Ara..." oninput="stokGetir()">
