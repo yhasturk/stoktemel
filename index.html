@@ -447,8 +447,6 @@
             .ana-baslik { margin-top: 20px !important; font-size: 24px; margin-bottom: 12px; text-align: center; width: 100%; display: block;}
             .baslik-ayrac, .baslik-alt { display: none !important; }
 
-            .versiyon-etiket { display: none !important; }
-
             .sabit-ust-alan { border-bottom: none !important; box-shadow: none !important; }
             .stok-satir { padding: 8px 6px !important; gap: 6px; border-radius: 10px; }
             .container { padding: 0 6px !important; }
@@ -654,7 +652,7 @@
     <div id="anaUygulama">
         <div class="sabit-ust-alan">
             <div class="container ust-bosluklu-container">
-                <h1 class="ana-baslik"><span class="baslik-ana-metin">TEMEL OTOMASYON</span><span class="baslik-ayrac"> | </span><span class="baslik-alt">STOK YÖNETİMİ</span><span id="versiyonEtiket" class="versiyon-etiket"></span></h1>
+                <h1 class="ana-baslik"><span class="baslik-ana-metin">TEMEL OTOMASYON</span><span class="baslik-ayrac"> | </span><span class="baslik-alt">STOK YÖNETİMİ</span></h1>
 
                 <div class="header">
                     <input type="text" id="aramaKutusu" placeholder="Malzeme Kodu Ara..." oninput="stokGetir()">
@@ -1027,7 +1025,7 @@
             liste.innerHTML = `
                 <div class="karsilama-kutu">
                     <span class="buyutec-simge">🔍</span>
-                    <strong class="sistem-hazir-metin">Sistem hazır.</strong>
+                    <strong class="sistem-hazir-metin">Sistem hazır. <span id="versiyonEtiket" class="versiyon-etiket">${window.aktifVersiyon || ''}</span></strong>
                     <span style="display:inline-block; margin-bottom: 25px;">Malzeme kodu yazın veya filtreleri seçin.</span>
                     <div id="istatistikAlani" style="margin-bottom: 10px; font-weight: bold; color: var(--accent-cyan);">İstatistikler Hesaplanıyor...</div>
                     <div id="ozetGridAlani"></div>
@@ -1384,8 +1382,11 @@
             .then(r => r.text())
             .then(txt => {
                 const eslesme = txt.match(/stok-temel-(v[\d.]+)/);
-                const el = document.getElementById('versiyonEtiket');
-                if (eslesme && el) el.innerText = `(${eslesme[1]})`;
+                if (eslesme) {
+                    window.aktifVersiyon = `(${eslesme[1]})`;
+                    const el = document.getElementById('versiyonEtiket');
+                    if (el) el.innerText = window.aktifVersiyon;
+                }
             })
             .catch(() => {});
         }
