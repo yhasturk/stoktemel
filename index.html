@@ -473,8 +473,8 @@
             .stok-baslik-konteyner { padding-bottom: 6px !important; margin-bottom: 4px !important; }
             .btn-ikon { width: 26px; height: 26px; padding: 4px; }
             .mobil-guncelle-btn-kutu { display: flex; flex-direction: row-reverse; width: 100%; margin-top: 2px; gap: 6px; }
-            .mobil-guncelle-btn-kutu .btn-guncelle-tam { flex: 1; height: 38px; min-height: unset; font-size: 12px; }
-            .mobil-guncelle-btn-kutu .btn-soruldu { flex: 1; height: 38px; min-height: unset; font-size: 12px; flex-direction: row; gap: 4px;}
+            .mobil-guncelle-btn-kutu .btn-guncelle-tam { flex: 2; height: 42px; min-height: unset; font-size: 11px; line-height: 1.25; }
+            .mobil-guncelle-btn-kutu .btn-soruldu { flex: 1; height: 42px; min-height: unset; font-size: 11px; flex-direction: row; gap: 4px;}
             .soran-ayrac { display: inline; }
             .soran-ayrac::before { content: " - "; }
             .stok-sayilar { grid-template-columns: repeat(6, 1fr) !important; gap: 3px !important; margin-bottom: 2px;}
@@ -563,7 +563,9 @@
             const d = String(date.getDate()).padStart(2, '0');
             const m = String(date.getMonth() + 1).padStart(2, '0');
             const y = date.getFullYear();
-            return d + '.' + m + '.' + y;
+            const h = String(date.getHours()).padStart(2, '0');
+            const min = String(date.getMinutes()).padStart(2, '0');
+            return `${d}.${m}.${y} / ${h}:${min}`;
         }
 
         function getKategoriStil(kategoriAdi) {
@@ -828,10 +830,9 @@
             if (degisimler.length > 0) { logMetni += `<br>` + degisimler.join(' | ') + rafMetni; } 
             else if (raf !== raf_eski) { logMetni += rafMetni; }
             
-            let payload = { ikinci_el: e, arizali: r, toplam: top, raf_no: raf };
-            let stokDegistiMi = (e !== e_eski || a !== a_eski || k !== k_eski);
             let yeniTarih = gununTarihiGGAA();
-            if (stokDegistiMi) payload.guncelleme_tarihi = yeniTarih;
+            let guncelleyenAd = kullaniciAdiGetir(aktifKullaniciEmail);
+            let payload = { ikinci_el: e, arizali: r, toplam: top, raf_no: raf, guncelleme_tarihi: yeniTarih, guncelleyen_kisi: guncelleyenAd };
 
             if (tablo === 'alt_kat') { payload.testli = a; payload.kutulu = k; } else { payload.acik_kutu = a; payload.kapali_kutu = k; }
 
@@ -846,11 +847,11 @@
                 const elTop = document.getElementById(`toplam_${id}`);
                 if (elTop && elTop.getAttribute('data-orj') !== top.toString()) { elTop.classList.remove('islem-basarili'); void elTop.offsetWidth; elTop.classList.add('islem-basarili'); elTop.setAttribute('data-orj', top.toString()); }
 
-                if (stokDegistiMi) {
-                    const btnM = document.getElementById(`btn_guncelle_masaustu_${id}`); const btnMob = document.getElementById(`btn_guncelle_mobil_${id}`);
-                    const tHTML = `<br><span style="font-size:10px; font-weight:500; white-space:nowrap; letter-spacing:-0.2px;">(En son: ${yeniTarih})</span>`;
-                    if (btnM) btnM.innerHTML = `GÜNCELLE${tHTML}`; if (btnMob) btnMob.innerHTML = `GÜNCELLE${tHTML}`;
-                }
+                const btnM = document.getElementById(`btn_guncelle_masaustu_${id}`);
+                const btnMob = document.getElementById(`btn_guncelle_mobil_${id}`);
+                if (btnM) btnM.innerHTML = `GÜNCELLE<span style="font-size:9.5px; font-weight:500; white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">${yeniTarih}</span><span style="font-size:9.5px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${guncelleyenAd}</span>`;
+                if (btnMob) btnMob.innerHTML = `GÜNCELLE<span style="font-size:9px; font-weight:500; white-space:nowrap; letter-spacing:-0.3px; font-family:'Inter',sans-serif;">${yeniTarih} - ${guncelleyenAd}</span>`;
+                
                 btnElement.classList.remove('islem-basarili-buton'); void btnElement.offsetWidth; btnElement.classList.add('islem-basarili-buton');
                 setTimeout(() => btnElement.disabled = false, 5000);
             } else { toastGoster("Hata: " + error.message, "hata"); btnElement.disabled = false; }
@@ -1155,10 +1156,16 @@
                 const aBaslik = isA ? "TESTLİ" : "A.KUTU"; const kBaslik = isA ? "KUTULU" : "K.KUTU"; const rBaslik = isK ? "KASA" : "RAF";
                 const katBilgi = getKategoriStil(kBuyuk); const kHTML = `${katBilgi.ikon} <span>${kBuyuk || '-'}</span>`;
                 const dDurum = aktifRol !== 'duzenleyici' ? 'disabled' : ''; const rAttr = aktifRol !== 'duzenleyici' ? 'readonly' : '';
-                let tHTML = m.guncelleme_tarihi ? `<br><span style="font-size:10px; font-weight:500; white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">(En son: ${m.guncelleme_tarihi})</span>` : "";
+               
+                const gTarih = m.guncelleme_tarihi || '';
+                const gKisi = m.guncelleyen_kisi || '';
+                let tHTML_M = gTarih ? `<span style="font-size:9.5px; font-weight:500; white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">${gTarih}</span>` : '';
+                if (gKisi) tHTML_M += `<span style="font-size:9.5px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${gKisi}</span>`;
+                let mobAlt = [gTarih, gKisi].filter(Boolean).join(' - ');
+                let tHTML_Mob = mobAlt ? `<span style="font-size:9px; font-weight:500; white-space:nowrap; letter-spacing:-0.3px; font-family:'Inter',sans-serif;">${mobAlt}</span>` : '';
                 
-                const bGM = aktifRol === 'duzenleyici' ? `<button id="btn_guncelle_masaustu_${m.id}" class="btn-guncelle-tam" onclick="inlineGuncelle('${m.id}', '${m._tablo}', '${oKod}', '${fMar}', '${kBuyuk}', this)">GÜNCELLE${tHTML}</button>` : `<button class="btn-guncelle-tam btn-guncelle-pasif" disabled>İZLEME</button>`;
-                const bGMob = aktifRol === 'duzenleyici' ? `<button id="btn_guncelle_mobil_${m.id}" class="btn-guncelle-tam" onclick="inlineGuncelle('${m.id}', '${m._tablo}', '${oKod}', '${fMar}', '${kBuyuk}', this)">GÜNCELLE${tHTML}</button>` : `<button class="btn-guncelle-tam btn-guncelle-pasif" disabled>İZLEME</button>`;
+                const bGM = aktifRol === 'duzenleyici' ? `<button id="btn_guncelle_masaustu_${m.id}" class="btn-guncelle-tam" onclick="inlineGuncelle('${m.id}', '${m._tablo}', '${oKod}', '${fMar}', '${kBuyuk}', this)">GÜNCELLE${tHTML_M}</button>` : `<button class="btn-guncelle-tam btn-guncelle-pasif" disabled>İZLEME</button>`;
+                const bGMob = aktifRol === 'duzenleyici' ? `<button id="btn_guncelle_mobil_${m.id}" class="btn-guncelle-tam" onclick="inlineGuncelle('${m.id}', '${m._tablo}', '${oKod}', '${fMar}', '${kBuyuk}', this)">GÜNCELLE${tHTML_Mob}</button>` : `<button class="btn-guncelle-tam btn-guncelle-pasif" disabled>İZLEME</button>`;
 
                 let mBut = "", mobBut = "";
                 if (aktifRol === 'duzenleyici') {
@@ -1223,7 +1230,7 @@
 
         async function gYeniVeri(kat, mar, kod, e, a, k, r, raf, hTablo) {
             const btn = document.getElementById('btnModalKaydet'); if(btn) { btn.disabled = true; btn.innerHTML = 'Kaydediliyor...'; }
-            const top = e + a + k; const t = gununTarihiGGAA(); let p = { kategori: kat, marka: mar, kod, ikinci_el: e, arizali: r, toplam: top, raf_no: raf, guncelleme_tarihi: t };
+            const top = e + a + k; const t = gununTarihiGGAA(); const top = e + a + k; const t = gununTarihiGGAA(); let p = { kategori: kat, marka: mar, kod, ikinci_el: e, arizali: r, toplam: top, raf_no: raf, guncelleme_tarihi: t, guncelleyen_kisi: kullaniciAdiGetir(aktifKullaniciEmail) };
             if (hTablo === 'alt_kat') { p.testli = a; p.kutulu = k; } else { p.acik_kutu = a; p.kapali_kutu = k; }
             const { error } = await sbClient.from(hTablo).insert([p]);
             if (!error) { 
