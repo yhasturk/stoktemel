@@ -1297,6 +1297,15 @@
                 if (!k || ['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('alt_kat').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'alt_kat')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
                 
                 if (aD.length === 0) { btn.disabled = false; alert("Kayıt bulunamadı!"); return; }
+
+                    aD.sort((a, b) => {
+                        let katSira = temizKarakter(a.kategori || '').localeCompare(temizKarakter(b.kategori || ''), 'tr');
+                        if (katSira !== 0) return katSira;
+                        let marSira = temizKarakter(a.marka || '').localeCompare(temizKarakter(b.marka || ''), 'tr');
+                        if (marSira !== 0) return marSira;
+                        return (a.kod || '').toLocaleUpperCase('tr-TR').localeCompare((b.kod || '').toLocaleUpperCase('tr-TR'), 'tr');
+                    });
+                
                 try {
                     const wb = new ExcelJS.Workbook(); const ws = wb.addWorksheet('Stok_Listesi', { views: [{ state: 'frozen', ySplit: 1 }] });
                     ws.columns = [ { header: 'KATEGORİ', key: 'kategori', width: 16 }, { header: 'MARKA', key: 'marka', width: 20 }, { header: 'MALZEME KODU', key: 'kod', width: 45 }, { header: 'İKİNCİ EL', key: 'ikinci_el', width: 16 }, { header: 'AÇIK KUTU / TESTLİ', key: 'acik_testli', width: 20 }, { header: 'KAPALI KUTU / KUTULU', key: 'kapali_kutulu', width: 22 }, { header: 'ARIZALI', key: 'arizali', width: 16 }, { header: 'TOPLAM', key: 'toplam', width: 16 }, { header: 'RAF / KASA NO', key: 'raf_no', width: 18 } ];
