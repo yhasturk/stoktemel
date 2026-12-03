@@ -1,5 +1,5 @@
 // Her yeni güncellemede sadece bu sürüm numarasını artırın (Örn: v2 -> v3 -> v4)
-const CACHE_NAME = 'stok-temel-v4.00';
+const CACHE_NAME = 'stok-temel-v4.01';
 
 const TEMEL_DOSYALAR = [
     './',
