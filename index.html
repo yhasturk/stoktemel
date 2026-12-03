@@ -9,7 +9,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     
-    <!-- PWA UYGULAMA KİMLİK KARTLARI (YENİ EKLENDİ) -->
+    <!-- PWA UYGULAMA KİMLİK KARTLARI -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#18181b">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e293b'/%3E%3Ctext x='50' y='65' font-size='50' font-family='Arial' font-weight='bold' fill='%2306b6d4' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
@@ -40,14 +40,12 @@
             --bg-modal: rgba(39, 39, 42, 0.95);
             --bg-dropdown: rgba(24, 24, 27, 0.95);
             --bg-toast: rgba(39, 39, 42, 0.95);
-            
-            /* Dinamik İstatistik & Başlık Renkleri */
             --theme-stat-1: var(--accent-green);
             --theme-stat-2: var(--accent-cyan);
             --theme-ozet-baslik: var(--accent-cyan);
         }
 
-        /* 2) SNOW TEMA (Tok ve Mat Gümüş/Gri) */
+        /* 2) SNOW TEMA */
         body.theme-snow {
             --bg-dark: #e2e8f0; 
             --bg-card: #f8fafc;       
@@ -60,13 +58,12 @@
             --bg-modal: rgba(248, 250, 252, 0.95);
             --bg-dropdown: rgba(255, 255, 255, 0.95);
             --bg-toast: rgba(255, 255, 255, 0.95);
-            
             --theme-stat-1: #059669;
             --theme-stat-2: #0284c7;
             --theme-ozet-baslik: #0284c7;
         }
         
-        /* 3) NAVY TEMA (Belirgin Çelik / Okyanus Mavisi) */
+        /* 3) NAVY TEMA */
         body.theme-navy {
             --bg-dark: #172535;       
             --bg-card: #223449;       
@@ -77,13 +74,12 @@
             --bg-modal: rgba(34, 52, 73, 0.95);
             --bg-dropdown: rgba(23, 37, 53, 0.95);
             --bg-toast: rgba(34, 52, 73, 0.95);
-            
             --theme-stat-1: #38bdf8; 
             --theme-stat-2: #818cf8; 
             --theme-ozet-baslik: #38bdf8;
         }
 
-        /* 4) MOSS TEMA (Daha Canlı Orman Yeşili) */
+        /* 4) MOSS TEMA */
         body.theme-moss {
             --bg-dark: #1b2e20;       
             --bg-card: #26422d;       
@@ -94,13 +90,12 @@
             --bg-modal: rgba(38, 66, 45, 0.95);
             --bg-dropdown: rgba(27, 46, 32, 0.95);
             --bg-toast: rgba(38, 66, 45, 0.95);
-            
             --theme-stat-1: #4ade80; 
             --theme-stat-2: #a3e635; 
             --theme-ozet-baslik: #4ade80;
         }
 
-        /* 5) WOOD TEMA (Mat Ahşap/Toprak Kahvesi) */
+        /* 5) WOOD TEMA */
         body.theme-wood {
             --bg-dark: #2c1e16;       
             --bg-card: #3d2a1f;       
@@ -111,7 +106,6 @@
             --bg-modal: rgba(61, 42, 31, 0.95);
             --bg-dropdown: rgba(44, 30, 22, 0.95);
             --bg-toast: rgba(61, 42, 31, 0.95);
-            
             --theme-stat-1: #fb923c; 
             --theme-stat-2: #facc15; 
             --theme-ozet-baslik: #fb923c;
@@ -155,7 +149,6 @@
         .auth-kutu input { width: 100%; margin-bottom: 15px; padding: 14px; background-color: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; font-size: 14px; outline: none; transition: all 0.3s ease; }
         .auth-kutu input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
         
-        /* GİRİŞ BUTONLARI */
         .btn-auth { width: 100%; padding: 14px; background: transparent; border: 1.5px solid var(--accent-cyan); color: var(--accent-cyan); border-radius: 10px; font-weight: 700; cursor: pointer; margin-bottom: 12px; transition: all 0.2s; }
         .btn-kayitol { border: 1.5px dashed var(--accent-cyan); }
         
@@ -169,9 +162,7 @@
 
         .ana-baslik { font-family: 'Montserrat', sans-serif; text-align: center; margin: 0 auto 15px auto; font-size: 26px; letter-spacing: 0.5px; font-weight: 900; width: 100%; color: var(--text-main); }
         
-        /* BAŞLIK ANİMASYONU (Kelebek Etkisi) */
         @keyframes header-soft-akis { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
-        
         .baslik-ana-metin {
             background: linear-gradient(to right, var(--text-main) 15%, var(--theme-stat-1) 40%, var(--text-main) 60%, var(--theme-stat-2) 85%, var(--text-main) 100%);
             background-size: 200% auto;
@@ -207,7 +198,6 @@
         .arama-flas-efekt { animation: arama-sari-flas 2s ease-out !important; }
         
         .buton-grup { display: flex; gap: 6px; flex: 1.5; min-width: 280px;}
-        
         .buton-grup button { 
             flex: 1; height: 42px; padding: 0 4px; 
             border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 12.5px; 
@@ -236,7 +226,7 @@
         .masaustu-gizle { display: none !important; }
         .mobil-gizle { display: flex; }
 
-        .stok-satir { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; width: 100%; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); }
+        .stok-satir { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; width: 100%; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); }
         @media (hover: hover) and (min-width: 651px) { .stok-satir:hover { transform: translateY(-3px); border-color: var(--text-muted); box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.5); } }
         
         .kasa-satir { background: linear-gradient(145deg, #2a1508 0%, #1a0d05 100%) !important; border: 1px solid #c2410c !important; box-shadow: 0 4px 15px rgba(194, 65, 12, 0.15) !important; }
@@ -271,34 +261,34 @@
         .bilgi-sag { text-align: right; }
         .mobil-gorunum { display: none !important; }
         
-        .stok-sayilar { display: grid; grid-template-columns: 1.4fr repeat(6, 1fr) 1.4fr; gap: 10px; width: 100%; }
-        .sayi-blogu { display: flex; flex-direction: column; align-items: center; width: 100%; }
-        .stok-buton-alani { display: flex; flex-direction: column; width: 100%; height: 100%; justify-content: flex-end; }
+        /* MASAÜSTÜ 7 HÜCRE + 2 BUTON DÜZENİ */
+        .stok-sayilar { display: grid; grid-template-columns: 1.25fr repeat(7, 1fr) 1.35fr; gap: 6px; width: 100%; }
+        .sayi-blogu { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; }
+        .stok-buton-alani { display: flex; flex-direction: column; width: 100%; height: 100%; justify-content: flex-end; min-width: 0; }
         
-        .kutu-baslik { font-size: 11px; color: var(--text-muted); text-align: center; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;}
+        .kutu-baslik { font-size: 10.5px; color: var(--text-muted); text-align: center; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap;}
         
         input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type="number"] { -moz-appearance: textfield; }
 
-        .kutu-input { width: 100%; height: 38px; background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); text-align: center; border-radius: 8px; font-weight: 800; font-size: 16px; outline: none; transition: all 0.3s; }
+        .kutu-input { width: 100%; height: 36px; background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); text-align: center; border-radius: 8px; font-weight: 800; font-size: 15px; outline: none; transition: all 0.3s; padding: 0 2px; }
         .kutu-input:focus:not([readonly]) { border-color: var(--accent-cyan); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
         .kutu-input:disabled { opacity: 0.6; cursor: not-allowed; }
-        .kutu-input-raf { color: var(--accent-cyan); font-size: 14px; text-transform: uppercase; }
+        .kutu-input-raf { color: var(--accent-cyan); font-size: 13px; text-transform: uppercase; }
 
-        .buton-satiri { display: flex; gap: 4px; margin-top: 6px; width: 100%; }
-        .kutu-btn { flex: 1; height: 28px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 900; font-size: 16px; border-radius: 6px; cursor: pointer; display:flex; align-items:center; justify-content:center; transition: background 0.2s; }
+        .buton-satiri { display: flex; gap: 3px; margin-top: 5px; width: 100%; }
+        .kutu-btn { flex: 1; height: 26px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 900; font-size: 15px; border-radius: 6px; cursor: pointer; display:flex; align-items:center; justify-content:center; transition: background 0.2s; padding: 0; }
         .kutu-btn:hover:not(:disabled) { background: var(--border-color); color: var(--accent-cyan); border-color: var(--accent-cyan); }
         .kutu-btn:disabled { opacity: 0.3; cursor: not-allowed; background: transparent; border-color: var(--border-color); color: var(--text-muted); }
         
         @keyframes yesil-flas { 0%, 100% { box-shadow: 0 0 0px rgba(16, 185, 129, 0); background-color: transparent; border-color: var(--border-color); } 10%, 30%, 50% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.9); background-color: var(--accent-green); border-color: var(--accent-green); color: #fff; } 20%, 40%, 60% { box-shadow: 0 0 0px rgba(16, 185, 129, 0); background-color: transparent; border-color: var(--border-color); } }
         .islem-basarili { animation: yesil-flas 3s ease-out !important; }
 
-        /* GÜNCELLE VE SORULDU BUTONLARI (OUTLINE) */
-       .btn-guncelle-tam { width: 100%; height: 100%; min-height: 72px; background: transparent; color: var(--accent-cyan); border: 1.5px solid var(--accent-cyan); padding: 4px 2px; font-size: 12px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.2s; letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.25; gap: 5px; }
+        .btn-guncelle-tam { width: 100%; height: 100%; min-height: 67px; background: transparent; color: var(--accent-cyan); border: 1.5px solid var(--accent-cyan); padding: 4px 2px; font-size: 11.5px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.25; gap: 4px; }
         .btn-guncelle-tam:disabled { opacity: 0.5; cursor: not-allowed; transform: none; background: transparent; border-color: var(--border-color); color: var(--text-muted); box-shadow: none; }
         .btn-guncelle-pasif { background: transparent; border: 1.5px solid var(--border-color); color: var(--text-muted); cursor: not-allowed; box-shadow: none; font-size: 10px;}
 
-        .btn-soruldu { width: 100%; height: 100%; min-height: 72px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border-color); padding: 0 2px; font-size: 11px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.2; word-break: break-all; }
+        .btn-soruldu { width: 100%; height: 100%; min-height: 67px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border-color); padding: 0 2px; font-size: 11px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.2; word-break: break-all; }
         .btn-soruldu:disabled { cursor: default; opacity: 0.7; }
         .soran-ayrac { display: block; }
 
@@ -338,34 +328,31 @@
         #wrapper-kategoriFiltre .custom-select-options, #wrapper-logKategoriSecici .custom-select-options, #wrapper-inputKategori .custom-select-options, #wrapper-logAramaKriteri .custom-select-options, #wrapper-logKullaniciSecici .custom-select-options, #wrapper-inputMarka .custom-select-options, #wrapper-logMarkaSecici .custom-select-options, #wrapper-markaFiltre .custom-select-options, #wrapper-duzenleKategori .custom-select-options, #wrapper-duzenleMarka .custom-select-options { width: 100%; left: 0; right: auto; } 
 
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.85); justify-content: center; align-items: center; z-index: 2000; }
-        .modal-content { background: var(--bg-modal); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 30px; border-radius: 16px; width: 90%; max-width: 440px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); margin: 0 auto; }
-        .modal-content h3 { margin-top: 0; color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 25px; font-size: 18px; text-align: center; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;}
+        .modal-content { background: var(--bg-modal); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 30px; border-radius: 16px; width: 90%; max-width: 440px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); margin: 0 auto; max-height: 92vh; overflow-y: auto; }
+        .modal-content h3 { margin-top: 0; color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 22px; font-size: 18px; text-align: center; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;}
 
         #CustomModal .modal-content { max-width: 380px; text-align: center; }
         #CustomModalMesaj { font-size: 15px; line-height: 1.6; color: var(--text-main); margin-bottom: 30px; }
         
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
         .form-grid-tam { grid-column: span 2; }
-        .form-group label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--text-muted); font-weight: 600; transition: color 0.3s; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 12.5px; color: var(--text-muted); font-weight: 600; transition: color 0.3s; }
         .label-kasa-vurgu { color: var(--accent-orange) !important; font-weight: 800 !important; }
         .modal-content input[type="text"]:not(.custom-select-input) { width: 100%; padding: 12px; background-color: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; font-size: 14px; outline: none; transition: all 0.2s ease; text-transform: uppercase; }
         .modal-content input[type="text"]:not(.custom-select-input):focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
 
-        .sayi-input-grup { display: flex; align-items: center; background-color: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; transition: all 0.2s ease; }
+        .sayi-input-grup { display: flex; align-items: center; background-color: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; transition: all 0.2s ease; height: 44px; }
         .sayi-input-grup:focus-within { border-color: var(--accent-cyan); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
-        .sayi-input-grup button { background-color: var(--bg-card); color: var(--text-main); border: none; padding: 12px 16px; font-size: 18px; cursor: pointer; transition: background 0.2s; font-weight: bold; }
+        .sayi-input-grup button { background-color: var(--bg-card); color: var(--text-main); border: none; padding: 0 14px; height: 100%; font-size: 18px; cursor: pointer; transition: background 0.2s; font-weight: bold; }
         .sayi-input-grup button:hover { background-color: var(--border-color); color: #fff; }
-        .sayi-input-grup input { flex: 1; width: 100%; border: none; background: transparent; text-align: center; font-size: 16px; font-weight: 800; color: var(--text-main); padding: 12px 0; outline: none; }
+        .sayi-input-grup input { flex: 1; width: 100%; border: none; background: transparent; text-align: center; font-size: 16px; font-weight: 800; color: var(--text-main); padding: 0; outline: none; }
 
-        .modal-buttons { display: flex; gap: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color); justify-content: center; }
+        .modal-buttons { display: flex; gap: 12px; margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--border-color); justify-content: center; }
         
-        /* MODAL BUTONLARI (OUTLINE) */
         .btn-kaydet { background: transparent; color: var(--accent-green); border: 1.5px solid var(--accent-green); padding: 14px; border-radius: 10px; cursor: pointer; flex: 1; font-weight: 700; font-size:15px; transition: all 0.2s; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.1); }
         .btn-kaydet:disabled { background: transparent; color: var(--text-muted); border: 1.5px solid var(--border-color); cursor: not-allowed; transform: none; box-shadow: none; }
-        
         .btn-iptal { background: transparent; color: var(--accent-red); border: 1.5px solid var(--accent-red); padding: 14px; border-radius: 10px; cursor: pointer; flex: 1; font-weight: 700; font-size:15px; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.1); transition: all 0.2s;}
 
-        /* GERÇEK FARE İÇİN (STICKY HOVER ÇÖZÜMÜ) */
         @media (hover: hover) and (pointer: fine) {
             .btn-yeni:hover { background: var(--accent-green) !important; color: #fff !important; }
             .btn-excel:hover { background: var(--accent-orange) !important; color: #fff !important; }
@@ -373,20 +360,15 @@
             .btn-tema:hover { background: var(--text-muted) !important; color: #fff !important; border-color: var(--text-muted) !important; }
             body.theme-snow .btn-tema:hover { background: #475569 !important; color: #fff !important; border-color: #475569 !important; }
             .btn-cikis:hover { background: var(--accent-red) !important; color: #fff !important; }
-            
             .btn-kaydet:hover:not(:disabled) { background: var(--accent-green); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3); }
             .btn-iptal:hover { background: var(--accent-red); color: #fff; transform: translateY(-2px); }
-            
             .btn-guncelle-tam:hover:not(:disabled) { background: var(--accent-cyan); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(6, 182, 212, 0.25); } 
             .btn-soruldu:hover:not(.sari-yan-son-btn):not(:disabled) { background: var(--text-muted); color: var(--bg-dark); transform: translateY(-2px); border-color: var(--text-muted); } 
-            
             .btn-auth:hover { background: var(--accent-cyan); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3); }
             .btn-kayitol:hover { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); transform: none; box-shadow: none; }
-            
             .btn-daha-fazla:hover { border-color: var(--accent-cyan); background: var(--bg-card); color: var(--text-main); transform: translateY(-2px);}
         }
 
-        /* MOBİL EKRANLAR İÇİN SADECE DOKUNMA EFEKTİ (HOVER YAPIŞMASINI ENGELLER) */
         @media (hover: none) {
             .btn-yeni:active, .btn-excel:active, .btn-log:active, .btn-tema:active, .btn-cikis:active,
             .btn-kaydet:active, .btn-iptal:active, .btn-guncelle-tam:active, .btn-soruldu:active, .btn-auth:active, .btn-daha-fazla:active {
@@ -395,7 +377,7 @@
             }
         }
 
-        #LogModal .modal-content { max-width: 600px; max-height: 90vh; display: flex; flex-direction: column; padding: 25px; }
+        #LogModal .modal-content { max-width: 600px; max-height: 90vh; display: flex; flex-direction: column; padding: 25px; overflow: hidden; }
         #LogModal h3 { border-bottom: none; padding-bottom: 5px; margin-bottom: 15px;}
         .log-arama-konteyner { display: flex; gap: 10px; margin-bottom: 20px; width: 100%; align-items: stretch; }
         .log-arama-konteyner .btn-excel { border-radius: 30px !important; }
@@ -419,10 +401,8 @@
         .buyutec-simge { font-size: 32px; display: block; margin-bottom: 15px; opacity: 0.7; }
         .sistem-hazir-metin { display:block; margin-bottom: 10px; color:var(--text-main); font-weight: bold; }
         .istatistik-kutu-deger { font-size: 24px; font-weight: 900; }
-        
         .istatistik-kutu-baslik { font-size: 13px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; text-align: center; color: var(--text-muted); }
         
-        /* Dinamik Renk Sınıfları */
         .stat-1 { color: var(--theme-stat-1); }
         .stat-2 { color: var(--theme-stat-2); }
         .ozet-baslik { font-size: 12px; font-weight: 800; color: var(--theme-ozet-baslik); margin-bottom: 10px; text-align: center; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;}
@@ -436,6 +416,11 @@
         .ozet-kisi { color: var(--text-muted); font-size: 10.5px; font-weight: 600; }
         .ozet-adet-arti { color: var(--accent-green); font-weight: 800; background: rgba(16, 185, 129, 0.15); padding: 4px 8px; border-radius: 6px; font-size: 12px;}
         .ozet-adet-eksi { color: var(--accent-red); font-weight: 800; background: rgba(239, 68, 68, 0.15); padding: 4px 8px; border-radius: 6px; font-size: 12px;}
+
+        /* MOBİL ÖZEL RAF KUTUSU */
+        .mobil-raf-kutu { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .mobil-raf-etiket { font-size: 9px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+        .mobil-raf-kutu .kutu-input-raf { width: 62px !important; height: 26px !important; font-size: 11.5px !important; padding: 0 4px !important; border-radius: 6px; }
 
         @media screen and (max-width: 650px) {
             .masaustu-gizle { display: flex !important; }
@@ -464,12 +449,12 @@
             
             .masaustu-gorunum { display: none !important; }
             .mobil-gorunum { display: flex !important; flex-direction: column; gap: 4px; width: 100%; }
-            .mobil-ust-satir { display: flex; justify-content: center; align-items: center; width: 100%; margin-top: 10px; margin-bottom: 8px;}
+            .mobil-ust-satir { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin-top: 8px; margin-bottom: 6px; padding: 0 2px; }
             .mobil-alt-satir { display: flex; justify-content: space-between; align-items: center; width: 100%; }
             .mobil-alt-sol { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
             .mobil-alt-sol .kategori-etiket, .mobil-alt-sol .marka-etiket, .mobil-alt-sol .kasa-etiket { display: inline-flex !important; align-items: center; justify-content: center; height: 26px !important; padding: 0 10px !important; box-sizing: border-box; }
             .mobil-alt-sag { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
-            .malzeme-kod { font-size: 18px; margin: 0; }
+            .malzeme-kod { font-size: 16.5px; margin: 0; text-align: left; }
             .stok-baslik-konteyner { padding-bottom: 6px !important; margin-bottom: 4px !important; }
             .btn-ikon { width: 26px; height: 26px; padding: 4px; }
             .mobil-guncelle-btn-kutu { display: flex; flex-direction: row-reverse; width: 100%; margin-top: 2px; gap: 6px; }
@@ -478,11 +463,15 @@
             .soran-ayrac { display: inline; }
             .soran-ayrac::before { content: " - "; }
             .stok-sayilar { grid-template-columns: repeat(6, 1fr) !important; gap: 3px !important; margin-bottom: 2px;}
-            .kutu-baslik { font-size: 8.5px !important; letter-spacing: -0.5px !important; margin-bottom: 2px; }
+            .kutu-baslik { font-size: 8px !important; letter-spacing: -0.5px !important; margin-bottom: 2px; }
             .kutu-input { height: 26px !important; font-size: 13px !important; padding: 0 !important; }
             .kutu-btn { height: 20px !important; font-size: 14px !important; border-radius: 4px !important; }
-            .kutu-input-raf { font-size: 11px !important; }
-            .modal-content { padding: 22px 18px; width: 92%; }
+            .modal-content { padding: 20px 14px; width: 94%; }
+            .form-grid { gap: 10px 8px; }
+            .form-group label { font-size: 11.5px; margin-bottom: 4px; }
+            .sayi-input-grup { height: 38px; }
+            .sayi-input-grup button { padding: 0 11px; font-size: 16px; }
+            .modal-content input[type="text"]:not(.custom-select-input) { padding: 10px; font-size: 13px; }
             #LogModal .modal-content { padding: 20px 12px; width: 96%; }
             .log-arama-konteyner { flex-direction: row; flex-wrap: nowrap; gap: 8px; align-items: stretch; }
             #wrapper-logAramaKriteri { margin-bottom: 12px; width: 100%; }
@@ -709,11 +698,12 @@
                 <div class="form-group" id="grupKategori"><label>Kategori:</label><div class="custom-select-wrapper" id="wrapper-inputKategori"><input type="text" id="inputKategori" class="custom-select-input" autocomplete="off" placeholder="SEÇİNİZ..." readonly onclick="gosterCustom('inputKategori')"><div class="custom-select-options" id="options-inputKategori"><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'PLC')">PLC</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'EKRAN')">EKRAN</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'G.RÖLE')">G.RÖLE</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'KABLO')">KABLO</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'MMC KART')">MMC KART</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'KASALAR')">KASALAR</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'SÜRÜCÜ')">SÜRÜCÜ</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'MOTOR')">MOTOR</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'ŞALT')">ŞALT</div></div></div></div>
                 <div class="form-group" id="grupMarka"><label>Marka:</label><div class="custom-select-wrapper" id="wrapper-inputMarka"><input type="text" id="inputMarka" class="custom-select-input" autocomplete="off" placeholder="Örn: SIEMENS" oninput="this.value = temizKarakter(this.value); filtreleCustom('inputMarka')" onclick="gosterCustom('inputMarka')"><div class="custom-select-options" id="options-inputMarka"></div></div></div>
                 <div class="form-group form-grid-tam" id="grupKod"><label>Malzeme Kodu:</label><input type="text" id="inputKod" placeholder="Tam kodunu girin..." oninput="this.value = this.value.toLocaleUpperCase('tr-TR')"></div>
-                <div class="form-group"><label>İkinci el Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputIkinciEl', -1)">-</button><input type="number" id="inputIkinciEl" value="0"><button type="button" onclick="sayiDegistir('inputIkinciEl', 1)">+</button></div></div>
-                <div class="form-group"><label id="lblAcikKutu">Açık Kutu Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputAcikKutu', -1)">-</button><input type="number" id="inputAcikKutu" value="0"><button type="button" onclick="sayiDegistir('inputAcikKutu', 1)">+</button></div></div>
-                <div class="form-group"><label id="lblKapaliKutu">Kapalı Kutu Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputKapaliKutu', -1)">-</button><input type="number" id="inputKapaliKutu" value="0"><button type="button" onclick="sayiDegistir('inputKapaliKutu', 1)">+</button></div></div>
+                <div class="form-group"><label>2.El Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputIkinciEl', -1)">-</button><input type="number" id="inputIkinciEl" value="0"><button type="button" onclick="sayiDegistir('inputIkinciEl', 1)">+</button></div></div>
+                <div class="form-group"><label>Sıfır Kutusuz:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputSifirKutusuz', -1)">-</button><input type="number" id="inputSifirKutusuz" value="0"><button type="button" onclick="sayiDegistir('inputSifirKutusuz', 1)">+</button></div></div>
+                <div class="form-group"><label id="lblAcikKutu">Açık Kutu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputAcikKutu', -1)">-</button><input type="number" id="inputAcikKutu" value="0"><button type="button" onclick="sayiDegistir('inputAcikKutu', 1)">+</button></div></div>
+                <div class="form-group"><label id="lblKapaliKutu">Kapalı Kutu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputKapaliKutu', -1)">-</button><input type="number" id="inputKapaliKutu" value="0"><button type="button" onclick="sayiDegistir('inputKapaliKutu', 1)">+</button></div></div>
                 <div class="form-group"><label>Arızalı Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputArizali', -1)">-</button><input type="number" id="inputArizali" value="0"><button type="button" onclick="sayiDegistir('inputArizali', 1)">+</button></div></div>
-                <div class="form-group form-grid-tam"><label id="labelRafKasa">Raf No:</label><input type="text" id="inputRafNo" placeholder="Örn: A12" oninput="this.value = temizKarakter(this.value)"></div>
+                <div class="form-group"><label id="labelRafKasa">Raf No:</label><input type="text" id="inputRafNo" placeholder="Örn: A12" oninput="this.value = temizKarakter(this.value)"></div>
             </div>
             <div class="modal-buttons"><button id="btnModalKaydet" class="btn-kaydet" onclick="yeniVeriKaydet()">Kaydet</button><button class="btn-iptal" onclick="document.getElementById('YeniEkleModal').style.display='none'">İptal</button></div>
         </div>
@@ -796,9 +786,10 @@
 
         function inlineToplamHesapla(id) {
             const e = parseInt(document.getElementById(`ikinci_el_${id}`).value) || 0;
+            const s = parseInt(document.getElementById(`sifir_kutusuz_${id}`).value) || 0;
             const a = parseInt(document.getElementById(`acik_${id}`).value) || 0;
             const k = parseInt(document.getElementById(`kapali_${id}`).value) || 0;
-            const topInput = document.getElementById(`toplam_${id}`); if(topInput) topInput.value = (e + a + k);
+            const topInput = document.getElementById(`toplam_${id}`); if(topInput) topInput.value = (e + s + a + k);
         }
 
         async function inlineGuncelle(id, tablo, kod, marka, kategori, btnElement) {
@@ -806,22 +797,24 @@
             btnElement.disabled = true; islemKilitZamani = Date.now();
 
             const e = parseInt(document.getElementById(`ikinci_el_${id}`).value) || 0;
+            const s = parseInt(document.getElementById(`sifir_kutusuz_${id}`).value) || 0;
             const a = parseInt(document.getElementById(`acik_${id}`).value) || 0;
             const k = parseInt(document.getElementById(`kapali_${id}`).value) || 0;
             const r = parseInt(document.getElementById(`arizali_${id}`).value) || 0;
-            const top = e + a + k;
+            const top = e + s + a + k;
             const rafInput = document.getElementById(`raf_no_${id}`);
             const raf = rafInput ? temizKarakter(rafInput.value.trim()) : '';
 
             const e_eski = parseInt(document.getElementById(`ikinci_el_${id}`).getAttribute('data-orj')) || 0;
+            const s_eski = parseInt(document.getElementById(`sifir_kutusuz_${id}`).getAttribute('data-orj')) || 0;
             const a_eski = parseInt(document.getElementById(`acik_${id}`).getAttribute('data-orj')) || 0;
             const k_eski = parseInt(document.getElementById(`kapali_${id}`).getAttribute('data-orj')) || 0;
             const r_eski = parseInt(document.getElementById(`arizali_${id}`).getAttribute('data-orj')) || 0;
             const raf_eski = document.getElementById(`raf_no_${id}`).getAttribute('data-orj') || '';
-            const top_eski = e_eski + a_eski + k_eski;
+            const top_eski = e_eski + s_eski + a_eski + k_eski;
 
-            if (e === e_eski && a === a_eski && k === k_eski && r === r_eski && raf === raf_eski) {
-                ['ikinci_el', 'acik', 'kapali', 'arizali', 'raf_no'].forEach(prefix => {
+            if (e === e_eski && s === s_eski && a === a_eski && k === k_eski && r === r_eski && raf === raf_eski) {
+                ['ikinci_el', 'sifir_kutusuz', 'acik', 'kapali', 'arizali', 'raf_no', 'raf_no_m'].forEach(prefix => {
                     const el = document.getElementById(`${prefix}_${id}`);
                     if (el) { el.classList.remove('islem-basarili'); void el.offsetWidth; el.classList.add('islem-basarili'); }
                 });
@@ -831,14 +824,12 @@
                 return;
             }
 
-            const lblA = tablo === 'alt_kat' ? 'Testli' : 'Açık Kutu'; const lblK = tablo === 'alt_kat' ? 'Kutulu' : 'Kapalı Kutu';
-
             let degisimler = [];
             if (top !== top_eski) degisimler.push(`Genel Toplam: ${top_eski} ➔ ${top}`);
-            
-            if (e !== e_eski) degisimler.push(`İkinci El (${e_eski} ➔ ${e})`);
-            if (a !== a_eski) degisimler.push(`${lblA} (${a_eski} ➔ ${a})`);
-            if (k !== k_eski) degisimler.push(`${lblK} (${k_eski} ➔ ${k})`);
+            if (e !== e_eski) degisimler.push(`2.El (${e_eski} ➔ ${e})`);
+            if (s !== s_eski) degisimler.push(`Sıfır Kutusuz (${s_eski} ➔ ${s})`);
+            if (a !== a_eski) degisimler.push(`Açık Kutu (${a_eski} ➔ ${a})`);
+            if (k !== k_eski) degisimler.push(`Kapalı Kutu (${k_eski} ➔ ${k})`);
             if (r !== r_eski) degisimler.push(`Arızalı (${r_eski} ➔ ${r})`);
 
             let rafMetni = raf !== raf_eski ? `<br>Raf (${raf_eski || '-'} ➔ ${raf || '-'})` : '';
@@ -849,23 +840,41 @@
             
             let yeniTarih = gununTarihiGGAA();
             let guncelleyenAd = kullaniciAdiGetir(aktifKullaniciEmail);
-            let payload = { ikinci_el: e, arizali: r, toplam: top, raf_no: raf, guncelleme_tarihi: yeniTarih, guncelleyen_kisi: guncelleyenAd };
-
-            if (tablo === 'alt_kat') { payload.testli = a; payload.kutulu = k; } else { payload.acik_kutu = a; payload.kapali_kutu = k; }
+            let payload = {
+                ikinci_el: e,
+                sifir_kutusuz: s,
+                acik_kutu: a,
+                kapali_kutu: k,
+                arizali: r,
+                toplam: top,
+                raf_no: raf,
+                guncelleme_tarihi: yeniTarih,
+                guncelleyen_kisi: guncelleyenAd
+            };
 
             const { error } = await sbClient.from(tablo).update(payload).eq('id', id);
 
             if (!error) {
                 await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: logMetni, kod: kod }]);
-                [ { prefix: 'ikinci_el', val: e.toString() }, { prefix: 'acik', val: a.toString() }, { prefix: 'kapali', val: k.toString() }, { prefix: 'arizali', val: r.toString() }, { prefix: 'raf_no', val: raf } ].forEach(item => {
+                [
+                    { prefix: 'ikinci_el', val: e.toString() },
+                    { prefix: 'sifir_kutusuz', val: s.toString() },
+                    { prefix: 'acik', val: a.toString() },
+                    { prefix: 'kapali', val: k.toString() },
+                    { prefix: 'arizali', val: r.toString() },
+                    { prefix: 'raf_no', val: raf },
+                    { prefix: 'raf_no_m', val: raf }
+                ].forEach(item => {
                     const el = document.getElementById(`${item.prefix}_${id}`);
-                    if (el && el.getAttribute('data-orj') !== item.val) { el.classList.remove('islem-basarili'); void el.offsetWidth; el.classList.add('islem-basarili'); el.setAttribute('data-orj', item.val); }
+                    if (el && el.getAttribute('data-orj') !== item.val) {
+                        el.classList.remove('islem-basarili'); void el.offsetWidth; el.classList.add('islem-basarili');
+                        el.setAttribute('data-orj', item.val);
+                    }
                 });
                 const elTop = document.getElementById(`toplam_${id}`);
                 if (elTop && elTop.getAttribute('data-orj') !== top.toString()) { elTop.classList.remove('islem-basarili'); void elTop.offsetWidth; elTop.classList.add('islem-basarili'); elTop.setAttribute('data-orj', top.toString()); }
 
                 const gTarihAkilli = tarihFormatlaAkilli(yeniTarih);
-                
                 const btnM = document.getElementById(`btn_guncelle_masaustu_${id}`);
                 const btnMob = document.getElementById(`btn_guncelle_mobil_${id}`);
                 if (btnM) btnM.innerHTML = `GÜNCELLE<span style="font-size:10.5px; font-weight:600; color:var(--accent-yellow); white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">Son: ${gTarihAkilli}</span><span style="font-size:10.5px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${guncelleyenAd}</span>`;
@@ -904,11 +913,12 @@
         function silOnayIste(id, tablo, kod, marka, kategori) { uyariGoster(`<b style="color:var(--accent-orange); font-size:18px;">${kod}</b><br>Tamamen silinecek. Emin misiniz?`, "sil_onay", async () => { const { error } = await sbClient.from(tablo).delete().eq('id', id); if (!error) { await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kategori}|MRK:${marka}] ÜRÜN SİLİNDİ`, kod }]); toastGoster("Silindi."); stokGetir(true, true); } else { toastGoster("Hata: " + error.message, "hata"); } }); }
 
         function kategoriDegisti() {
-            const sec = document.getElementById('inputKategori').value; const rLbl = document.getElementById('labelRafKasa'); const aLbl = document.getElementById('lblAcikKutu'); const kLbl = document.getElementById('lblKapaliKutu'); const rInp = document.getElementById('inputRafNo');
-            if (!aLbl) return;
-            if (sec === 'KASALAR') { rLbl.innerText = 'Kasa No:'; aLbl.innerText = 'Açık Kutu Adet:'; kLbl.innerText = 'Kapalı Kutu Adet:'; rInp.placeholder = "Kasa no..."; } 
-            else if (sec === 'SÜRÜCÜ' || sec === 'MOTOR' || sec === 'ŞALT') { rLbl.innerText = 'Raf No:'; aLbl.innerText = 'Testli Adet:'; kLbl.innerText = 'Kutulu Adet:'; rInp.placeholder = "Örn: A12"; } 
-            else { rLbl.innerText = 'Raf No:'; aLbl.innerText = 'Açık Kutu Adet:'; kLbl.innerText = 'Kapalı Kutu Adet:'; rInp.placeholder = "Örn: A12"; }
+            const sec = document.getElementById('inputKategori').value;
+            const rLbl = document.getElementById('labelRafKasa');
+            const rInp = document.getElementById('inputRafNo');
+            if (!rLbl) return;
+            if (sec === 'KASALAR') { rLbl.innerText = 'Kasa No:'; rInp.placeholder = "Kasa no..."; }
+            else { rLbl.innerText = 'Raf No:'; rInp.placeholder = "Örn: A12"; }
         }
 
         function uyariGoster(mesaj, tip, onTamamCallback) {
@@ -943,10 +953,8 @@
             else if (tip === 'sil_onay') { 
                 baslik.style.color = 'var(--accent-red)'; baslik.innerText = "SİLME ONAYI"; baslik.classList.add('hizli-flas'); 
                 yBtnT.innerText = "SİL"; yBtnG.innerText = "İptal"; 
-                
                 yBtnT.className = 'btn-iptal';
                 yBtnG.className = 'btn-kaydet';
-                
                 yBtnT.onclick = () => { modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); }; yBtnG.onclick = () => modal.style.display = 'none'; 
             }
         }
@@ -1003,7 +1011,7 @@
         async function sifremiUnuttum() { const e = document.getElementById('authEmail').value.trim(); const msg = document.getElementById('authMesaj'); if(!e) { msg.style.color = "var(--accent-red)"; msg.innerText = "E-posta yazıp tıklayın."; return; } msg.style.color = "var(--accent-blue)"; msg.innerText = "Gönderiliyor..."; const { error } = await sbClient.auth.resetPasswordForEmail(e, { redirectTo: window.location.origin + window.location.pathname }); if (error) { msg.style.color = "var(--accent-red)"; msg.innerText = error.message; } else { msg.style.color = "var(--accent-green)"; msg.innerText = "Gönderildi!"; } }
         async function yeniSifreKaydet() { const s = document.getElementById('yeniSifreInput').value.trim(); const msg = document.getElementById('sifreSifirlaMesaj'); if(!s || s.length < 6) return; msg.style.color = "var(--accent-blue)"; msg.innerText = "Güncelleniyor..."; const { error } = await sbClient.auth.updateUser({ password: s }); if (error) { msg.style.color = "var(--accent-red)"; msg.innerText = error.message; } else { msg.style.color = "var(--accent-green)"; msg.innerText = "Başarılı! Yönlendiriliyorsunuz..."; setTimeout(() => { window.location.hash = ''; window.location.reload(); }, 2000); } }
         function cikisYap() { uyariGoster("Çıkış yapmak istediğinize emin misiniz?", "onay", async () => { await sbClient.auth.signOut(); window.location.reload(); }); }
-        function canliYayinBaslat() { sbClient.channel('stok-canli-takip').on('postgres_changes', { event: '*', schema: 'public', table: 'malzemeler' }, p => { if (Date.now() - islemKilitZamani > 6000) stokGetir(true, true); }).on('postgres_changes', { event: '*', schema: 'public', table: 'alt_kat' }, p => { if (Date.now() - islemKilitZamani > 6000) stokGetir(true, true); }).subscribe(); }
+        function canliYayinBaslat() { sbClient.channel('stok-canli-takip').on('postgres_changes', { event: '*', schema: 'public', table: 'kat_2' }, p => { if (Date.now() - islemKilitZamani > 6000) stokGetir(true, true); }).on('postgres_changes', { event: '*', schema: 'public', table: 'kat_1' }, p => { if (Date.now() - islemKilitZamani > 6000) stokGetir(true, true); }).subscribe(); }
 
         async function oturumKontrolu() {
             const { data: { session } } = await sbClient.auth.getSession();
@@ -1033,8 +1041,32 @@
 
             try {
                 let toplamMalzeme = 0; let kodSet = new Set(); const limit = 1000;
-                let bs = 0, dev = true; while(dev) { const { data, error } = await sbClient.from('malzemeler').select('kod, toplam, arizali, kategori').order('id').range(bs, bs + limit - 1); if (error) break; if (data && data.length > 0) { data.forEach(i => { toplamMalzeme += (i.toplam || 0) + (i.arizali || 0); if (i.kod && temizKarakter(i.kategori) !== 'KASALAR') kodSet.add(i.kod.toUpperCase()); }); bs += limit; if (data.length < limit) dev = false; } else { dev = false; } }
-                let bs2 = 0, dev2 = true; while(dev2) { const { data, error } = await sbClient.from('alt_kat').select('kod, testli, kutulu, arizali, ikinci_el').order('id').range(bs2, bs2 + limit - 1); if (error) break; if (data && data.length > 0) { data.forEach(i => { toplamMalzeme += (i.ikinci_el || 0) + (i.testli || 0) + (i.kutulu || 0) + (i.arizali || 0); if (i.kod) kodSet.add(i.kod.toUpperCase()); }); bs2 += limit; if (data.length < limit) dev2 = false; } else { dev2 = false; } }
+                let bs = 0, dev = true;
+                while(dev) {
+                    const { data, error } = await sbClient.from('kat_2').select('kod, toplam, arizali, kategori').order('id').range(bs, bs + limit - 1);
+                    if (error) break;
+                    if (data && data.length > 0) {
+                        data.forEach(i => {
+                            toplamMalzeme += (i.toplam || 0) + (i.arizali || 0);
+                            if (i.kod && temizKarakter(i.kategori) !== 'KASALAR') kodSet.add(i.kod.toUpperCase());
+                        });
+                        bs += limit;
+                        if (data.length < limit) dev = false;
+                    } else { dev = false; }
+                }
+                let bs2 = 0, dev2 = true;
+                while(dev2) {
+                    const { data, error } = await sbClient.from('kat_1').select('kod, toplam, arizali').order('id').range(bs2, bs2 + limit - 1);
+                    if (error) break;
+                    if (data && data.length > 0) {
+                        data.forEach(i => {
+                            toplamMalzeme += (i.toplam || 0) + (i.arizali || 0);
+                            if (i.kod) kodSet.add(i.kod.toUpperCase());
+                        });
+                        bs2 += limit;
+                        if (data.length < limit) dev2 = false;
+                    } else { dev2 = false; }
+                }
 
                 const istAlan = document.getElementById('istatistikAlani');
                 if (istAlan) {
@@ -1098,7 +1130,7 @@
             } catch (e) { console.error(e); }
         }
 
-        function verileriNormallestir(veriDizisi, tabloAdi) { return veriDizisi.map(v => { let isAlt = (tabloAdi === 'alt_kat'); return { ...v, _tablo: tabloAdi, _acik_testli: isAlt ? (v.testli || 0) : (v.acik_kutu || 0), _kapali_kutulu: isAlt ? (v.kutulu || 0) : (v.kapali_kutu || 0) }; }); }
+        function verileriNormallestir(veriDizisi, tabloAdi) { return veriDizisi.map(v => ({ ...v, _tablo: tabloAdi })); }
         function dahaFazlaYukle() { aramaLimiti += 50; stokGetir(true, true); }
 
         async function stokGetir(aninda = false, mevcutLimitiKoru = false) {
@@ -1112,20 +1144,20 @@
                     document.getElementById('listeGövdesi').innerHTML = sHtml;
                 }
 
-                const altKat = ['SÜRÜCÜ', 'MOTOR', 'ŞALT']; let s1 = true, s2 = true;
-                if (kat) { if (altKat.includes(kat)) s1 = false; else s2 = false; }
+                const kat1Kategoriler = ['SÜRÜCÜ', 'MOTOR', 'ŞALT']; let s1 = true, s2 = true;
+                if (kat) { if (kat1Kategoriler.includes(kat)) s1 = false; else s2 = false; }
 
                 let p1 = Promise.resolve({ data: [] }), p2 = Promise.resolve({ data: [] });
                 let aOp = 'ilike', aDeg = '';
                 if (aranan) { const bA = aranan.toLocaleUpperCase('tr-TR').replace(/i/g, 'I').replace(/İ/g, 'I'); const sK = bA.replace(/[^A-Z0-9]/g, '').split(''); if (sK.length > 0) { aDeg = sK.join('[^A-Z0-9]*'); aOp = 'imatch'; } else { aDeg = `%${bA}%`; aOp = 'ilike'; } }
                 let rOp = 'ilike', rDeg = raf ? (raf.includes('*') ? raf.replace(/\*/g, '%') : raf) : '';
 
-                if (s1) { let q1 = sbClient.from('malzemeler').select('*').limit(aramaLimiti); if(kat) q1 = q1.ilike('kategori', kat); if(mar) q1 = q1.ilike('marka', `%${mar}%`); if(aranan) q1 = q1.filter('kod', aOp, aDeg); if(raf) q1 = q1.filter('raf_no', rOp, rDeg); p1 = q1; }
-                if (s2) { let q2 = sbClient.from('alt_kat').select('*').limit(aramaLimiti); if(kat) q2 = q2.ilike('kategori', kat); if(mar) q2 = q2.ilike('marka', `%${mar}%`); if(aranan) q2 = q2.filter('kod', aOp, aDeg); if(raf) q2 = q2.filter('raf_no', rOp, rDeg); p2 = q2; }
+                if (s1) { let q1 = sbClient.from('kat_2').select('*').limit(aramaLimiti); if(kat) q1 = q1.ilike('kategori', kat); if(mar) q1 = q1.ilike('marka', `%${mar}%`); if(aranan) q1 = q1.filter('kod', aOp, aDeg); if(raf) q1 = q1.filter('raf_no', rOp, rDeg); p1 = q1; }
+                if (s2) { let q2 = sbClient.from('kat_1').select('*').limit(aramaLimiti); if(kat) q2 = q2.ilike('kategori', kat); if(mar) q2 = q2.ilike('marka', `%${mar}%`); if(aranan) q2 = q2.filter('kod', aOp, aDeg); if(raf) q2 = q2.filter('raf_no', rOp, rDeg); p2 = q2; }
 
                 const [res1, res2] = await Promise.all([p1, p2]);
                 let dFazla = (res1.data && res1.data.length === aramaLimiti) || (res2.data && res2.data.length === aramaLimiti);
-                let bVeri = [...verileriNormallestir(res1.data || [], 'malzemeler'), ...verileriNormallestir(res2.data || [], 'alt_kat')];
+                let bVeri = [...verileriNormallestir(res1.data || [], 'kat_2'), ...verileriNormallestir(res2.data || [], 'kat_1')];
                 bVeri.sort((a, b) => { const isKa = (temizKarakter(a.kategori) === 'KASALAR'); const isKb = (temizKarakter(b.kategori) === 'KASALAR'); if (isKa && !isKb) return 1; if (!isKa && isKb) return -1; let m = (a.marka || '').localeCompare(b.marka || ''); if (m !== 0) return m; let k = (a.kategori || '').localeCompare(b.kategori || ''); if (k !== 0) return k; return (a.kod || '').localeCompare(b.kod || ''); });
 
                 ekranaYazdir(bVeri.slice(0, aramaLimiti), dFazla);
@@ -1143,12 +1175,12 @@
             
             if (esKod !== yeKod && yeKat !== 'KASALAR') { 
                 const [r1, r2] = await Promise.all([
-                    sbClient.from('malzemeler').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR'),
-                    sbClient.from('alt_kat').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR')
+                    sbClient.from('kat_2').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR'),
+                    sbClient.from('kat_1').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR')
                 ]);
                 let d1 = r1.data || []; let d2 = r2.data || [];
-                if (tablo === 'malzemeler') d1 = d1.filter(i => String(i.id) !== String(id));
-                if (tablo === 'alt_kat') d2 = d2.filter(i => String(i.id) !== String(id));
+                if (tablo === 'kat_2') d1 = d1.filter(i => String(i.id) !== String(id));
+                if (tablo === 'kat_1') d2 = d2.filter(i => String(i.id) !== String(id));
                 if (d1.length > 0 || d2.length > 0) { 
                     uyariGoster("Bu kod sisteme kayıtlı!", 'hata'); return; 
                 } 
@@ -1167,19 +1199,20 @@
             let tKartlar = ''; const suan = Date.now(); const iIsim = kullaniciAdiGetir(aktifKullaniciEmail).split(' ')[0]; const sorabilirMi = ['FAZLI', 'MUSTAFA', 'KANİ', 'ŞÜKRÜ', 'YASİN'].includes(iIsim) && aktifRol === 'duzenleyici';
 
             veriler.forEach(m => {
-                const kBuyuk = temizKarakter(m.kategori); const isK = kBuyuk === 'KASALAR'; const isA = m._tablo === 'alt_kat'; const fMar = temizKarakter(m.marka || '-'); const oKod = (m.kod || '').toLocaleUpperCase('tr-TR');
+                const kBuyuk = temizKarakter(m.kategori); const isK = kBuyuk === 'KASALAR'; const fMar = temizKarakter(m.marka || '-'); const oKod = (m.kod || '').toLocaleUpperCase('tr-TR');
                 let isS = false, sKisi = "<span>SORULDU</span>", mSoranlar = "";
                 if (m.soruldu_vakti) { const gZ = suan - m.soruldu_vakti; if (gZ < 86400000) { isS = true; if(m.soruldu_kisi) { mSoranlar = m.soruldu_kisi; let d = mSoranlar.split(','); sKisi = d.length === 1 ? `<span>${d[0]}</span>` : `<span>${d[0]}</span><span class="soran-ayrac"></span><span>${d[1]}</span>`; } } }
                 
                 const kSari = isS ? 'sari-yan-son' : '', bSari = isS ? 'sari-yan-son-btn' : ''; const sBtnA = !sorabilirMi ? 'disabled' : `onclick="sorulduOnayIste('${m.id}', '${m._tablo}', '${mSoranlar}')"`;
-                const aBaslik = isA ? "TESTLİ" : "A.KUTU"; const kBaslik = isA ? "KUTULU" : "K.KUTU"; const rBaslik = isK ? "KASA" : "RAF";
+                const rBaslik = isK ? "KASA" : "RAF";
                 const katBilgi = getKategoriStil(kBuyuk); const kHTML = `${katBilgi.ikon} <span>${kBuyuk || '-'}</span>`;
                 const dDurum = aktifRol !== 'duzenleyici' ? 'disabled' : ''; const rAttr = aktifRol !== 'duzenleyici' ? 'readonly' : '';
+                const temizRaf = temizKarakter(m.raf_no);
                
                 const gTarih = tarihFormatlaAkilli(m.guncelleme_tarihi || '');
                 const gKisi = m.guncelleyen_kisi || '';
-                let tHTML_M = gTarih ? `<span style="font-size:10.5px; font-weight:600; color:var(--accent-yellow); white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">Son: ${gTarih}</span>` : '';
-                if (gKisi) tHTML_M += `<span style="font-size:10.5px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${gKisi}</span>`;
+                let tHTML_M = gTarih ? `<span style="font-size:10px; font-weight:600; color:var(--accent-yellow); white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">Son: ${gTarih}</span>` : '';
+                if (gKisi) tHTML_M += `<span style="font-size:10px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${gKisi}</span>`;
                 let mobParcalar = [];
                 if (gTarih) mobParcalar.push(`<span style="color:var(--accent-yellow); font-weight:600;">En son: ${gTarih}</span>`);
                 if (gKisi) mobParcalar.push(gKisi);
@@ -1202,17 +1235,34 @@
                 tKartlar += `
                     <div class="${isK ? 'stok-satir kasa-satir' : 'stok-satir'}">
                         <div class="stok-baslik-konteyner">
-                            <div class="masaustu-gorunum"><div class="bilgi-sol" style="display:flex; gap:8px;"><span class="${katBilgi.sinif}">${kHTML}</span><span class="marka-etiket">${fMar}</span></div><div class="bilgi-orta"><span class="malzeme-kod ${kSari}" id="kod_${m.id}">${oKod}</span></div><div class="bilgi-sag" style="display:flex; justify-content:flex-end;">${mBut}</div></div>
-                            <div class="mobil-gorunum"><div class="mobil-alt-satir"><div class="mobil-alt-sol"><span class="${katBilgi.sinif}">${kHTML}</span><span class="marka-etiket">${fMar}</span></div><div class="mobil-alt-sag">${mobBut}</div></div><div class="mobil-ust-satir"><span class="malzeme-kod ${kSari}" id="kod_m_${m.id}">${oKod}</span></div></div>
+                            <div class="masaustu-gorunum">
+                                <div class="bilgi-sol" style="display:flex; gap:8px;"><span class="${katBilgi.sinif}">${kHTML}</span><span class="marka-etiket">${fMar}</span></div>
+                                <div class="bilgi-orta"><span class="malzeme-kod ${kSari}" id="kod_${m.id}">${oKod}</span></div>
+                                <div class="bilgi-sag" style="display:flex; justify-content:flex-end;">${mBut}</div>
+                            </div>
+                            <div class="mobil-gorunum">
+                                <div class="mobil-alt-satir">
+                                    <div class="mobil-alt-sol"><span class="${katBilgi.sinif}">${kHTML}</span><span class="marka-etiket">${fMar}</span></div>
+                                    <div class="mobil-alt-sag">${mobBut}</div>
+                                </div>
+                                <div class="mobil-ust-satir">
+                                    <span class="malzeme-kod ${kSari}" id="kod_m_${m.id}">${oKod}</span>
+                                    <div class="mobil-raf-kutu">
+                                        <span class="mobil-raf-etiket">${rBaslik}</span>
+                                        <input type="text" id="raf_no_m_${m.id}" class="kutu-input kutu-input-raf" data-orj="${temizRaf}" value="${temizRaf}" oninput="this.value = temizKarakter(this.value); const d=document.getElementById('raf_no_${m.id}'); if(d) d.value=this.value;" ${rAttr}>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="stok-sayilar">
                             <div class="stok-buton-alani mobil-gizle"><div class="kutu-baslik" style="opacity:0;">İŞLEM</div><button id="soruldu_btn_masaustu_${m.id}" class="btn-soruldu ${bSari}" ${sBtnA}>${sKisi}</button></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">2.EL</div><input type="number" id="ikinci_el_${m.id}" class="kutu-input" data-orj="${m.ikinci_el ?? 0}" value="${m.ikinci_el ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'ikinci_el', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'ikinci_el', 1)" ${dDurum}>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">${aBaslik}</div><input type="number" id="acik_${m.id}" class="kutu-input" data-orj="${m._acik_testli ?? 0}" value="${m._acik_testli ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', 1)" ${dDurum}>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">${kBaslik}</div><input type="number" id="kapali_${m.id}" class="kutu-input" data-orj="${m._kapali_kutulu ?? 0}" value="${m._kapali_kutulu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik">S.KUTUSUZ</div><input type="number" id="sifir_kutusuz_${m.id}" class="kutu-input" data-orj="${m.sifir_kutusuz ?? 0}" value="${m.sifir_kutusuz ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik">A.KUTU</div><input type="number" id="acik_${m.id}" class="kutu-input" data-orj="${m.acik_kutu ?? 0}" value="${m.acik_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik">K.KUTU</div><input type="number" id="kapali_${m.id}" class="kutu-input" data-orj="${m.kapali_kutu ?? 0}" value="${m.kapali_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">ARIZALI</div><input type="number" id="arizali_${m.id}" class="kutu-input" style="color:var(--accent-red);" data-orj="${m.arizali ?? 0}" value="${m.arizali ?? 0}" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">TOPLAM</div><input type="number" id="toplam_${m.id}" class="kutu-input" data-orj="${m.toplam ?? 0}" value="${m.toplam ?? 0}" readonly><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">${rBaslik}</div><input type="text" id="raf_no_${m.id}" class="kutu-input kutu-input-raf" data-orj="${temizKarakter(m.raf_no)}" value="${temizKarakter(m.raf_no)}" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
+                            <div class="sayi-blogu mobil-gizle"><div class="kutu-baslik">${rBaslik}</div><input type="text" id="raf_no_${m.id}" class="kutu-input kutu-input-raf" data-orj="${temizRaf}" value="${temizRaf}" oninput="this.value = temizKarakter(this.value); const mob=document.getElementById('raf_no_m_${m.id}'); if(mob) mob.value=this.value;" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
                             <div class="stok-buton-alani mobil-gizle"><div class="kutu-baslik" style="opacity:0;">İŞLEM</div>${bGM}</div>
                         </div>
                         <div class="mobil-guncelle-btn-kutu masaustu-gizle">${bGMob}<button id="soruldu_btn_mobil_${m.id}" class="btn-soruldu ${bSari}" ${sBtnA}>${sKisi}</button></div>
@@ -1224,38 +1274,62 @@
             veriler.forEach(m => { if (m.soruldu_vakti && suan - m.soruldu_vakti < 86400000) { const tId = setTimeout(() => { const k=document.getElementById('kod_'+m.id),km=document.getElementById('kod_m_'+m.id),bm=document.getElementById('soruldu_btn_masaustu_'+m.id),bt=document.getElementById('soruldu_btn_mobil_'+m.id); if(k)k.classList.remove('sari-yan-son'); if(km)km.classList.remove('sari-yan-son'); if(bm){bm.classList.remove('sari-yan-son-btn');bm.innerHTML='<span>SORULDU</span>';} if(bt){bt.classList.remove('sari-yan-son-btn');bt.innerHTML='<span>SORULDU</span>';} }, 86400000 - (suan - m.soruldu_vakti)); aktifSorulduZamanlayicilari.push(tId); } });
         }
 
-        function yeniKayitModalAc() { ['inputKategori', 'inputMarka', 'inputKod', 'inputRafNo'].forEach(i => document.getElementById(i).value = ''); ['inputIkinciEl', 'inputAcikKutu', 'inputKapaliKutu', 'inputArizali'].forEach(i => document.getElementById(i).value = 0); document.getElementById('wrapper-inputKategori').classList.remove('disabled'); kategoriDegisti(); document.getElementById('YeniEkleModal').style.display = 'flex'; }
+        function yeniKayitModalAc() {
+            ['inputKategori', 'inputMarka', 'inputKod', 'inputRafNo'].forEach(i => document.getElementById(i).value = '');
+            ['inputIkinciEl', 'inputSifirKutusuz', 'inputAcikKutu', 'inputKapaliKutu', 'inputArizali'].forEach(i => document.getElementById(i).value = 0);
+            document.getElementById('wrapper-inputKategori').classList.remove('disabled');
+            kategoriDegisti();
+            document.getElementById('YeniEkleModal').style.display = 'flex';
+        }
 
         async function yeniVeriKaydet() {
             if(aktifRol !== 'duzenleyici') return;
             const kat = temizKarakter(document.getElementById('inputKategori').value.trim()); const mar = temizKarakter(document.getElementById('inputMarka').value.trim()); const kod = document.getElementById('inputKod').value.trim().toLocaleUpperCase('tr-TR'); const raf = temizKarakter(document.getElementById('inputRafNo').value.trim());
-            const e = parseInt(document.getElementById('inputIkinciEl').value)||0; const a = parseInt(document.getElementById('inputAcikKutu').value)||0; const k = parseInt(document.getElementById('inputKapaliKutu').value)||0; const r = parseInt(document.getElementById('inputArizali').value)||0; const top = e+a+k+r;
-            const hTablo = (kat === 'SÜRÜCÜ' || kat === 'MOTOR' || kat === 'ŞALT') ? 'alt_kat' : 'malzemeler';
+            const e = parseInt(document.getElementById('inputIkinciEl').value)||0;
+            const s = parseInt(document.getElementById('inputSifirKutusuz').value)||0;
+            const a = parseInt(document.getElementById('inputAcikKutu').value)||0;
+            const k = parseInt(document.getElementById('inputKapaliKutu').value)||0;
+            const r = parseInt(document.getElementById('inputArizali').value)||0;
+            const genelKontrol = e + s + a + k + r;
+            const hTablo = (kat === 'SÜRÜCÜ' || kat === 'MOTOR' || kat === 'ŞALT') ? 'kat_1' : 'kat_2';
             let bos = []; if (!kat) bos.push("Kategori"); if (!mar) bos.push("Marka"); if (!kod) bos.push("Malzeme Kodu");
             if (bos.length > 0) { uyariGoster(`Eksik alanlar:<br><br><b style='color:var(--accent-blue);'>${bos.join("<br>")}</b>`, 'hata'); return; }
-            if (top <= 0) { uyariGoster("Yeni malzeme eklerken adetlerinden en az birini girmelisiniz.", 'hata'); return; }
+            if (genelKontrol <= 0) { uyariGoster("Yeni malzeme eklerken adetlerinden en az birini girmelisiniz.", 'hata'); return; }
             
             if (kat !== 'KASALAR') { 
                 const [r1, r2] = await Promise.all([
-                    sbClient.from('malzemeler').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR'),
-                    sbClient.from('alt_kat').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR')
+                    sbClient.from('kat_2').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR'),
+                    sbClient.from('kat_1').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR')
                 ]);
                 if ((r1.data && r1.data.length > 0) || (r2.data && r2.data.length > 0)) { 
                     uyariGoster("Bu kod sistemde zaten var!", 'hata'); return; 
                 } 
             }
             
-            if (!raf) { uyariGoster(`${kat === 'KASALAR' ? "Kasa" : "Raf"} no boş. Devam mı?`, 'onay', () => gYeniVeri(kat, mar, kod, e, a, k, r, raf, hTablo)); return; }
-            gYeniVeri(kat, mar, kod, e, a, k, r, raf, hTablo);
+            if (!raf) { uyariGoster(`${kat === 'KASALAR' ? "Kasa" : "Raf"} no boş. Devam mı?`, 'onay', () => gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo)); return; }
+            gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo);
         }
 
-        async function gYeniVeri(kat, mar, kod, e, a, k, r, raf, hTablo) {
+        async function gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo) {
             const btn = document.getElementById('btnModalKaydet'); if(btn) { btn.disabled = true; btn.innerHTML = 'Kaydediliyor...'; }
-            const top = e + a + k; const t = gununTarihiGGAA(); let p = { kategori: kat, marka: mar, kod, ikinci_el: e, arizali: r, toplam: top, raf_no: raf, guncelleme_tarihi: t, guncelleyen_kisi: kullaniciAdiGetir(aktifKullaniciEmail) };
-            if (hTablo === 'alt_kat') { p.testli = a; p.kutulu = k; } else { p.acik_kutu = a; p.kapali_kutu = k; }
+            const top = e + s + a + k; const t = gununTarihiGGAA();
+            let p = {
+                kategori: kat,
+                marka: mar,
+                kod,
+                ikinci_el: e,
+                sifir_kutusuz: s,
+                acik_kutu: a,
+                kapali_kutu: k,
+                arizali: r,
+                toplam: top,
+                raf_no: raf,
+                guncelleme_tarihi: t,
+                guncelleyen_kisi: kullaniciAdiGetir(aktifKullaniciEmail)
+            };
             const { error } = await sbClient.from(hTablo).insert([p]);
             if (!error) { 
-                await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kat}|MRK:${mar}] YENİ KAYIT (Toplam: ${top})<br>2.El (${e}) - Açık/Testli (${a})<br>Kapalı/Kutulu (${k}) - Arızalı (${r})`, kod }]);
+                await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kat}|MRK:${mar}] YENİ KAYIT (Toplam: ${top})<br>2.El (${e}) - S.Kutusuz (${s}) - A.Kutu (${a})<br>K.Kutu (${k}) - Arızalı (${r})`, kod }]);
                 if(mar) { tumMarkalarSet.add(mar); markaOnerileriniDoldur([...tumMarkalarSet].sort()); }
                 document.getElementById('YeniEkleModal').style.display = 'none'; toastGoster("Eklendi."); stokGetir(true, true);
             } else { uyariGoster("Hata: " + (error.message || "Bilinmeyen Hata"), 'hata'); }
@@ -1276,7 +1350,7 @@
             const logGövdesi = document.getElementById('logGövdesi'); logGövdesi.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:30px;">Kayıtlar çekiliyor...</div>';
             const { data: lData, error: lError } = await sbClient.from('log_kayitlari').select('*').order('tarih', { ascending: false }).limit(500);
             if (lError || !lData) { logGövdesi.innerHTML = '<div style="text-align:center; color:var(--accent-red); padding:30px;">Kayıtlar alınamadı!</div>'; return; }
-            const [r1, r2] = await Promise.all([sbClient.from('malzemeler').select('kod, kategori, marka'), sbClient.from('alt_kat').select('kod, kategori, marka')]);
+            const [r1, r2] = await Promise.all([sbClient.from('kat_2').select('kod, kategori, marka'), sbClient.from('kat_1').select('kod, kategori, marka')]);
             const mMap = {}; [...(r1.data||[]), ...(r2.data||[])].forEach(m => { let kat = temizKarakter(m.kategori); let k = (m.kod || '').toLocaleUpperCase('tr-TR'); if(!mMap[k] || kat === 'KASALAR') mMap[k] = { kategori: kat, marka: temizKarakter(m.marka) }; });
             const { data: uData } = await sbClient.from('kullanicilar').select('email'); let emailler = uData ? uData.map(u => u.email) : [];
             tumLoglar = lData.map(log => { if(log.kullanici && !emailler.includes(log.kullanici)) emailler.push(log.kullanici); let kat='', mar=''; if (log.islem.startsWith('[CAT:')) { let b = log.islem.indexOf('] '); if (b !== -1) { let c = log.islem.substring(5, b).split('|MRK:'); kat = temizKarakter(c[0]); mar = temizKarakter(c[1]); } } const m = mMap[(log.kod||'').toLocaleUpperCase('tr-TR')] || { kategori: '-', marka: '-' }; return { ...log, _mapKategori: m.kategori, _mapMarka: m.marka, _logIciKategori: kat, _logIciMarka: mar }; });
@@ -1321,25 +1395,49 @@
                 let aOp = 'ilike', aDeg = ''; if (a) { const bA = a.toLocaleUpperCase('tr-TR').replace(/i/g, 'I').replace(/İ/g, 'I'); const sK = bA.replace(/[^A-Z0-9]/g, '').split(''); if (sK.length > 0) { aDeg = sK.join('[^A-Z0-9]*'); aOp = 'imatch'; } else { aDeg = `%${bA}%`; aOp = 'ilike'; } }
                 let rOp = 'ilike', rDeg = r ? (r.includes('*') ? r.replace(/\*/g, '%') : r) : '';
                 
-                if (!k || !['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('malzemeler').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'malzemeler')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
-                if (!k || ['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('alt_kat').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'alt_kat')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
+                if (!k || !['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('kat_2').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'kat_2')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
+                if (!k || ['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('kat_1').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'kat_1')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
                 
                 if (aD.length === 0) { btn.disabled = false; alert("Kayıt bulunamadı!"); return; }
 
-                    aD.sort((a, b) => {
-                        let katSira = temizKarakter(a.kategori || '').localeCompare(temizKarakter(b.kategori || ''), 'tr');
-                        if (katSira !== 0) return katSira;
-                        let marSira = temizKarakter(a.marka || '').localeCompare(temizKarakter(b.marka || ''), 'tr');
-                        if (marSira !== 0) return marSira;
-                        return (a.kod || '').toLocaleUpperCase('tr-TR').localeCompare((b.kod || '').toLocaleUpperCase('tr-TR'), 'tr');
-                    });
+                aD.sort((a, b) => {
+                    let katSira = temizKarakter(a.kategori || '').localeCompare(temizKarakter(b.kategori || ''), 'tr');
+                    if (katSira !== 0) return katSira;
+                    let marSira = temizKarakter(a.marka || '').localeCompare(temizKarakter(b.marka || ''), 'tr');
+                    if (marSira !== 0) return marSira;
+                    return (a.kod || '').toLocaleUpperCase('tr-TR').localeCompare((b.kod || '').toLocaleUpperCase('tr-TR'), 'tr');
+                });
                 
                 try {
                     const wb = new ExcelJS.Workbook(); const ws = wb.addWorksheet('Stok_Listesi', { views: [{ state: 'frozen', ySplit: 1 }] });
-                    ws.columns = [ { header: 'KATEGORİ', key: 'kategori', width: 16 }, { header: 'MARKA', key: 'marka', width: 20 }, { header: 'MALZEME KODU', key: 'kod', width: 45 }, { header: 'İKİNCİ EL', key: 'ikinci_el', width: 16 }, { header: 'AÇIK KUTU / TESTLİ', key: 'acik_testli', width: 20 }, { header: 'KAPALI KUTU / KUTULU', key: 'kapali_kutulu', width: 22 }, { header: 'ARIZALI', key: 'arizali', width: 16 }, { header: 'TOPLAM', key: 'toplam', width: 16 }, { header: 'RAF / KASA NO', key: 'raf_no', width: 18 } ];
-                    aD.forEach(x => { ws.addRow({ kategori: temizKarakter(x.kategori)||'', marka: temizKarakter(x.marka)||'-', kod: (x.kod||'').toLocaleUpperCase('tr-TR'), ikinci_el: x.ikinci_el??0, acik_testli: x._acik_testli??0, kapali_kutulu: x._kapali_kutulu??0, arizali: x.arizali??0, toplam: x.toplam??0, raf_no: temizKarakter(x.raf_no)||'' }); });
-                    ws.eachRow((rw, rn) => { rw.eachCell((c, cn) => { c.font={name:'Calibri',size:10}; c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FF000000'}},left:{style:'thin',color:{argb:'FF000000'}},bottom:{style:'thin',color:{argb:'FF000000'}},right:{style:'thin',color:{argb:'FF000000'}}}; if(rn===1) {c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFF00'}}; c.font={name:'Calibri',size:10,bold:true};} else {if(cn===3) c.font.bold=true; if(cn===8) {c.font.bold=true; c.font.color={argb:'FF059669'};}} }); });
-                    const bf = await wb.xlsx.writeBuffer(); const bl = new Blob([bf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); const l = document.createElement("a"); l.href = URL.createObjectURL(bl); l.download = "STOK_TEMEL_HIBER_LISTESI.xlsx"; document.body.appendChild(l); l.click(); document.body.removeChild(l);
+                    ws.columns = [
+                        { header: 'KATEGORİ', key: 'kategori', width: 16 },
+                        { header: 'MARKA', key: 'marka', width: 20 },
+                        { header: 'MALZEME KODU', key: 'kod', width: 45 },
+                        { header: 'İKİNCİ EL', key: 'ikinci_el', width: 14 },
+                        { header: 'SIFIR KUTUSUZ', key: 'sifir_kutusuz', width: 16 },
+                        { header: 'AÇIK KUTU', key: 'acik_kutu', width: 14 },
+                        { header: 'KAPALI KUTU', key: 'kapali_kutu', width: 14 },
+                        { header: 'ARIZALI', key: 'arizali', width: 14 },
+                        { header: 'TOPLAM', key: 'toplam', width: 14 },
+                        { header: 'RAF / KASA NO', key: 'raf_no', width: 18 }
+                    ];
+                    aD.forEach(x => {
+                        ws.addRow({
+                            kategori: temizKarakter(x.kategori)||'',
+                            marka: temizKarakter(x.marka)||'-',
+                            kod: (x.kod||'').toLocaleUpperCase('tr-TR'),
+                            ikinci_el: x.ikinci_el??0,
+                            sifir_kutusuz: x.sifir_kutusuz??0,
+                            acik_kutu: x.acik_kutu??0,
+                            kapali_kutu: x.kapali_kutu??0,
+                            arizali: x.arizali??0,
+                            toplam: x.toplam??0,
+                            raf_no: temizKarakter(x.raf_no)||''
+                        });
+                    });
+                    ws.eachRow((rw, rn) => { rw.eachCell((c, cn) => { c.font={name:'Calibri',size:10}; c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FF000000'}},left:{style:'thin',color:{argb:'FF000000'}},bottom:{style:'thin',color:{argb:'FF000000'}},right:{style:'thin',color:{argb:'FF000000'}}}; if(rn===1) {c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFF00'}}; c.font={name:'Calibri',size:10,bold:true};} else {if(cn===3) c.font.bold=true; if(cn===9) {c.font.bold=true; c.font.color={argb:'FF059669'};}} }); });
+                    const bf = await wb.xlsx.writeBuffer(); const bl = new Blob([bf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); const l = document.createElement("a"); l.href = URL.createObjectURL(bl); l.download = "STOK_TEMEL_LISTESI.xlsx"; document.body.appendChild(l); l.click(); document.body.removeChild(l);
                 } catch (e) { alert("Excel oluşturulamadı!"); } btn.disabled = false; 
             });
         }
@@ -1357,7 +1455,6 @@
             });
         }
         
-        // PWA UYGULAMASINI ÇALIŞTIRAN SCRIPT (YENİ EKLENDİ)
         // PWA UYGULAMASINI ÇALIŞTIRAN VE OTOMATİK GÜNCELLEYEN SCRIPT
         if ('serviceWorker' in navigator) {
             let sayfaYenilendi = false;
@@ -1377,18 +1474,17 @@
                     .catch(err => console.log('PWA Hatası:', err));
             });
 
-            // sw.js içindeki versiyon numarasını otomatik çekip başlığa yazdır
-        fetch('sw.js', { cache: 'no-store' })
-            .then(r => r.text())
-            .then(txt => {
-                const eslesme = txt.match(/stok-temel-(v[\d.]+)/);
-                if (eslesme) {
-                    window.aktifVersiyon = `(${eslesme[1]})`;
-                    const el = document.getElementById('versiyonEtiket');
-                    if (el) el.innerText = window.aktifVersiyon;
-                }
-            })
-            .catch(() => {});
+            fetch('sw.js', { cache: 'no-store' })
+                .then(r => r.text())
+                .then(txt => {
+                    const eslesme = txt.match(/stok-temel-(v[\d.]+)/);
+                    if (eslesme) {
+                        window.aktifVersiyon = `(${eslesme[1]})`;
+                        const el = document.getElementById('versiyonEtiket');
+                        if (el) el.innerText = window.aktifVersiyon;
+                    }
+                })
+                .catch(() => {});
         }
     </script>
 </body>
