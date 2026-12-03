@@ -120,7 +120,7 @@
         body.theme-snow .sayi-input-grup input { color: #0f172a; }
         body.theme-snow .sayi-input-grup button { color: #0f172a; background: #e2e8f0; }
         body.theme-snow .sayi-input-grup button:hover { background: #cbd5e1; color: #0f172a; }
-        body.theme-snow .btn-soruldu { color: #b45309; border-color: #eab308; }
+        body.theme-snow .btn-soruldu { color: #475569; border-color: #cbd5e1; }
         body.theme-snow .btn-guncelle-pasif { border-color: #cbd5e1; color: #64748b; }
         body.theme-snow .log-islem-detay { color: #334155; }
         body.theme-snow #CustomModal h3 { border-bottom-color: #cbd5e1; color: #0f172a; }
@@ -225,6 +225,8 @@
 
         .masaustu-gizle { display: none !important; }
         .mobil-gizle { display: flex; }
+        .masaustu-gizle-inline { display: none; }
+        .mobil-gizle-inline { display: inline; }
 
         .stok-satir { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; width: 100%; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); }
         @media (hover: hover) and (min-width: 651px) { .stok-satir:hover { transform: translateY(-3px); border-color: var(--text-muted); box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.5); } }
@@ -266,7 +268,7 @@
         .sayi-blogu { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; }
         .stok-buton-alani { display: flex; flex-direction: column; width: 100%; height: 100%; justify-content: flex-end; min-width: 0; }
         
-        .kutu-baslik { font-size: 10.5px; color: var(--text-muted); text-align: center; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap;}
+        .kutu-baslik { font-size: 9.5px; color: var(--text-main); text-align: center; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0px; white-space: nowrap;}
         
         input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type="number"] { -moz-appearance: textfield; }
@@ -288,8 +290,8 @@
         .btn-guncelle-tam:disabled { opacity: 0.5; cursor: not-allowed; transform: none; background: transparent; border-color: var(--border-color); color: var(--text-muted); box-shadow: none; }
         .btn-guncelle-pasif { background: transparent; border: 1.5px solid var(--border-color); color: var(--text-muted); cursor: not-allowed; box-shadow: none; font-size: 10px;}
 
-        .btn-soruldu { width: 100%; height: 100%; min-height: 67px; background: transparent; color: var(--accent-yellow); border: 1.5px solid var(--accent-yellow); padding: 0 2px; font-size: 11px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.2; word-break: break-all; }
-        .btn-soruldu:disabled { cursor: default; opacity: 0.5; }
+        .btn-soruldu { width: 100%; height: 100%; min-height: 67px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border-color); padding: 0 2px; font-size: 11px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.2; word-break: break-all; }
+        .btn-soruldu:disabled { cursor: default; opacity: 0.7; }
         .soran-ayrac { display: block; }
 
         @keyframes pulse-sari-metin { 0% { color: var(--text-main); text-shadow: 0 0 0px rgba(250, 204, 21, 0); } 50% { color: var(--accent-yellow); text-shadow: 0 0 15px rgba(250, 204, 21, 0.9); } 100% { color: var(--text-main); text-shadow: 0 0 0px rgba(250, 204, 21, 0); } }
@@ -298,9 +300,9 @@
         body.theme-snow .sari-yan-son { animation: pulse-sari-metin-light 1.2s infinite ease-in-out !important; }
 
         @keyframes pulse-sari-bg { 
-            0% { background-color: transparent; color: var(--accent-yellow); box-shadow: 0 0 0px rgba(250, 204, 21, 0); border-color: var(--accent-yellow); } 
+            0% { background-color: transparent; color: var(--text-muted); box-shadow: 0 0 0px rgba(250, 204, 21, 0); border-color: var(--border-color); } 
             50% { background-color: var(--accent-yellow); color: #000; box-shadow: 0 0 15px rgba(250, 204, 21, 0.9); border-color: var(--accent-yellow); } 
-            100% { background-color: transparent; color: var(--accent-yellow); box-shadow: 0 0 0px rgba(250, 204, 21, 0); border-color: var(--accent-yellow); } 
+            100% { background-color: transparent; color: var(--text-muted); box-shadow: 0 0 0px rgba(250, 204, 21, 0); border-color: var(--border-color); } 
         }
         .sari-yan-son-btn { animation: pulse-sari-bg 1.2s infinite ease-in-out !important; }
         
@@ -363,7 +365,7 @@
             .btn-kaydet:hover:not(:disabled) { background: var(--accent-green); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3); }
             .btn-iptal:hover { background: var(--accent-red); color: #fff; transform: translateY(-2px); }
             .btn-guncelle-tam:hover:not(:disabled) { background: var(--accent-cyan); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(6, 182, 212, 0.25); } 
-            .btn-soruldu:hover:not(.sari-yan-son-btn):not(:disabled) { background: var(--accent-yellow); color: #000; transform: translateY(-2px); border-color: var(--accent-yellow); box-shadow: 0 4px 15px rgba(253, 224, 71, 0.25); } 
+            .btn-soruldu:hover:not(.sari-yan-son-btn):not(:disabled) { background: var(--text-muted); color: var(--bg-dark); transform: translateY(-2px); border-color: var(--text-muted); } 
             .btn-auth:hover { background: var(--accent-cyan); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3); }
             .btn-kayitol:hover { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); transform: none; box-shadow: none; }
             .btn-daha-fazla:hover { border-color: var(--accent-cyan); background: var(--bg-card); color: var(--text-main); transform: translateY(-2px);}
@@ -420,6 +422,8 @@
         @media screen and (max-width: 650px) {
             .masaustu-gizle { display: flex !important; }
             .mobil-gizle { display: none !important; }
+            .masaustu-gizle-inline { display: inline !important; }
+            .mobil-gizle-inline { display: none !important; }
             
             .ust-bosluklu-container { padding-top: 12px !important; padding-bottom: 12px !important; }
             .liste-alani { padding-top: 6px !important; }
@@ -696,8 +700,8 @@
                 <div class="form-group form-grid-tam" id="grupKod"><label>Malzeme Kodu:</label><input type="text" id="inputKod" placeholder="Tam kodunu girin..." oninput="this.value = this.value.toLocaleUpperCase('tr-TR')"></div>
                 <div class="form-group"><label>2.El Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputIkinciEl', -1)">-</button><input type="number" id="inputIkinciEl" value="0"><button type="button" onclick="sayiDegistir('inputIkinciEl', 1)">+</button></div></div>
                 <div class="form-group"><label>Sıfır Kutusuz:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputSifirKutusuz', -1)">-</button><input type="number" id="inputSifirKutusuz" value="0"><button type="button" onclick="sayiDegistir('inputSifirKutusuz', 1)">+</button></div></div>
-                <div class="form-group"><label id="lblAcikKutu">Açık Kutu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputAcikKutu', -1)">-</button><input type="number" id="inputAcikKutu" value="0"><button type="button" onclick="sayiDegistir('inputAcikKutu', 1)">+</button></div></div>
-                <div class="form-group"><label id="lblKapaliKutu">Kapalı Kutu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputKapaliKutu', -1)">-</button><input type="number" id="inputKapaliKutu" value="0"><button type="button" onclick="sayiDegistir('inputKapaliKutu', 1)">+</button></div></div>
+                <div class="form-group"><label id="lblAcikKutu">Açık Kutulu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputAcikKutu', -1)">-</button><input type="number" id="inputAcikKutu" value="0"><button type="button" onclick="sayiDegistir('inputAcikKutu', 1)">+</button></div></div>
+                <div class="form-group"><label id="lblKapaliKutu">Kapalı Kutulu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputKapaliKutu', -1)">-</button><input type="number" id="inputKapaliKutu" value="0"><button type="button" onclick="sayiDegistir('inputKapaliKutu', 1)">+</button></div></div>
                 <div class="form-group"><label>Arızalı Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputArizali', -1)">-</button><input type="number" id="inputArizali" value="0"><button type="button" onclick="sayiDegistir('inputArizali', 1)">+</button></div></div>
                 <div class="form-group"><label id="labelRafKasa">Raf No:</label><input type="text" id="inputRafNo" placeholder="Örn: A12" oninput="this.value = temizKarakter(this.value)"></div>
             </div>
@@ -824,8 +828,8 @@
             if (top !== top_eski) degisimler.push(`Genel Toplam: ${top_eski} ➔ ${top}`);
             if (e !== e_eski) degisimler.push(`2.El (${e_eski} ➔ ${e})`);
             if (s !== s_eski) degisimler.push(`Sıfır Kutusuz (${s_eski} ➔ ${s})`);
-            if (a !== a_eski) degisimler.push(`Açık Kutu (${a_eski} ➔ ${a})`);
-            if (k !== k_eski) degisimler.push(`Kapalı Kutu (${k_eski} ➔ ${k})`);
+            if (a !== a_eski) degisimler.push(`Açık Kutulu (${a_eski} ➔ ${a})`);
+            if (k !== k_eski) degisimler.push(`Kapalı Kutulu (${k_eski} ➔ ${k})`);
             if (r !== r_eski) degisimler.push(`Arızalı (${r_eski} ➔ ${r})`);
 
             let rafMetni = raf !== raf_eski ? `<br>Raf (${raf_eski || '-'} ➔ ${raf || '-'})` : '';
@@ -1199,7 +1203,7 @@
                 if (m.soruldu_vakti) { const gZ = suan - m.soruldu_vakti; if (gZ < 86400000) { isS = true; if(m.soruldu_kisi) { mSoranlar = m.soruldu_kisi; let d = mSoranlar.split(','); sKisi = d.length === 1 ? `<span>${d[0]}</span>` : `<span>${d[0]}</span><span class="soran-ayrac"></span><span>${d[1]}</span>`; } } }
                 
                 const kSari = isS ? 'sari-yan-son' : '', bSari = isS ? 'sari-yan-son-btn' : ''; const sBtnA = !sorabilirMi ? 'disabled' : `onclick="sorulduOnayIste('${m.id}', '${m._tablo}', '${mSoranlar}')"`;
-                const rBaslik = isK ? "KASA" : "RAF";
+                const rBaslik = isK ? "KASA NO" : "RAF NO";
                 const katBilgi = getKategoriStil(kBuyuk); const kHTML = `${katBilgi.ikon} <span>${kBuyuk || '-'}</span>`;
                 const dDurum = aktifRol !== 'duzenleyici' ? 'disabled' : ''; const rAttr = aktifRol !== 'duzenleyici' ? 'readonly' : '';
                 const temizRaf = temizKarakter(m.raf_no);
@@ -1248,9 +1252,9 @@
                         <div class="stok-sayilar">
                             <div class="stok-buton-alani mobil-gizle"><div class="kutu-baslik" style="opacity:0;">İŞLEM</div><button id="soruldu_btn_masaustu_${m.id}" class="btn-soruldu ${bSari}" ${sBtnA}>${sKisi}</button></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">2.EL</div><input type="number" id="ikinci_el_${m.id}" class="kutu-input" data-orj="${m.ikinci_el ?? 0}" value="${m.ikinci_el ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'ikinci_el', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'ikinci_el', 1)" ${dDurum}>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">S.KUTUSUZ</div><input type="number" id="sifir_kutusuz_${m.id}" class="kutu-input" data-orj="${m.sifir_kutusuz ?? 0}" value="${m.sifir_kutusuz ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', 1)" ${dDurum}>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">A.KUTU</div><input type="number" id="acik_${m.id}" class="kutu-input" data-orj="${m.acik_kutu ?? 0}" value="${m.acik_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', 1)" ${dDurum}>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">K.KUTU</div><input type="number" id="kapali_${m.id}" class="kutu-input" data-orj="${m.kapali_kutu ?? 0}" value="${m.kapali_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">SIFIR KUTUSUZ</span><span class="masaustu-gizle-inline">SIFIR K.SUZ</span></div><input type="number" id="sifir_kutusuz_${m.id}" class="kutu-input" data-orj="${m.sifir_kutusuz ?? 0}" value="${m.sifir_kutusuz ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">AÇIK KUTULU</span><span class="masaustu-gizle-inline">A.KUTU</span></div><input type="number" id="acik_${m.id}" class="kutu-input" data-orj="${m.acik_kutu ?? 0}" value="${m.acik_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">KAPALI KUTULU</span><span class="masaustu-gizle-inline">K.KUTU</span></div><input type="number" id="kapali_${m.id}" class="kutu-input" data-orj="${m.kapali_kutu ?? 0}" value="${m.kapali_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">ARIZALI</div><input type="number" id="arizali_${m.id}" class="kutu-input" style="color:var(--accent-red);" data-orj="${m.arizali ?? 0}" value="${m.arizali ?? 0}" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu mobil-gizle"><div class="kutu-baslik">TOPLAM</div><input type="number" id="toplam_${m.id}" class="kutu-input" data-orj="${m.toplam ?? 0}" value="${m.toplam ?? 0}" readonly><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">${rBaslik}</div><input type="text" id="raf_no_${m.id}" class="kutu-input kutu-input-raf" data-orj="${temizRaf}" value="${temizRaf}" oninput="this.value = temizKarakter(this.value)" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
@@ -1320,7 +1324,7 @@
             };
             const { error } = await sbClient.from(hTablo).insert([p]);
             if (!error) { 
-                await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kat}|MRK:${mar}] YENİ KAYIT (Toplam: ${top})<br>2.El (${e}) - S.Kutusuz (${s}) - A.Kutu (${a})<br>K.Kutu (${k}) - Arızalı (${r})`, kod }]);
+                await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kat}|MRK:${mar}] YENİ KAYIT (Toplam: ${top})<br>2.El (${e}) - S.Kutusuz (${s}) - A.Kutulu (${a})<br>K.Kutulu (${k}) - Arızalı (${r})`, kod }]);
                 if(mar) { tumMarkalarSet.add(mar); markaOnerileriniDoldur([...tumMarkalarSet].sort()); }
                 document.getElementById('YeniEkleModal').style.display = 'none'; toastGoster("Eklendi."); stokGetir(true, true);
             } else { uyariGoster("Hata: " + (error.message || "Bilinmeyen Hata"), 'hata'); }
@@ -1407,8 +1411,8 @@
                         { header: 'MALZEME KODU', key: 'kod', width: 45 },
                         { header: 'İKİNCİ EL', key: 'ikinci_el', width: 14 },
                         { header: 'SIFIR KUTUSUZ', key: 'sifir_kutusuz', width: 16 },
-                        { header: 'AÇIK KUTU', key: 'acik_kutu', width: 14 },
-                        { header: 'KAPALI KUTU', key: 'kapali_kutu', width: 14 },
+                        { header: 'AÇIK KUTULU', key: 'acik_kutu', width: 14 },
+                        { header: 'KAPALI KUTULU', key: 'kapali_kutu', width: 14 },
                         { header: 'ARIZALI', key: 'arizali', width: 14 },
                         { header: 'TOPLAM', key: 'toplam', width: 14 },
                         { header: 'RAF / KASA NO', key: 'raf_no', width: 18 }
