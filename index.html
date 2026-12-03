@@ -26,7 +26,8 @@
             --bg-card: #27272a;       
             --border-color: #3f3f46;  
             --text-main: #f8fafc;     
-            --text-muted: #a1a1aa;    
+            --text-muted: #a1a1aa;
+            --kutu-baslik-renk: #d4d4d8;
             --accent-blue: #3b82f6;   
             --accent-cyan: #06b6d4;   
             --accent-green: #10b981;  
@@ -51,7 +52,8 @@
             --bg-card: #f8fafc;       
             --border-color: #cbd5e1;  
             --text-main: #0f172a;     
-            --text-muted: #475569;    
+            --text-muted: #475569;
+            --kutu-baslik-renk: #334155;
             --bg-header: rgba(226, 232, 240, 0.85);
             --bg-karsilama: rgba(248, 250, 252, 0.5);
             --bg-ozet-satir: rgba(226, 232, 240, 0.6);
@@ -268,7 +270,7 @@
         .sayi-blogu { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; }
         .stok-buton-alani { display: flex; flex-direction: column; width: 100%; height: 100%; justify-content: flex-end; min-width: 0; }
         
-        .kutu-baslik { font-size: 9.5px; color: var(--text-main); text-align: center; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0px; white-space: nowrap;}
+        .kutu-baslik { font-size: 9.5px; color: var(--kutu-baslik-renk); text-align: center; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0px; white-space: nowrap;}
         
         input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type="number"] { -moz-appearance: textfield; }
@@ -698,10 +700,10 @@
                 <div class="form-group" id="grupKategori"><label>Kategori:</label><div class="custom-select-wrapper" id="wrapper-inputKategori"><input type="text" id="inputKategori" class="custom-select-input" autocomplete="off" placeholder="SEÇİNİZ..." readonly onclick="gosterCustom('inputKategori')"><div class="custom-select-options" id="options-inputKategori"><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'PLC')">PLC</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'EKRAN')">EKRAN</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'G.RÖLE')">G.RÖLE</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'KABLO')">KABLO</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'MMC KART')">MMC KART</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'KASALAR')">KASALAR</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'SÜRÜCÜ')">SÜRÜCÜ</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'MOTOR')">MOTOR</div><div class="custom-select-option" onclick="secCustomKategori(this, 'inputKategori', 'ŞALT')">ŞALT</div></div></div></div>
                 <div class="form-group" id="grupMarka"><label>Marka:</label><div class="custom-select-wrapper" id="wrapper-inputMarka"><input type="text" id="inputMarka" class="custom-select-input" autocomplete="off" placeholder="Örn: SIEMENS" oninput="this.value = temizKarakter(this.value); filtreleCustom('inputMarka')" onclick="gosterCustom('inputMarka')"><div class="custom-select-options" id="options-inputMarka"></div></div></div>
                 <div class="form-group form-grid-tam" id="grupKod"><label>Malzeme Kodu:</label><input type="text" id="inputKod" placeholder="Tam kodunu girin..." oninput="this.value = this.value.toLocaleUpperCase('tr-TR')"></div>
-                <div class="form-group"><label>2.El Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputIkinciEl', -1)">-</button><input type="number" id="inputIkinciEl" value="0"><button type="button" onclick="sayiDegistir('inputIkinciEl', 1)">+</button></div></div>
+                <div class="form-group"><label>İkinci El Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputIkinciEl', -1)">-</button><input type="number" id="inputIkinciEl" value="0"><button type="button" onclick="sayiDegistir('inputIkinciEl', 1)">+</button></div></div>
                 <div class="form-group"><label>Sıfır Kutusuz:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputSifirKutusuz', -1)">-</button><input type="number" id="inputSifirKutusuz" value="0"><button type="button" onclick="sayiDegistir('inputSifirKutusuz', 1)">+</button></div></div>
-                <div class="form-group"><label id="lblAcikKutu">Açık Kutulu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputAcikKutu', -1)">-</button><input type="number" id="inputAcikKutu" value="0"><button type="button" onclick="sayiDegistir('inputAcikKutu', 1)">+</button></div></div>
-                <div class="form-group"><label id="lblKapaliKutu">Kapalı Kutulu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputKapaliKutu', -1)">-</button><input type="number" id="inputKapaliKutu" value="0"><button type="button" onclick="sayiDegistir('inputKapaliKutu', 1)">+</button></div></div>
+                <div class="form-group"><label id="lblAcikKutu">Açık Kutu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputAcikKutu', -1)">-</button><input type="number" id="inputAcikKutu" value="0"><button type="button" onclick="sayiDegistir('inputAcikKutu', 1)">+</button></div></div>
+                <div class="form-group"><label id="lblKapaliKutu">Kapalı Kutu:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputKapaliKutu', -1)">-</button><input type="number" id="inputKapaliKutu" value="0"><button type="button" onclick="sayiDegistir('inputKapaliKutu', 1)">+</button></div></div>
                 <div class="form-group"><label>Arızalı Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputArizali', -1)">-</button><input type="number" id="inputArizali" value="0"><button type="button" onclick="sayiDegistir('inputArizali', 1)">+</button></div></div>
                 <div class="form-group"><label id="labelRafKasa">Raf No:</label><input type="text" id="inputRafNo" placeholder="Örn: A12" oninput="this.value = temizKarakter(this.value)"></div>
             </div>
@@ -826,10 +828,10 @@
 
             let degisimler = [];
             if (top !== top_eski) degisimler.push(`Genel Toplam: ${top_eski} ➔ ${top}`);
-            if (e !== e_eski) degisimler.push(`2.El (${e_eski} ➔ ${e})`);
+            if (e !== e_eski) degisimler.push(`İkinci El (${e_eski} ➔ ${e})`);
             if (s !== s_eski) degisimler.push(`Sıfır Kutusuz (${s_eski} ➔ ${s})`);
-            if (a !== a_eski) degisimler.push(`Açık Kutulu (${a_eski} ➔ ${a})`);
-            if (k !== k_eski) degisimler.push(`Kapalı Kutulu (${k_eski} ➔ ${k})`);
+            if (a !== a_eski) degisimler.push(`Açık Kutu (${a_eski} ➔ ${a})`);
+            if (k !== k_eski) degisimler.push(`Kapalı Kutu (${k_eski} ➔ ${k})`);
             if (r !== r_eski) degisimler.push(`Arızalı (${r_eski} ➔ ${r})`);
 
             let rafMetni = raf !== raf_eski ? `<br>Raf (${raf_eski || '-'} ➔ ${raf || '-'})` : '';
@@ -1251,10 +1253,10 @@
                         </div>
                         <div class="stok-sayilar">
                             <div class="stok-buton-alani mobil-gizle"><div class="kutu-baslik" style="opacity:0;">İŞLEM</div><button id="soruldu_btn_masaustu_${m.id}" class="btn-soruldu ${bSari}" ${sBtnA}>${sKisi}</button></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">2.EL</div><input type="number" id="ikinci_el_${m.id}" class="kutu-input" data-orj="${m.ikinci_el ?? 0}" value="${m.ikinci_el ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'ikinci_el', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'ikinci_el', 1)" ${dDurum}>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">SIFIR KUTUSUZ</span><span class="masaustu-gizle-inline">SIFIR K.SUZ</span></div><input type="number" id="sifir_kutusuz_${m.id}" class="kutu-input" data-orj="${m.sifir_kutusuz ?? 0}" value="${m.sifir_kutusuz ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', 1)" ${dDurum}>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">AÇIK KUTULU</span><span class="masaustu-gizle-inline">A.KUTU</span></div><input type="number" id="acik_${m.id}" class="kutu-input" data-orj="${m.acik_kutu ?? 0}" value="${m.acik_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', 1)" ${dDurum}>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">KAPALI KUTULU</span><span class="masaustu-gizle-inline">K.KUTU</span></div><input type="number" id="kapali_${m.id}" class="kutu-input" data-orj="${m.kapali_kutu ?? 0}" value="${m.kapali_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">İKİNCİ EL</span><span class="masaustu-gizle-inline">2.EL</span></div><input type="number" id="ikinci_el_${m.id}" class="kutu-input" data-orj="${m.ikinci_el ?? 0}" value="${m.ikinci_el ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'ikinci_el', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'ikinci_el', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik">SIFIR K.SUZ</div><input type="number" id="sifir_kutusuz_${m.id}" class="kutu-input" data-orj="${m.sifir_kutusuz ?? 0}" value="${m.sifir_kutusuz ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'sifir_kutusuz', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">AÇIK KUTU</span><span class="masaustu-gizle-inline">A.KUTU</span></div><input type="number" id="acik_${m.id}" class="kutu-input" data-orj="${m.acik_kutu ?? 0}" value="${m.acik_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'acik', 1)" ${dDurum}>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">KAPALI KUTU</span><span class="masaustu-gizle-inline">K.KUTU</span></div><input type="number" id="kapali_${m.id}" class="kutu-input" data-orj="${m.kapali_kutu ?? 0}" value="${m.kapali_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">ARIZALI</div><input type="number" id="arizali_${m.id}" class="kutu-input" style="color:var(--accent-red);" data-orj="${m.arizali ?? 0}" value="${m.arizali ?? 0}" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu mobil-gizle"><div class="kutu-baslik">TOPLAM</div><input type="number" id="toplam_${m.id}" class="kutu-input" data-orj="${m.toplam ?? 0}" value="${m.toplam ?? 0}" readonly><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">${rBaslik}</div><input type="text" id="raf_no_${m.id}" class="kutu-input kutu-input-raf" data-orj="${temizRaf}" value="${temizRaf}" oninput="this.value = temizKarakter(this.value)" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
@@ -1324,7 +1326,7 @@
             };
             const { error } = await sbClient.from(hTablo).insert([p]);
             if (!error) { 
-                await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kat}|MRK:${mar}] YENİ KAYIT (Toplam: ${top})<br>2.El (${e}) - S.Kutusuz (${s}) - A.Kutulu (${a})<br>K.Kutulu (${k}) - Arızalı (${r})`, kod }]);
+                await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kat}|MRK:${mar}] YENİ KAYIT (Toplam: ${top})<br>İkinci El (${e}) - Sıfır K.suz (${s}) - Açık Kutu (${a})<br>Kapalı Kutu (${k}) - Arızalı (${r})`, kod }]);
                 if(mar) { tumMarkalarSet.add(mar); markaOnerileriniDoldur([...tumMarkalarSet].sort()); }
                 document.getElementById('YeniEkleModal').style.display = 'none'; toastGoster("Eklendi."); stokGetir(true, true);
             } else { uyariGoster("Hata: " + (error.message || "Bilinmeyen Hata"), 'hata'); }
@@ -1411,8 +1413,8 @@
                         { header: 'MALZEME KODU', key: 'kod', width: 45 },
                         { header: 'İKİNCİ EL', key: 'ikinci_el', width: 14 },
                         { header: 'SIFIR KUTUSUZ', key: 'sifir_kutusuz', width: 16 },
-                        { header: 'AÇIK KUTULU', key: 'acik_kutu', width: 14 },
-                        { header: 'KAPALI KUTULU', key: 'kapali_kutu', width: 14 },
+                        { header: 'AÇIK KUTU', key: 'acik_kutu', width: 14 },
+                        { header: 'KAPALI KUTU', key: 'kapali_kutu', width: 14 },
                         { header: 'ARIZALI', key: 'arizali', width: 14 },
                         { header: 'TOPLAM', key: 'toplam', width: 14 },
                         { header: 'RAF / KASA NO', key: 'raf_no', width: 18 }
