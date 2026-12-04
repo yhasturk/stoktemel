@@ -220,6 +220,26 @@
         @keyframes shimmer { 0% { background-position: -468px 0; } 100% { background-position: 468px 0; } }
         .skeleton-kutu { background: var(--bg-card); background-image: linear-gradient(to right, var(--bg-card) 0%, var(--border-color) 20%, var(--bg-card) 40%, var(--bg-card) 100%); background-repeat: no-repeat; background-size: 800px 100%; animation: shimmer 1.2s infinite linear forwards; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); }
 
+        @keyframes kart-giris {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stok-satir-anim { animation: kart-giris 0.22s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+        #btnYukariCik {
+            position: fixed; bottom: 24px; right: 24px; z-index: 1500;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--bg-modal); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid var(--accent-cyan); color: var(--accent-cyan);
+            font-size: 20px; font-weight: 900; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            opacity: 0; pointer-events: none; transform: translateY(12px);
+            transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s, color 0.2s;
+        }
+        #btnYukariCik.goster { opacity: 0.85; pointer-events: auto; transform: translateY(0); }
+        #btnYukariCik:hover { opacity: 1; background: var(--accent-cyan); color: #fff; }
+
         #toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; pointer-events: none; }
         .toast-mesaj { min-width: 250px; background: var(--bg-toast); backdrop-filter: blur(10px); color: var(--text-main); padding: 14px 20px; border-radius: 10px; border-left: 4px solid var(--accent-green); box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.4s; opacity: 0; pointer-events: auto;}
         .toast-goster { transform: translateX(0); opacity: 1; }
@@ -493,6 +513,7 @@
             .istatistik-kutu { padding: 8px 5px !important; }
             .istatistik-kutu-deger { font-size: 18px !important; }
             .istatistik-kutu-baslik { font-size: 9px !important; margin-bottom: 2px !important;}
+            #btnYukariCik { bottom: 16px; right: 16px; width: 40px; height: 40px; font-size: 18px; }
         }
     </style>
 </head>
@@ -548,6 +569,13 @@
                 }
             }
         });
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('btnYukariCik');
+            if (!btn) return;
+            if (window.scrollY > 300) btn.classList.add('goster');
+            else btn.classList.remove('goster');
+        }, { passive: true });
         
         function gununTarihiGGAA() {
             const date = new Date();
@@ -574,6 +602,20 @@
             if (tarihKismi === fmt(bugun)) return `BUGÜN${saatKismi}`;
             if (tarihKismi === fmt(dun)) return `DÜN${saatKismi}`;
             return tarihStr;
+        }
+
+        function sayacAnimasyon(el, hedef, sure = 450) {
+            if (!el) return;
+            const sonDeger = Number(hedef) || 0;
+            const baslangic = performance.now();
+            function adim(simdi) {
+                const ilerleme = Math.min((simdi - baslangic) / sure, 1);
+                const yumusak = 1 - Math.pow(1 - ilerleme, 3);
+                const anlik = Math.round(sonDeger * yumusak);
+                el.innerText = anlik.toLocaleString('tr-TR');
+                if (ilerleme < 1) requestAnimationFrame(adim);
+            }
+            requestAnimationFrame(adim);
         }
 
         function getKategoriStil(kategoriAdi) {
@@ -731,6 +773,7 @@
         </div>
     </div>
 
+    <button id="btnYukariCik" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Yukarı Çık">↑</button>
     <div id="toast-container"></div>
 
     <script>
@@ -822,7 +865,7 @@
                 });
                 const elTop = document.getElementById(`toplam_${id}`); if (elTop) { elTop.classList.remove('islem-basarili'); void elTop.offsetWidth; elTop.classList.add('islem-basarili'); }
                 btnElement.classList.remove('islem-basarili-buton'); void btnElement.offsetWidth; btnElement.classList.add('islem-basarili-buton');
-                setTimeout(() => btnElement.disabled = false, 5000);
+                setTimeout(() => btnElement.disabled = false, 3000);
                 return;
             }
 
@@ -854,36 +897,66 @@
                 guncelleyen_kisi: guncelleyenAd
             };
 
+            // İYİMSER ARAYÜZ (Optimistic UI): Sunucu cevabını beklemeden anında görsel geri bildirim
+            const btnM = document.getElementById(`btn_guncelle_masaustu_${id}`);
+            const btnMob = document.getElementById(`btn_guncelle_mobil_${id}`);
+            const eskiBtnM = btnM ? btnM.innerHTML : '';
+            const eskiBtnMob = btnMob ? btnMob.innerHTML : '';
+
+            const alanlar = [
+                { prefix: 'ikinci_el', val: e.toString(), eski: e_eski.toString() },
+                { prefix: 'sifir_kutusuz', val: s.toString(), eski: s_eski.toString() },
+                { prefix: 'acik', val: a.toString(), eski: a_eski.toString() },
+                { prefix: 'kapali', val: k.toString(), eski: k_eski.toString() },
+                { prefix: 'arizali', val: r.toString(), eski: r_eski.toString() },
+                { prefix: 'raf_no', val: raf, eski: raf_eski }
+            ];
+
+            alanlar.forEach(item => {
+                const el = document.getElementById(`${item.prefix}_${id}`);
+                if (el && item.eski !== item.val) {
+                    el.classList.remove('islem-basarili'); void el.offsetWidth; el.classList.add('islem-basarili');
+                    el.setAttribute('data-orj', item.val);
+                }
+            });
+            const elTop = document.getElementById(`toplam_${id}`);
+            if (elTop && top_eski !== top) {
+                elTop.classList.remove('islem-basarili'); void elTop.offsetWidth; elTop.classList.add('islem-basarili');
+                elTop.setAttribute('data-orj', top.toString());
+            }
+
+            const gTarihAkilli = tarihFormatlaAkilli(yeniTarih);
+            if (btnM) btnM.innerHTML = `GÜNCELLE<span style="font-size:10px; font-weight:600; color:var(--accent-yellow); white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">Son: ${gTarihAkilli}</span><span style="font-size:10px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${guncelleyenAd}</span>`;
+            if (btnMob) btnMob.innerHTML = `GÜNCELLE<span style="font-size:9px; font-weight:500; white-space:nowrap; letter-spacing:-0.3px; font-family:'Inter',sans-serif;"><span style="color:var(--accent-yellow); font-weight:600;">En son: ${gTarihAkilli}</span> - ${guncelleyenAd}</span>`;
+            
+            btnElement.classList.remove('islem-basarili-buton'); void btnElement.offsetWidth; btnElement.classList.add('islem-basarili-buton');
+
             const { error } = await sbClient.from(tablo).update(payload).eq('id', id);
 
             if (!error) {
-                await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: logMetni, kod: kod }]);
-                [
-                    { prefix: 'ikinci_el', val: e.toString() },
-                    { prefix: 'sifir_kutusuz', val: s.toString() },
-                    { prefix: 'acik', val: a.toString() },
-                    { prefix: 'kapali', val: k.toString() },
-                    { prefix: 'arizali', val: r.toString() },
-                    { prefix: 'raf_no', val: raf }
-                ].forEach(item => {
+                sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: logMetni, kod: kod }]).then(() => null);
+                setTimeout(() => btnElement.disabled = false, 3000);
+            } else {
+                // Hata durumunda tüm değerleri ve butonları eski haline geri al
+                alanlar.forEach(item => {
                     const el = document.getElementById(`${item.prefix}_${id}`);
-                    if (el && el.getAttribute('data-orj') !== item.val) {
-                        el.classList.remove('islem-basarili'); void el.offsetWidth; el.classList.add('islem-basarili');
-                        el.setAttribute('data-orj', item.val);
+                    if (el) {
+                        el.classList.remove('islem-basarili');
+                        el.value = item.eski;
+                        el.setAttribute('data-orj', item.eski);
                     }
                 });
-                const elTop = document.getElementById(`toplam_${id}`);
-                if (elTop && elTop.getAttribute('data-orj') !== top.toString()) { elTop.classList.remove('islem-basarili'); void elTop.offsetWidth; elTop.classList.add('islem-basarili'); elTop.setAttribute('data-orj', top.toString()); }
-
-                const gTarihAkilli = tarihFormatlaAkilli(yeniTarih);
-                const btnM = document.getElementById(`btn_guncelle_masaustu_${id}`);
-                const btnMob = document.getElementById(`btn_guncelle_mobil_${id}`);
-                if (btnM) btnM.innerHTML = `GÜNCELLE<span style="font-size:10px; font-weight:600; color:var(--accent-yellow); white-space:nowrap; letter-spacing:-0.2px; font-family:'Inter',sans-serif;">Son: ${gTarihAkilli}</span><span style="font-size:10px; font-weight:700; white-space:nowrap; letter-spacing:0px; font-family:'Inter',sans-serif;">${guncelleyenAd}</span>`;
-                if (btnMob) btnMob.innerHTML = `GÜNCELLE<span style="font-size:9px; font-weight:500; white-space:nowrap; letter-spacing:-0.3px; font-family:'Inter',sans-serif;"><span style="color:var(--accent-yellow); font-weight:600;">En son: ${gTarihAkilli}</span> - ${guncelleyenAd}</span>`;
-                
-                btnElement.classList.remove('islem-basarili-buton'); void btnElement.offsetWidth; btnElement.classList.add('islem-basarili-buton');
-                setTimeout(() => btnElement.disabled = false, 5000);
-            } else { toastGoster("Hata: " + error.message, "hata"); btnElement.disabled = false; }
+                if (elTop) {
+                    elTop.classList.remove('islem-basarili');
+                    elTop.value = top_eski;
+                    elTop.setAttribute('data-orj', top_eski.toString());
+                }
+                if (btnM) btnM.innerHTML = eskiBtnM;
+                if (btnMob) btnMob.innerHTML = eskiBtnMob;
+                btnElement.classList.remove('islem-basarili-buton');
+                btnElement.disabled = false;
+                toastGoster("Kayıt başarısız, değerler geri alındı: " + error.message, "hata");
+            }
         }
         
         function sorulduOnayIste(id, tablo, mevcutSoranlarStr) { uyariGoster("Bu ürünü 24 saat boyunca soruldu işaretlemek ister misiniz?", "soruldu_onay", () => sorulduIsaretle(id, tablo, mevcutSoranlarStr)); }
@@ -1041,45 +1114,27 @@
                 </div>`;
 
             try {
-                let toplamMalzeme = 0; let kodSet = new Set(); const limit = 1000;
-                let bs = 0, dev = true;
-                while(dev) {
-                    const { data, error } = await sbClient.from('kat_2').select('kod, toplam, arizali, kategori').order('id').range(bs, bs + limit - 1);
-                    if (error) break;
-                    if (data && data.length > 0) {
-                        data.forEach(i => {
-                            toplamMalzeme += (i.toplam || 0) + (i.arizali || 0);
-                            if (i.kod && temizKarakter(i.kategori) !== 'KASALAR') kodSet.add(i.kod.toUpperCase());
-                        });
-                        bs += limit;
-                        if (data.length < limit) dev = false;
-                    } else { dev = false; }
-                }
-                let bs2 = 0, dev2 = true;
-                while(dev2) {
-                    const { data, error } = await sbClient.from('kat_1').select('kod, toplam, arizali').order('id').range(bs2, bs2 + limit - 1);
-                    if (error) break;
-                    if (data && data.length > 0) {
-                        data.forEach(i => {
-                            toplamMalzeme += (i.toplam || 0) + (i.arizali || 0);
-                            if (i.kod) kodSet.add(i.kod.toUpperCase());
-                        });
-                        bs2 += limit;
-                        if (data.length < limit) dev2 = false;
-                    } else { dev2 = false; }
-                }
+                const [istRes, logRes] = await Promise.all([
+                    sbClient.rpc('get_stok_istatistik'),
+                    sbClient.from('log_kayitlari').select('kullanici, islem, kod').order('tarih', { ascending: false }).limit(300)
+                ]);
+
+                const istRow = Array.isArray(istRes.data) ? istRes.data[0] : istRes.data;
+                const toplamMalzeme = istRow ? Number(istRow.toplam_malzeme || 0) : 0;
+                const toplamCesit = istRow ? Number(istRow.toplam_cesit || 0) : 0;
 
                 const istAlan = document.getElementById('istatistikAlani');
                 if (istAlan) {
                     istAlan.innerHTML = `
                         <div style="display: flex; gap: 10px; justify-content: center; width: 100%; max-width: 500px; margin: 0 auto;">
-                            <div class="istatistik-kutu" style="flex: 1; background: var(--bg-card); border: 1.5px solid var(--border-color); padding: 15px 5px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="istatistik-kutu-baslik">TOPLAM MALZEME</div><div class="istatistik-kutu-deger stat-1">${toplamMalzeme}</div></div>
-                            <div class="istatistik-kutu" style="flex: 1; background: var(--bg-card); border: 1.5px solid var(--border-color); padding: 15px 5px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="istatistik-kutu-baslik">TOPLAM ÇEŞİT</div><div class="istatistik-kutu-deger stat-2">${kodSet.size}</div></div>
+                            <div class="istatistik-kutu" style="flex: 1; background: var(--bg-card); border: 1.5px solid var(--border-color); padding: 15px 5px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="istatistik-kutu-baslik">TOPLAM MALZEME</div><div id="statToplamMalzeme" class="istatistik-kutu-deger stat-1">0</div></div>
+                            <div class="istatistik-kutu" style="flex: 1; background: var(--bg-card); border: 1.5px solid var(--border-color); padding: 15px 5px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="istatistik-kutu-baslik">TOPLAM ÇEŞİT</div><div id="statToplamCesit" class="istatistik-kutu-deger stat-2">0</div></div>
                         </div>`;
+                    sayacAnimasyon(document.getElementById('statToplamMalzeme'), toplamMalzeme, 450);
+                    sayacAnimasyon(document.getElementById('statToplamCesit'), toplamCesit, 450);
                 }
 
-                const { data: loglar } = await sbClient.from('log_kayitlari').select('kullanici, islem, kod').order('tarih', { ascending: false }).limit(300);
-                
+                const loglar = logRes.data;
                 let htmlGuncellemeler = ''; let adetG = 0;
                 let htmlYeniler = ''; let adetY = 0;
 
@@ -1199,7 +1254,7 @@
             if(!veriler || veriler.length === 0) { liste.innerHTML = '<div style="text-align:center; color:var(--accent-red); padding:30px; font-weight:600;">Kayıt bulunamadı.</div>'; return; }
             let tKartlar = ''; const suan = Date.now(); const iIsim = kullaniciAdiGetir(aktifKullaniciEmail).split(' ')[0]; const sorabilirMi = ['FAZLI', 'MUSTAFA', 'KANİ', 'ŞÜKRÜ', 'YASİN'].includes(iIsim) && aktifRol === 'duzenleyici';
 
-            veriler.forEach(m => {
+            veriler.forEach((m, idx) => {
                 const kBuyuk = temizKarakter(m.kategori); const isK = kBuyuk === 'KASALAR'; const fMar = temizKarakter(m.marka || '-'); const oKod = (m.kod || '').toLocaleUpperCase('tr-TR');
                 let isS = false, sKisi = "<span>SORULDU</span>", mSoranlar = "";
                 if (m.soruldu_vakti) { const gZ = suan - m.soruldu_vakti; if (gZ < 86400000) { isS = true; if(m.soruldu_kisi) { mSoranlar = m.soruldu_kisi; let d = mSoranlar.split(','); sKisi = d.length === 1 ? `<span>${d[0]}</span>` : `<span>${d[0]}</span><span class="soran-ayrac"></span><span>${d[1]}</span>`; } } }
@@ -1233,8 +1288,10 @@
                     mBut = `<div class="islem-buton-grup">${bg}${bk}${bd}${bs}</div>`; mobBut = `${bg}${bkm}${bd}${bs}`;
                 }
 
+                const delayMs = Math.min(idx * 18, 220);
+
                 tKartlar += `
-                    <div class="${isK ? 'stok-satir kasa-satir' : 'stok-satir'}">
+                    <div class="${isK ? 'stok-satir kasa-satir stok-satir-anim' : 'stok-satir stok-satir-anim'}" style="animation-delay: ${delayMs}ms;">
                         <div class="stok-baslik-konteyner">
                             <div class="masaustu-gorunum">
                                 <div class="bilgi-sol" style="display:flex; gap:8px;"><span class="${katBilgi.sinif}">${kHTML}</span><span class="marka-etiket">${fMar}</span></div>
@@ -1347,10 +1404,18 @@
             const logGövdesi = document.getElementById('logGövdesi'); logGövdesi.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:30px;">Kayıtlar çekiliyor...</div>';
             const { data: lData, error: lError } = await sbClient.from('log_kayitlari').select('*').order('tarih', { ascending: false }).limit(500);
             if (lError || !lData) { logGövdesi.innerHTML = '<div style="text-align:center; color:var(--accent-red); padding:30px;">Kayıtlar alınamadı!</div>'; return; }
-            const [r1, r2] = await Promise.all([sbClient.from('kat_2').select('kod, kategori, marka'), sbClient.from('kat_1').select('kod, kategori, marka')]);
-            const mMap = {}; [...(r1.data||[]), ...(r2.data||[])].forEach(m => { let kat = temizKarakter(m.kategori); let k = (m.kod || '').toLocaleUpperCase('tr-TR'); if(!mMap[k] || kat === 'KASALAR') mMap[k] = { kategori: kat, marka: temizKarakter(m.marka) }; });
-            const { data: uData } = await sbClient.from('kullanicilar').select('email'); let emailler = uData ? uData.map(u => u.email) : [];
-            tumLoglar = lData.map(log => { if(log.kullanici && !emailler.includes(log.kullanici)) emailler.push(log.kullanici); let kat='', mar=''; if (log.islem.startsWith('[CAT:')) { let b = log.islem.indexOf('] '); if (b !== -1) { let c = log.islem.substring(5, b).split('|MRK:'); kat = temizKarakter(c[0]); mar = temizKarakter(c[1]); } } const m = mMap[(log.kod||'').toLocaleUpperCase('tr-TR')] || { kategori: '-', marka: '-' }; return { ...log, _mapKategori: m.kategori, _mapMarka: m.marka, _logIciKategori: kat, _logIciMarka: mar }; });
+            tumLoglar = lData.map(log => {
+                let kat = '-', mar = '-';
+                if (log.islem && log.islem.startsWith('[CAT:')) {
+                    let b = log.islem.indexOf('] ');
+                    if (b !== -1) {
+                        let c = log.islem.substring(5, b).split('|MRK:');
+                        kat = temizKarakter(c[0]) || '-';
+                        mar = temizKarakter(c[1]) || '-';
+                    }
+                }
+                return { ...log, _logIciKategori: kat, _logIciMarka: mar };
+            });
             logAramaOnerileriniGuncelle(); loglariCiz(tumLoglar);
         }
 
@@ -1360,8 +1425,8 @@
             let h = '';
             dizi.forEach(l => {
                 const t = new Date(l.tarih).toLocaleString('tr-TR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); const u = kullaniciAdiGetir(l.kullanici);
-                let islem = l.islem, kat = l._mapKategori, mar = l._mapMarka;
-                if (islem.startsWith('[CAT:')) { let b = islem.indexOf('] '); if (b !== -1) { kat = l._logIciKategori || l._mapKategori; mar = l._logIciMarka || l._mapMarka; islem = islem.substring(b + 2); } }
+                let islem = l.islem || '', kat = l._logIciKategori || '-', mar = l._logIciMarka || '-';
+                if (islem.startsWith('[CAT:')) { let b = islem.indexOf('] '); if (b !== -1) { islem = islem.substring(b + 2); } }
                 l._gosterilenKategori = kat; l._gosterilenMarka = mar;
                 
                 const c = islem.includes('YENİ') ? 'var(--accent-green)' : (islem.includes('SİLİNDİ') ? 'var(--accent-red)' : 'var(--accent-blue)');
@@ -1380,7 +1445,7 @@
             if (!a) { loglariCiz(tumLoglar); return; }
             const f = tumLoglar.filter(l => {
                 if (krt === 'kod') { const at = a.replace(/[^A-Z0-9]/g, ''); const tK = temizKarakter(l.kod || '').replace(/[^A-Z0-9]/g, ''); let sI = 0; for (let i = 0; i < tK.length; i++) { let cK = tK[i], cA = at[sI]; if ((cK === 'I' || cK === 'İ') && (cA === 'I' || cA === 'İ')) sI++; else if (cK === cA) sI++; if (sI === at.length) return true; } return false; } 
-                else if (krt === 'marka') { return temizKarakter(l._gosterilenMarka || '').includes(a); } else if (krt === 'kategori') { return (l._gosterilenKategori || '').toLocaleUpperCase('tr-TR') === a; } else if (krt === 'kullanici') { return kullaniciAdiGetir(l.kullanici) === a; } return false;
+                else if (krt === 'marka') { return temizKarakter(l._gosterilenMarka || l._logIciMarka || '').includes(a); } else if (krt === 'kategori') { return (l._gosterilenKategori || l._logIciKategori || '').toLocaleUpperCase('tr-TR') === a; } else if (krt === 'kullanici') { return kullaniciAdiGetir(l.kullanici) === a; } return false;
             });
             loglariCiz(f, uAd, kAd);
         }
