@@ -1130,8 +1130,8 @@
                             <div class="istatistik-kutu" style="flex: 1; background: var(--bg-card); border: 1.5px solid var(--border-color); padding: 15px 5px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="istatistik-kutu-baslik">TOPLAM MALZEME</div><div id="statToplamMalzeme" class="istatistik-kutu-deger stat-1">0</div></div>
                             <div class="istatistik-kutu" style="flex: 1; background: var(--bg-card); border: 1.5px solid var(--border-color); padding: 15px 5px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="istatistik-kutu-baslik">TOPLAM ÇEŞİT</div><div id="statToplamCesit" class="istatistik-kutu-deger stat-2">0</div></div>
                         </div>`;
-                    sayacAnimasyon(document.getElementById('statToplamMalzeme'), toplamMalzeme, 450);
-                    sayacAnimasyon(document.getElementById('statToplamCesit'), toplamCesit, 450);
+                    sayacAnimasyon(document.getElementById('statToplamMalzeme'), toplamMalzeme, 900);
+                    sayacAnimasyon(document.getElementById('statToplamCesit'), toplamCesit, 900);
                 }
 
                 const loglar = logRes.data;
@@ -1539,7 +1539,7 @@
             fetch('sw.js', { cache: 'no-store' })
                 .then(r => r.text())
                 .then(txt => {
-                    const eslesme = txt.match(/stok-temel-(v[\d.]+)/);
+                    const eslesme = txt.match(/stok-temel-([\d.]+)/);
                     if (eslesme) {
                         window.aktifVersiyon = `(${eslesme[1]})`;
                         const el = document.getElementById('versiyonEtiket');
