@@ -1085,7 +1085,27 @@
         async function sifremiUnuttum() { const e = document.getElementById('authEmail').value.trim(); const msg = document.getElementById('authMesaj'); if(!e) { msg.style.color = "var(--accent-red)"; msg.innerText = "E-posta yazıp tıklayın."; return; } msg.style.color = "var(--accent-blue)"; msg.innerText = "Gönderiliyor..."; const { error } = await sbClient.auth.resetPasswordForEmail(e, { redirectTo: window.location.origin + window.location.pathname }); if (error) { msg.style.color = "var(--accent-red)"; msg.innerText = error.message; } else { msg.style.color = "var(--accent-green)"; msg.innerText = "Gönderildi!"; } }
         async function yeniSifreKaydet() { const s = document.getElementById('yeniSifreInput').value.trim(); const msg = document.getElementById('sifreSifirlaMesaj'); if(!s || s.length < 6) return; msg.style.color = "var(--accent-blue)"; msg.innerText = "Güncelleniyor..."; const { error } = await sbClient.auth.updateUser({ password: s }); if (error) { msg.style.color = "var(--accent-red)"; msg.innerText = error.message; } else { msg.style.color = "var(--accent-green)"; msg.innerText = "Başarılı! Yönlendiriliyorsunuz..."; setTimeout(() => { window.location.hash = ''; window.location.reload(); }, 2000); } }
         function cikisYap() { uyariGoster("Çıkış yapmak istediğinize emin misiniz?", "onay", async () => { await sbClient.auth.signOut(); window.location.reload(); }); }
-        function canliYayinBaslat() { sbClient.channel('stok-canli-takip').on('postgres_changes', { event: '*', schema: 'public', table: 'kat_2' }, p => { if (Date.now() - islemKilitZamani > 6000) stokGetir(true, true); }).on('postgres_changes', { event: '*', schema: 'public', table: 'kat_1' }, p => { if (Date.now() - islemKilitZamani > 6000) stokGetir(true, true); }).subscribe(); }
+        function kaydedilmemisDegisiklikVarMi() {
+    const aktif = document.activeElement;
+    if (aktif && aktif.classList && aktif.classList.contains('kutu-input')) return true;
+    const kutular = document.querySelectorAll('.kutu-input[data-orj]');
+    for (let i = 0; i < kutular.length; i++) {
+        if (kutular[i].value !== kutular[i].getAttribute('data-orj')) return true;
+    }
+    return false;
+}
+
+function canliYayinBaslat() {
+    const canliYenile = () => {
+        if (Date.now() - islemKilitZamani > 6000 && !kaydedilmemisDegisiklikVarMi()) {
+            stokGetir(true, true);
+        }
+    };
+    sbClient.channel('stok-canli-takip')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'kat_2' }, canliYenile)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'kat_1' }, canliYenile)
+        .subscribe();
+}
 
         async function oturumKontrolu() {
             const { data: { session } } = await sbClient.auth.getSession();
