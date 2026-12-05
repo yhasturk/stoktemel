@@ -435,13 +435,13 @@
         .ozet-liste-scroll { display: flex; flex-direction: column; gap: 6px; max-height: 278px; overflow-y: auto; padding-right: 4px; }
         .mobil-ozet-sekmeler { display: none; }
         .ozet-tablo { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 6px; }
-        .ozet-satir { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-ozet-satir); border-radius: 8px; font-size: 13px; }
-        .ozet-sol { display: flex; flex-direction: column; gap: 4px; text-align: left;}
-        .ozet-sag { text-align: right; }
-        .ozet-kod { font-weight: 700; color: var(--text-main); letter-spacing: 0.5px;}
+        .ozet-satir { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg-ozet-satir); border-radius: 8px; font-size: 13px; }
+        .ozet-sol { display: flex; flex-direction: column; gap: 4px; text-align: left; min-width: 0; flex: 1; }
+        .ozet-sag { text-align: right; flex-shrink: 0; white-space: nowrap; }
+        .ozet-kod { font-weight: 700; color: var(--text-main); letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .ozet-kisi { color: var(--text-muted); font-size: 10.5px; font-weight: 600; }
-        .ozet-adet-arti { color: var(--accent-green); font-weight: 800; background: rgba(16, 185, 129, 0.15); padding: 4px 8px; border-radius: 6px; font-size: 12px;}
-        .ozet-adet-eksi { color: var(--accent-red); font-weight: 800; background: rgba(239, 68, 68, 0.15); padding: 4px 8px; border-radius: 6px; font-size: 12px;}
+        .ozet-adet-arti { color: var(--accent-green); font-weight: 800; background: rgba(16, 185, 129, 0.15); padding: 4px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; display: inline-block; }
+        .ozet-adet-eksi { color: var(--accent-orange); font-weight: 800; background: rgba(245, 158, 11, 0.15); padding: 4px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; display: inline-block; }
 
         @media screen and (max-width: 650px) {
             .masaustu-gizle { display: flex !important; }
@@ -511,7 +511,7 @@
             
             .mobil-ozet-sekmeler { display: flex; gap: 6px; margin-top: 12px; margin-bottom: 8px; width: 100%; }
             .mobil-sekme-btn { flex: 1; padding: 10px 6px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer; text-transform: uppercase; transition: all 0.2s; }
-            .mobil-sekme-btn.aktif-satilan { border-color: var(--accent-red); color: var(--accent-red); background: rgba(239, 68, 68, 0.12); }
+            .mobil-sekme-btn.aktif-satilan { border-color: var(--accent-orange); color: var(--accent-orange); background: rgba(245, 158, 11, 0.12); }
             .mobil-sekme-btn.aktif-alinan { border-color: var(--accent-green); color: var(--accent-green); background: rgba(16, 185, 129, 0.12); }
             .iki-sutun-grid { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
             .ozet-tablo.mobil-gizli-tablo { display: none; }
@@ -1137,7 +1137,6 @@ function canliYayinBaslat() {
             const liste = document.getElementById('listeGövdesi');
             liste.innerHTML = `
                 <div class="karsilama-kutu">
-                    <span class="buyutec-simge">🔍</span>
                     <strong class="sistem-hazir-metin">Sistem hazır. <span id="versiyonEtiket" class="versiyon-etiket">${window.aktifVersiyon || ''}</span></strong>
                     <span style="display:inline-block; margin-bottom: 25px;">Malzeme kodu yazın veya filtreleri seçin.</span>
                     <div id="istatistikAlani" style="margin-bottom: 10px; font-weight: bold; color: var(--accent-cyan);">İstatistikler Hesaplanıyor...</div>
@@ -1145,12 +1144,9 @@ function canliYayinBaslat() {
                 </div>`;
 
             try {
-                const bugunBas = new Date();
-                bugunBas.setHours(0, 0, 0, 0);
-
                 const [istRes, logRes] = await Promise.all([
                     sbClient.rpc('get_stok_istatistik'),
-                    sbClient.from('log_kayitlari').select('tarih, kullanici, islem, kod').gte('tarih', bugunBas.toISOString()).order('tarih', { ascending: false }).limit(1000)
+                    sbClient.from('log_kayitlari').select('tarih, kullanici, islem, kod').order('tarih', { ascending: false }).limit(1000)
                 ]);
 
                 const istRow = Array.isArray(istRes.data) ? istRes.data[0] : istRes.data;
@@ -1169,70 +1165,95 @@ function canliYayinBaslat() {
                 }
 
                 const loglar = logRes.data;
+                const OZET_LIMIT = 250;
                 let htmlSatilanlar = ''; let adetSatilan = 0;
                 let htmlAlinanlar = ''; let adetAlinan = 0;
 
-                const saatGetir = (t) => {
+                const bugun = new Date();
+                const dun = new Date();
+                dun.setDate(bugun.getDate() - 1);
+                const tarihFmt = (dt) => String(dt.getDate()).padStart(2, '0') + '.' + String(dt.getMonth() + 1).padStart(2, '0') + '.' + dt.getFullYear();
+                const bugunStr = tarihFmt(bugun);
+                const dunStr = tarihFmt(dun);
+
+                const tarihSaatGetir = (t) => {
                     if (!t) return '';
                     const d = new Date(t);
                     if (isNaN(d.getTime())) return '';
-                    return String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0');
+                    const gunStr = tarihFmt(d);
+                    const saatStr = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+                    let tarihEtiket = gunStr;
+                    if (gunStr === bugunStr) tarihEtiket = 'BUGÜN';
+                    else if (gunStr === dunStr) tarihEtiket = 'DÜN';
+                    return `${tarihEtiket} / ${saatStr}`;
+                };
+
+                const kodKisalt = (k) => {
+                    const str = (k || '').toString().trim();
+                    return str.length > 20 ? str.substring(0, 20) + '...' : str;
                 };
 
                 if (loglar) {
                     loglar.forEach(log => {
+                        if (adetSatilan >= OZET_LIMIT && adetAlinan >= OZET_LIMIT) return;
                         const islem = log.islem || '';
-                        const saat = saatGetir(log.tarih);
-                        const kisiBilgi = `${kullaniciAdiGetir(log.kullanici)}${saat ? ' - ' + saat : ''}`;
+                        const zamanStr = tarihSaatGetir(log.tarih);
+                        const kisiBilgi = `${kullaniciAdiGetir(log.kullanici)}${zamanStr ? ' / ' + zamanStr : ''}`;
+                        const tamKod = (log.kod || '').toString().replace(/"/g, '&quot;');
+                        const kisaKod = kodKisalt(log.kod);
 
                         if (islem.includes('ÜRÜN SİLİNDİ')) {
-                            htmlSatilanlar += `<div class="ozet-satir"><div class="ozet-sol"><span class="ozet-kod">${log.kod}</span><span class="ozet-kisi">${kisiBilgi}</span></div><div class="ozet-sag"><span class="ozet-adet-eksi">SİLİNDİ</span></div></div>`;
-                            adetSatilan++;
+                            if (adetSatilan < OZET_LIMIT) {
+                                htmlSatilanlar += `<div class="ozet-satir"><div class="ozet-sol"><span class="ozet-kod" title="${tamKod}">${kisaKod}</span><span class="ozet-kisi">${kisiBilgi}</span></div><div class="ozet-sag"><span class="ozet-adet-eksi">SİLİNDİ</span></div></div>`;
+                                adetSatilan++;
+                            }
                         } else if (islem.includes('GÜNCELLEME')) {
                             const match = islem.match(/Genel Toplam:\s*(\d+)\s*➔\s*(\d+)/) || islem.match(/Toplam:\s*(\d+)\s*➔\s*(\d+)/);
                             if (match) {
                                 const eski = parseInt(match[1]);
                                 const yeni = parseInt(match[2]);
-                                if (yeni < eski) {
-                                    htmlSatilanlar += `<div class="ozet-satir"><div class="ozet-sol"><span class="ozet-kod">${log.kod}</span><span class="ozet-kisi">${kisiBilgi}</span></div><div class="ozet-sag"><span class="ozet-adet-eksi">${eski} ➔ ${yeni}</span></div></div>`;
+                                if (yeni < eski && adetSatilan < OZET_LIMIT) {
+                                    htmlSatilanlar += `<div class="ozet-satir"><div class="ozet-sol"><span class="ozet-kod" title="${tamKod}">${kisaKod}</span><span class="ozet-kisi">${kisiBilgi}</span></div><div class="ozet-sag"><span class="ozet-adet-eksi">${eski} ➔ ${yeni}</span></div></div>`;
                                     adetSatilan++;
-                                } else if (yeni > eski) {
-                                    htmlAlinanlar += `<div class="ozet-satir"><div class="ozet-sol"><span class="ozet-kod">${log.kod}</span><span class="ozet-kisi">${kisiBilgi}</span></div><div class="ozet-sag"><span class="ozet-adet-arti">${eski} ➔ ${yeni}</span></div></div>`;
+                                } else if (yeni > eski && adetAlinan < OZET_LIMIT) {
+                                    htmlAlinanlar += `<div class="ozet-satir"><div class="ozet-sol"><span class="ozet-kod" title="${tamKod}">${kisaKod}</span><span class="ozet-kisi">${kisiBilgi}</span></div><div class="ozet-sag"><span class="ozet-adet-arti">${eski} ➔ ${yeni}</span></div></div>`;
                                     adetAlinan++;
                                 }
                             }
                         } else if (islem.includes('YENİ KAYIT')) {
-                            const matchTop = islem.match(/Toplam:\s*(\d+)/);
-                            let t = 0;
-                            if (matchTop) {
-                                t = parseInt(matchTop[1]);
-                            } else {
-                                const matchPar = islem.match(/\((\d+)\)/g);
-                                if (matchPar) matchPar.forEach(m => { t += parseInt(m.replace(/\D/g, '')); });
+                            if (adetAlinan < OZET_LIMIT) {
+                                const matchTop = islem.match(/Toplam:\s*(\d+)/);
+                                let t = 0;
+                                if (matchTop) {
+                                    t = parseInt(matchTop[1]);
+                                } else {
+                                    const matchPar = islem.match(/\((\d+)\)/g);
+                                    if (matchPar) matchPar.forEach(m => { t += parseInt(m.replace(/\D/g, '')); });
+                                }
+                                htmlAlinanlar += `<div class="ozet-satir"><div class="ozet-sol"><span class="ozet-kod" title="${tamKod}">${kisaKod}</span><span class="ozet-kisi">${kisiBilgi}</span></div><div class="ozet-sag"><span class="ozet-adet-arti">Yeni +${t > 0 ? t : 1}</span></div></div>`;
+                                adetAlinan++;
                             }
-                            htmlAlinanlar += `<div class="ozet-satir"><div class="ozet-sol"><span class="ozet-kod">${log.kod}</span><span class="ozet-kisi">${kisiBilgi}</span></div><div class="ozet-sag"><span class="ozet-adet-arti">+${t > 0 ? t : 1}</span></div></div>`;
-                            adetAlinan++;
                         }
                     });
                 }
 
-                if (!htmlSatilanlar) htmlSatilanlar = '<div style="text-align:center; padding: 14px; color:var(--text-muted); font-size:12px;">Bugün stoktan düşen malzeme yok</div>';
-                if (!htmlAlinanlar) htmlAlinanlar = '<div style="text-align:center; padding: 14px; color:var(--text-muted); font-size:12px;">Bugün stoğa eklenen malzeme yok</div>';
+                if (!htmlSatilanlar) htmlSatilanlar = '<div style="text-align:center; padding: 14px; color:var(--text-muted); font-size:12px;">Stoktan düşen malzeme yok</div>';
+                if (!htmlAlinanlar) htmlAlinanlar = '<div style="text-align:center; padding: 14px; color:var(--text-muted); font-size:12px;">Stoğa eklenen malzeme yok</div>';
 
                 const oGrid = document.getElementById('ozetGridAlani');
                 if (oGrid) {
                     oGrid.innerHTML = `
                         <div class="mobil-ozet-sekmeler">
-                            <button type="button" id="btnSekmeSatilan" class="mobil-sekme-btn aktif-satilan" onclick="mobilOzetSekmeSec('satilan')">SATILANLAR (${adetSatilan})</button>
-                            <button type="button" id="btnSekmeAlinan" class="mobil-sekme-btn" onclick="mobilOzetSekmeSec('alinan')">ALINANLAR (${adetAlinan})</button>
+                            <button type="button" id="btnSekmeSatilan" class="mobil-sekme-btn aktif-satilan" onclick="mobilOzetSekmeSec('satilan')">SATILANLAR</button>
+                            <button type="button" id="btnSekmeAlinan" class="mobil-sekme-btn" onclick="mobilOzetSekmeSec('alinan')">ALINANLAR</button>
                         </div>
                         <div class="iki-sutun-grid">
                             <div id="tabloSatilanlar" class="ozet-tablo">
-                                <div class="ozet-baslik" style="color:var(--accent-red);">BUGÜN STOKTAN DÜŞENLER (SATILANLAR) - ${adetSatilan}</div>
+                                <div class="ozet-baslik" style="color:var(--accent-orange);">STOKTAN DÜŞENLER (SATILANLAR)</div>
                                 <div class="ozet-liste-scroll">${htmlSatilanlar}</div>
                             </div>
                             <div id="tabloAlinanlar" class="ozet-tablo mobil-gizli-tablo">
-                                <div class="ozet-baslik" style="color:var(--accent-green);">BUGÜN STOĞA EKLENENLER (ALINANLAR) - ${adetAlinan}</div>
+                                <div class="ozet-baslik" style="color:var(--accent-green);">STOĞA EKLENENLER (ALINANLAR)</div>
                                 <div class="ozet-liste-scroll">${htmlAlinanlar}</div>
                             </div>
                         </div>`;
