@@ -453,7 +453,7 @@
             .ana-baslik { margin-top: 20px !important; font-size: 24px; margin-bottom: 12px; text-align: center; width: 100%; display: block;}
             .baslik-ayrac, .baslik-alt { display: none !important; }
 
-            .sabit-ust-alan { border-bottom: none !important; box-shadow: none !important; }
+            .sabit-ust-alan { position: fixed !important; top: 0; left: 0; right: 0; width: 100%; z-index: 1000; background: var(--bg-dark) !important; border-bottom: 1px solid var(--border-color) !important; box-shadow: 0 4px 12px rgba(0,0,0,0.35) !important; }
             .stok-satir { padding: 8px 6px !important; gap: 6px; border-radius: 10px; }
             .container { padding: 0 6px !important; }
             
@@ -1123,6 +1123,8 @@ function canliYayinBaslat() {
         async function markalariArkaPlandaCek() { const { data, error } = await sbClient.rpc('get_unique_brands'); if (data) data.forEach(i => { if(i.marka) tumMarkalarSet.add(temizKarakter(i.marka).trim()); }); tumMarkalarSet.delete(''); tumMarkalarSet.delete('-'); markaOnerileriniDoldur([...tumMarkalarSet].sort()); }
 
         async function baslat() {
+
+            mobilUstBoslukAyarla();
             const liste = document.getElementById('listeGövdesi');
             liste.innerHTML = `
                 <div class="karsilama-kutu">
@@ -1598,6 +1600,20 @@ function canliYayinBaslat() {
         });
         window.addEventListener('load', ekranAcikTut);
         document.addEventListener('click', ekranAcikTut, { once: true });
+
+// MOBİLDE SABİT (FIXED) ÜST ALAN KADAR ALTTAN BOŞLUK BIRAK
+        function mobilUstBoslukAyarla() {
+            const ust = document.querySelector('.sabit-ust-alan');
+            const app = document.getElementById('anaUygulama');
+            if (!ust || !app) return;
+            if (window.innerWidth <= 650) {
+                app.style.paddingTop = ust.offsetHeight + 'px';
+            } else {
+                app.style.paddingTop = '0px';
+            }
+        }
+        window.addEventListener('resize', mobilUstBoslukAyarla);
+        window.addEventListener('load', () => setTimeout(mobilUstBoslukAyarla, 200));
         
     </script>
 </body>
