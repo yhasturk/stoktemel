@@ -424,6 +424,7 @@
         .karsilama-kutu { text-align:center; color:var(--text-muted); padding:30px 15px; font-size: 16px; border: 2px dashed var(--border-color); border-radius: 16px; margin: 10px auto; width: 100%; box-sizing: border-box; background: var(--bg-karsilama); }
         .buyutec-simge { font-size: 32px; display: block; margin-bottom: 15px; opacity: 0.7; }
         .sistem-hazir-metin { display:block; margin-bottom: 10px; color:var(--text-main); font-weight: bold; }
+        .sistem-alt-metin { display:block; margin-bottom: 25px; }
         .istatistik-kutu-deger { font-size: 24px; font-weight: 900; }
         .istatistik-kutu-baslik { font-size: 13px; text-transform: uppercase; margin-bottom: 5px; font-weight: 800; text-align: center; color: var(--text-muted); }
         
@@ -518,6 +519,8 @@
             .ozet-tablo .ozet-baslik { display: none; }
             .ozet-liste-scroll { max-height: 300px; }
             .karsilama-kutu { padding: 12px 8px !important; margin: 0 auto 5px auto !important; font-size: 12px !important;}
+            .sistem-hazir-metin { margin-top: 0 !important; margin-bottom: 12px !important; }
+            .sistem-alt-metin { margin-top: 0 !important; margin-bottom: 12px !important; }
             #istatistikAlani { margin-bottom: 8px !important; }
             .istatistik-kutu { padding: 8px 5px !important; }
             .istatistik-kutu-deger { font-size: 18px !important; }
@@ -1138,7 +1141,7 @@ function canliYayinBaslat() {
             liste.innerHTML = `
                 <div class="karsilama-kutu">
                     <strong class="sistem-hazir-metin">Sistem hazır. <span id="versiyonEtiket" class="versiyon-etiket">${window.aktifVersiyon || ''}</span></strong>
-                    <span style="display:inline-block; margin-bottom: 25px;">Malzeme kodu yazın veya filtreleri seçin.</span>
+                    <span class="sistem-alt-metin">Malzeme kodu yazın veya filtreleri seçin.</span>
                     <div id="istatistikAlani" style="margin-bottom: 10px; font-weight: bold; color: var(--accent-cyan);">İstatistikler Hesaplanıyor...</div>
                     <div id="ozetGridAlani"></div>
                 </div>`;
@@ -1188,9 +1191,9 @@ function canliYayinBaslat() {
                     return `${tarihEtiket} / ${saatStr}`;
                 };
 
-                const kodKisalt = (k) => {
+                const kodKisalt = (k, limit) => {
                     const str = (k || '').toString().trim();
-                    return str.length > 20 ? str.substring(0, 20) + '...' : str;
+                    return str.length > limit ? str.substring(0, limit) + '...' : str;
                 };
 
                 if (loglar) {
@@ -1200,7 +1203,7 @@ function canliYayinBaslat() {
                         const zamanStr = tarihSaatGetir(log.tarih);
                         const kisiBilgi = `${kullaniciAdiGetir(log.kullanici)}${zamanStr ? ' / ' + zamanStr : ''}`;
                         const tamKod = (log.kod || '').toString().replace(/"/g, '&quot;');
-                        const kisaKod = kodKisalt(log.kod);
+                        const kisaKod = `<span class="mobil-gizle-inline">${kodKisalt(log.kod, 35)}</span><span class="masaustu-gizle-inline">${kodKisalt(log.kod, 20)}</span>`;
 
                         if (islem.includes('ÜRÜN SİLİNDİ')) {
                             if (adetSatilan < OZET_LIMIT) {
