@@ -137,7 +137,7 @@
         body.theme-snow .sari-yan-son { animation: pulse-sari-metin-light 1.2s infinite ease-in-out !important; }
 
         * { box-sizing: border-box; }
-        body { background-color: var(--bg-dark); color: var(--text-main); font-family: 'Inter', system-ui, -apple-system, sans-serif; padding: 0; margin: 0; overflow-x: hidden; width: 100%; -webkit-font-smoothing: antialiased; transition: background-color 0.3s, color 0.3s; }
+        body { background-color: var(--bg-dark); color: var(--text-main); font-family: 'Inter', system-ui, -apple-system, sans-serif; padding: 0; margin: 0; overflow-x: clip; width: 100%; -webkit-font-smoothing: antialiased; transition: background-color 0.3s, color 0.3s; }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-dark); }
         ::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
@@ -450,7 +450,7 @@
             .ust-bosluklu-container { padding-top: 12px !important; padding-bottom: 12px !important; }
             .liste-alani { padding-top: 6px !important; }
             
-            .ana-baslik { margin-top: 20px !important; font-size: 24px; margin-bottom: 12px; text-align: center; width: 100%; display: block;}
+            .ana-baslik { margin-top: 4px !important; font-size: 24px; margin-bottom: 12px; text-align: center; width: 100%; display: block;}
             .baslik-ayrac, .baslik-alt { display: none !important; }
 
             .sabit-ust-alan { border-bottom: none !important; box-shadow: none !important; }
@@ -1336,7 +1336,7 @@ function canliYayinBaslat() {
                             <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">KAPALI KUTU</span><span class="masaustu-gizle-inline">K.KUTU</span></div><input type="number" id="kapali_${m.id}" class="kutu-input" data-orj="${m.kapali_kutu ?? 0}" value="${m.kapali_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">ARIZA/KIRIK</div><input type="number" id="arizali_${m.id}" class="kutu-input" style="color:var(--accent-red);" data-orj="${m.arizali ?? 0}" value="${m.arizali ?? 0}" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu mobil-gizle"><div class="kutu-baslik">TOPLAM</div><input type="number" id="toplam_${m.id}" class="kutu-input" data-orj="${m.toplam ?? 0}" value="${m.toplam ?? 0}" readonly><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">${rBaslik}</div><input type="text" id="raf_no_${m.id}" class="kutu-input kutu-input-raf" data-orj="${temizRaf}" value="${temizRaf}" oninput="this.value = temizKarakter(this.value)" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik">${rBaslik}</div><input type="text" id="raf_no_${m.id}" class="kutu-input kutu-input-raf" data-orj="${temizRaf}" value="${temizRaf}" autocapitalize="characters" autocorrect="off" spellcheck="false" oninput="this.value = temizKarakter(this.value)" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
                             <div class="stok-buton-alani mobil-gizle"><div class="kutu-baslik" style="opacity:0;">İŞLEM</div>${bGM}</div>
                         </div>
                         <div class="mobil-guncelle-btn-kutu masaustu-gizle">${bGMob}<button id="soruldu_btn_mobil_${m.id}" class="btn-soruldu ${bSari}" ${sBtnA}>${sKisi}</button></div>
@@ -1568,6 +1568,37 @@ function canliYayinBaslat() {
                 })
                 .catch(() => {});
         }
+
+// 1) TÜM METİN KUTULARINDA MOBİL KLAVYEYİ BÜYÜK HARF MODUNDA AÇ
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('input[type="text"]').forEach(inp => {
+                if (!inp.hasAttribute('readonly')) {
+                    inp.setAttribute('autocapitalize', 'characters');
+                    inp.setAttribute('autocorrect', 'off');
+                    inp.setAttribute('spellcheck', 'false');
+                }
+            });
+        });
+
+        // 2) UYGULAMA AÇIKKEN TELEFON EKRANINI AÇIK TUT (WAKE LOCK)
+        let ekranKilidi = null;
+        async function ekranAcikTut() {
+            if (!('wakeLock' in navigator)) return;
+            try {
+                if (ekranKilidi !== null && !ekranKilidi.released) return;
+                ekranKilidi = await navigator.wakeLock.request('screen');
+                ekranKilidi.addEventListener('release', () => { ekranKilidi = null; });
+            } catch (err) {
+                console.log('Wake Lock aktif edilemedi:', err.name);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') ekranAcikTut();
+        });
+        window.addEventListener('load', ekranAcikTut);
+        document.addEventListener('click', ekranAcikTut, { once: true });
+        
     </script>
 </body>
 </html>
