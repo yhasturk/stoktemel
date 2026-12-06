@@ -12,9 +12,9 @@
     <!-- PWA UYGULAMA KİMLİK KARTLARI -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#18181b">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffffff'/%3E%3Ctext x='50' y='63' font-size='38' font-family='Arial' font-weight='900' text-anchor='middle'%3E%3Ctspan fill='%23dc2626'%3ET%3C/tspan%3E%3Ctspan fill='%23000000'%3EO%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffffff'/%3E%3Ctext x='50' y='63' font-size='40' font-family='Arial' font-weight='900' text-anchor='middle'%3E%3Ctspan fill='%23dc2626'%3ET%3C/tspan%3E%3Ctspan fill='%23000000'%3EO%3C/tspan%3E%3C/text%3E%3C/svg%3E">
     
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffffff'/%3E%3Ctext x='50' y='63' font-size='38' font-family='Arial' font-weight='900' text-anchor='middle'%3E%3Ctspan fill='%23dc2626'%3ET%3C/tspan%3E%3Ctspan fill='%23000000'%3EO%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffffff'/%3E%3Ctext x='50' y='63' font-size='40' font-family='Arial' font-weight='900' text-anchor='middle'%3E%3Ctspan fill='%23dc2626'%3ET%3C/tspan%3E%3Ctspan fill='%23000000'%3EO%3C/tspan%3E%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
@@ -442,7 +442,7 @@
         .ozet-kod { font-weight: 700; color: var(--text-main); letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .ozet-kisi { color: var(--text-muted); font-size: 10.5px; font-weight: 600; }
         .ozet-adet-arti { color: var(--accent-green); font-weight: 800; background: rgba(16, 185, 129, 0.15); padding: 4px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; display: inline-block; }
-        .ozet-adet-eksi { color: var(--accent-orange); font-weight: 800; background: rgba(245, 158, 11, 0.15); padding: 4px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; display: inline-block; }
+        .ozet-adet-eksi { color: #c95b67; font-weight: 800; background: rgba(201, 91, 103, 0.16); padding: 4px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; display: inline-block; }
 
         @media screen and (max-width: 650px) {
             .masaustu-gizle { display: flex !important; }
@@ -512,7 +512,7 @@
             
             .mobil-ozet-sekmeler { display: flex; gap: 6px; margin-top: 12px; margin-bottom: 8px; width: 100%; }
             .mobil-sekme-btn { flex: 1; padding: 10px 6px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer; text-transform: uppercase; transition: all 0.2s; }
-            .mobil-sekme-btn.aktif-satilan { border-color: var(--accent-orange); color: var(--accent-orange); background: rgba(245, 158, 11, 0.12); }
+            .mobil-sekme-btn.aktif-satilan { border-color: #c95b67; color: #c95b67; background: rgba(201, 91, 103, 0.16); }
             .mobil-sekme-btn.aktif-alinan { border-color: var(--accent-green); color: var(--accent-green); background: rgba(16, 185, 129, 0.12); }
             .iki-sutun-grid { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
             .ozet-tablo.mobil-gizli-tablo { display: none; }
@@ -1252,7 +1252,7 @@ function canliYayinBaslat() {
                         </div>
                         <div class="iki-sutun-grid">
                             <div id="tabloSatilanlar" class="ozet-tablo">
-                                <div class="ozet-baslik" style="color:var(--accent-orange);">STOKTAN DÜŞENLER (SATILANLAR)</div>
+                                <div class="ozet-baslik" style="color:#c95b67;">STOKTAN DÜŞENLER (SATILANLAR)</div>
                                 <div class="ozet-liste-scroll">${htmlSatilanlar}</div>
                             </div>
                             <div id="tabloAlinanlar" class="ozet-tablo mobil-gizli-tablo">
