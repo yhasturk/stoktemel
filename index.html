@@ -164,7 +164,7 @@
 
         .ana-baslik { font-family: 'Montserrat', sans-serif; text-align: center; margin: 0 auto 15px auto; font-size: 26px; letter-spacing: 0.5px; font-weight: 900; width: 100%; color: var(--text-main); }
         
-        @keyframes header-soft-akis { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+        @keyframes header-soft-akis { 0% { background-position: 100% center; } 100% { background-position: 0% center; } }
         .baslik-ana-metin {
             background: linear-gradient(to right, var(--text-main) 40%, var(--accent-red) 50%, var(--text-main) 60%);
             background-size: 200% auto;
@@ -172,7 +172,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: header-soft-akis 15s linear infinite;
+            animation: header-soft-akis 7.5s ease-in-out infinite alternate;
             display: inline-block;
         }
         
