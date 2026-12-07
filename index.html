@@ -766,12 +766,12 @@
                 <div class="form-group"><label>Arızalı Adet:</label><div class="sayi-input-grup"><button type="button" onclick="sayiDegistir('inputArizali', -1)">-</button><input type="number" id="inputArizali" value="0"><button type="button" onclick="sayiDegistir('inputArizali', 1)">+</button></div></div>
                 <div class="form-group"><label id="labelRafKasa">Raf No:</label><input type="text" id="inputRafNo" placeholder="Örn: A12" oninput="this.value = temizKarakter(this.value)"></div>
             </div>
-            <div class="modal-buttons"><button id="btnModalKaydet" class="btn-kaydet" onclick="yeniVeriKaydet()">Kaydet</button><button class="btn-iptal" onclick="document.getElementById('YeniEkleModal').style.display='none'">İptal</button></div>
+            <div class="modal-buttons"><button id="btnModalKaydet" class="btn-kaydet" onclick="yeniVeriKaydet()">Kaydet</button><button class="btn-iptal" onclick="if(!kayitIslemde) document.getElementById('YeniEkleModal').style.display='none'">İptal</button></div>
         </div>
     </div>
     
     <div id="DuzenleModal" class="modal">
-        <div class="modal-content"><h3 style="color: var(--accent-orange);">HIZLI DÜZENLE</h3><input type="hidden" id="duzenleUrunId"><input type="hidden" id="duzenleTablo"><input type="hidden" id="duzenleEskiKategori"><input type="hidden" id="duzenleEskiMarka"><input type="hidden" id="duzenleEskiKod"><div class="form-grid"><div class="form-group form-grid-tam"><label>Kategori:</label><div class="custom-select-wrapper" id="wrapper-duzenleKategori"><input type="text" id="duzenleKategori" class="custom-select-input" autocomplete="off" placeholder="SEÇİNİZ..." readonly onclick="gosterCustom('duzenleKategori')"><div class="custom-select-options" id="options-duzenleKategori"><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'PLC')">PLC</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'EKRAN')">EKRAN</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'G.RÖLE')">G.RÖLE</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'KABLO')">KABLO</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'MMC KART')">MMC KART</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'KASALAR')">KASALAR</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'SÜRÜCÜ')">SÜRÜCÜ</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'MOTOR')">MOTOR</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'ŞALT')">ŞALT</div></div></div></div><div class="form-group form-grid-tam"><label>Marka:</label><div class="custom-select-wrapper" id="wrapper-duzenleMarka"><input type="text" id="duzenleMarka" class="custom-select-input" autocomplete="off" placeholder="Örn: SIEMENS" oninput="this.value = temizKarakter(this.value); filtreleCustom('duzenleMarka')" onclick="gosterCustom('duzenleMarka')"><div class="custom-select-options" id="options-duzenleMarka"></div></div></div><div class="form-group form-grid-tam"><label>Malzeme Kodu:</label><input type="text" id="duzenleKod" placeholder="Tam kodunu girin..." oninput="this.value = this.value.toLocaleUpperCase('tr-TR')"></div></div><div class="modal-buttons"><button id="btnDuzenleKaydet" class="btn-kaydet" onclick="duzenleVeriKaydet()">Güncelle</button><button class="btn-iptal" onclick="document.getElementById('DuzenleModal').style.display='none'">İptal</button></div></div>
+        <div class="modal-content"><h3 style="color: var(--accent-orange);">HIZLI DÜZENLE</h3><input type="hidden" id="duzenleUrunId"><input type="hidden" id="duzenleTablo"><input type="hidden" id="duzenleEskiKategori"><input type="hidden" id="duzenleEskiMarka"><input type="hidden" id="duzenleEskiKod"><div class="form-grid"><div class="form-group form-grid-tam"><label>Kategori:</label><div class="custom-select-wrapper" id="wrapper-duzenleKategori"><input type="text" id="duzenleKategori" class="custom-select-input" autocomplete="off" placeholder="SEÇİNİZ..." readonly onclick="gosterCustom('duzenleKategori')"><div class="custom-select-options" id="options-duzenleKategori"><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'PLC')">PLC</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'EKRAN')">EKRAN</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'G.RÖLE')">G.RÖLE</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'KABLO')">KABLO</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'MMC KART')">MMC KART</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'KASALAR')">KASALAR</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'SÜRÜCÜ')">SÜRÜCÜ</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'MOTOR')">MOTOR</div><div class="custom-select-option" onclick="secCustomKategori(this, 'duzenleKategori', 'ŞALT')">ŞALT</div></div></div></div><div class="form-group form-grid-tam"><label>Marka:</label><div class="custom-select-wrapper" id="wrapper-duzenleMarka"><input type="text" id="duzenleMarka" class="custom-select-input" autocomplete="off" placeholder="Örn: SIEMENS" oninput="this.value = temizKarakter(this.value); filtreleCustom('duzenleMarka')" onclick="gosterCustom('duzenleMarka')"><div class="custom-select-options" id="options-duzenleMarka"></div></div></div><div class="form-group form-grid-tam"><label>Malzeme Kodu:</label><input type="text" id="duzenleKod" placeholder="Tam kodunu girin..." oninput="this.value = this.value.toLocaleUpperCase('tr-TR')"></div></div><div class="modal-buttons"><button id="btnDuzenleKaydet" class="btn-kaydet" onclick="duzenleVeriKaydet()">Güncelle</button><button class="btn-iptal" onclick="if(!duzenleIslemde) document.getElementById('DuzenleModal').style.display='none'">İptal</button></div></div>
     </div>
 
     <div id="LogModal" class="modal">
@@ -808,6 +808,9 @@
         let customOptionsMarkaListesi = [];
         let aramaLimiti = 50;
         let islemKilitZamani = 0;
+        let kayitIslemde = false;
+        let gYeniVeriCalisiyor = false;
+        let duzenleIslemde = false;
         let aktifSorulduZamanlayicilari = []; 
 
         const kullaniciSozlugu = {
@@ -1012,7 +1015,7 @@
             else { rLbl.innerText = 'Raf No:'; rInp.placeholder = "Örn: A12"; }
         }
 
-        function uyariGoster(mesaj, tip, onTamamCallback) {
+        function uyariGoster(mesaj, tip, onTamamCallback, onIptalCallback) {
             document.getElementById('CustomModalMesaj').innerHTML = mesaj; const modal = document.getElementById('CustomModal'); const baslik = document.getElementById('CustomModalBaslik');
             const btnT = document.getElementById('btnCustomTamam'); const btnG = document.getElementById('btnCustomGeri');
             const yBtnT = btnT.cloneNode(true); btnT.parentNode.replaceChild(yBtnT, btnT); const yBtnG = btnG.cloneNode(true); btnG.parentNode.replaceChild(yBtnG, btnG);
@@ -1020,33 +1023,37 @@
             
             yBtnT.className = 'btn-kaydet';
             yBtnG.className = 'btn-iptal';
+            let onayTiklandi = false;
 
             if (tip === 'hata') { 
                 baslik.style.color = 'var(--accent-red)'; baslik.innerText = "Uyarı"; 
                 yBtnT.innerText = "Tamam"; yBtnG.innerText = "Geri"; 
-                yBtnT.onclick = yBtnG.onclick = () => modal.style.display = 'none'; 
+                yBtnT.onclick = yBtnG.onclick = () => { modal.style.display = 'none'; if(onIptalCallback) onIptalCallback(); }; 
             } 
             else if (tip === 'onay') { 
                 baslik.style.color = 'var(--accent-blue)'; baslik.innerText = "Onay Gerekli"; 
                 yBtnT.innerText = "Tamam"; yBtnG.innerText = "İptal"; 
-                yBtnT.onclick = () => { modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); }; yBtnG.onclick = () => modal.style.display = 'none'; 
+                yBtnT.onclick = () => { if (onayTiklandi) return; onayTiklandi = true; modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); };
+                yBtnG.onclick = () => { modal.style.display = 'none'; if(onIptalCallback) onIptalCallback(); }; 
             } 
             else if (tip === 'soruldu_onay') { 
                 baslik.style.color = 'var(--accent-orange)'; baslik.innerText = "Soruldu"; 
                 yBtnT.innerText = "EVET"; yBtnG.innerText = "HAYIR"; 
-                yBtnT.onclick = () => { modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); }; yBtnG.onclick = () => modal.style.display = 'none'; 
+                yBtnT.onclick = () => { if (onayTiklandi) return; onayTiklandi = true; modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); };
+                yBtnG.onclick = () => { modal.style.display = 'none'; if(onIptalCallback) onIptalCallback(); }; 
             } 
             else if (tip === 'basari') { 
                 baslik.style.color = 'var(--accent-green)'; baslik.innerText = "Başarılı"; 
                 yBtnT.innerText = "Tamam"; yBtnG.style.display = 'none'; 
-                yBtnT.onclick = () => { modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); }; 
+                yBtnT.onclick = () => { if (onayTiklandi) return; onayTiklandi = true; modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); }; 
             } 
             else if (tip === 'sil_onay') { 
                 baslik.style.color = 'var(--accent-red)'; baslik.innerText = "SİLME ONAYI"; baslik.classList.add('hizli-flas'); 
                 yBtnT.innerText = "SİL"; yBtnG.innerText = "İptal"; 
                 yBtnT.className = 'btn-iptal';
                 yBtnG.className = 'btn-kaydet';
-                yBtnT.onclick = () => { modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); }; yBtnG.onclick = () => modal.style.display = 'none'; 
+                yBtnT.onclick = () => { if (onayTiklandi) return; onayTiklandi = true; modal.style.display = 'none'; if(onTamamCallback) onTamamCallback(); };
+                yBtnG.onclick = () => { modal.style.display = 'none'; if(onIptalCallback) onIptalCallback(); }; 
             }
         }
 
@@ -1329,29 +1336,58 @@ function canliYayinBaslat() {
         function editModalAc(id, tablo, kod, marka, kategori) { document.getElementById('duzenleUrunId').value = id; document.getElementById('duzenleTablo').value = tablo; document.getElementById('duzenleEskiKategori').value = kategori; document.getElementById('duzenleEskiMarka').value = marka; document.getElementById('duzenleEskiKod').value = kod; document.getElementById('duzenleKategori').value = kategori; document.getElementById('duzenleMarka').value = marka; document.getElementById('duzenleKod').value = kod; document.getElementById('DuzenleModal').style.display = 'flex'; }
 
         async function duzenleVeriKaydet() {
+            if (duzenleIslemde) return;
             const id = document.getElementById('duzenleUrunId').value; const tablo = document.getElementById('duzenleTablo').value; const esKat = document.getElementById('duzenleEskiKategori').value; const esMar = document.getElementById('duzenleEskiMarka').value; const esKod = document.getElementById('duzenleEskiKod').value;
             const yeKat = temizKarakter(document.getElementById('duzenleKategori').value.trim()); const yeMar = temizKarakter(document.getElementById('duzenleMarka').value.trim()); const yeKod = document.getElementById('duzenleKod').value.trim().toLocaleUpperCase('tr-TR');
             if (!yeKat || !yeMar || !yeKod) { uyariGoster("Lütfen alanları doldurun.", "hata"); return; }
             if (esKat === yeKat && esMar === yeMar && esKod === yeKod) { document.getElementById('DuzenleModal').style.display = 'none'; return; }
             if (['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(esKat) !== ['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(yeKat)) { uyariGoster("Kategori değişimi tablo yapısını bozar. Ürünü silip baştan ekleyin.", "hata"); return; }
-            
-            if (esKod !== yeKod && yeKat !== 'KASALAR') { 
-                const [r1, r2] = await Promise.all([
-                    sbClient.from('kat_2').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR'),
-                    sbClient.from('kat_1').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR')
-                ]);
-                let d1 = r1.data || []; let d2 = r2.data || [];
-                if (tablo === 'kat_2') d1 = d1.filter(i => String(i.id) !== String(id));
-                if (tablo === 'kat_1') d2 = d2.filter(i => String(i.id) !== String(id));
-                if (d1.length > 0 || d2.length > 0) { 
-                    uyariGoster("Bu kod sisteme kayıtlı!", 'hata'); return; 
-                } 
+
+            duzenleIslemde = true;
+            const btn = document.getElementById('btnDuzenleKaydet');
+            if (btn) { btn.disabled = true; btn.innerHTML = "Kontrol ediliyor..."; }
+
+            try {
+                if (esKod !== yeKod && yeKat !== 'KASALAR') { 
+                    const [r1, r2] = await Promise.all([
+                        sbClient.from('kat_2').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR'),
+                        sbClient.from('kat_1').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR')
+                    ]);
+                    if (r1.error || r2.error) {
+                        uyariGoster("Kod kontrolü yapılamadı, internet bağlantınızı kontrol edip tekrar deneyin.", 'hata');
+                        return;
+                    }
+                    let d1 = r1.data || []; let d2 = r2.data || [];
+                    if (tablo === 'kat_2') d1 = d1.filter(i => String(i.id) !== String(id));
+                    if (tablo === 'kat_1') d2 = d2.filter(i => String(i.id) !== String(id));
+                    if (d1.length > 0 || d2.length > 0) { 
+                        uyariGoster("Bu kod sisteme kayıtlı!", 'hata'); return; 
+                    } 
+                }
+                
+                if (btn) btn.innerHTML = "Kaydediliyor...";
+                islemKilitZamani = Date.now();
+                const { error } = await sbClient.from(tablo).update({ kategori: yeKat, marka: yeMar, kod: yeKod }).eq('id', id);
+                if (!error) {
+                    let logM = `[CAT:${yeKat}|MRK:${yeMar}] KİMLİK GÜNCELLEMESİ<br>`;
+                    let d = [];
+                    if (esKat !== yeKat) d.push(`Kategori: ${esKat} ➔ ${yeKat}`);
+                    if (esMar !== yeMar) d.push(`Marka: ${esMar} ➔ ${yeMar}`);
+                    if (esKod !== yeKod) d.push(`Kod: ${esKod} ➔ ${yeKod}`);
+                    await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: logM + d.join(' | '), kod: yeKod }]);
+                    if (yeMar) { tumMarkalarSet.add(yeMar); markaOnerileriniDoldur([...tumMarkalarSet].sort()); }
+                    document.getElementById('DuzenleModal').style.display = 'none';
+                    stokGetir(true, true);
+                    toastGoster("Güncellendi.");
+                } else {
+                    toastGoster("Hata: " + error.message, "hata");
+                }
+            } catch (err) {
+                toastGoster("Bağlantı hatası: " + (err.message || "İşlem tamamlanamadı."), "hata");
+            } finally {
+                duzenleIslemde = false;
+                if (btn) { btn.disabled = false; btn.innerHTML = "Güncelle"; }
             }
-            
-            const btn = document.getElementById('btnDuzenleKaydet'); btn.disabled = true; btn.innerHTML = "Kaydediliyor...";
-            const { error } = await sbClient.from(tablo).update({ kategori: yeKat, marka: yeMar, kod: yeKod }).eq('id', id);
-            if (!error) { let logM = `[CAT:${yeKat}|MRK:${yeMar}] KİMLİK GÜNCELLEMESİ<br>`; let d = []; if (esKat !== yeKat) d.push(`Kategori: ${esKat} ➔ ${yeKat}`); if (esMar !== yeMar) d.push(`Marka: ${esMar} ➔ ${yeMar}`); if (esKod !== yeKod) d.push(`Kod: ${esKod} ➔ ${yeKod}`); await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: logM + d.join(' | '), kod: yeKod }]); if(yeMar) { tumMarkalarSet.add(yeMar); markaOnerileriniDoldur([...tumMarkalarSet].sort()); } document.getElementById('DuzenleModal').style.display = 'none'; stokGetir(true, true); toastGoster("Güncellendi."); } else { toastGoster("Hata: " + error.message, "hata"); }
-            btn.disabled = false; btn.innerHTML = "Güncelle";
         }
 
         function ekranaYazdir(veriler, dFazla = false) {
@@ -1434,7 +1470,15 @@ function canliYayinBaslat() {
             veriler.forEach(m => { if (m.soruldu_vakti && suan - m.soruldu_vakti < 86400000) { const tId = setTimeout(() => { const k=document.getElementById('kod_'+m.id),km=document.getElementById('kod_m_'+m.id),bm=document.getElementById('soruldu_btn_masaustu_'+m.id),bt=document.getElementById('soruldu_btn_mobil_'+m.id); if(k)k.classList.remove('sari-yan-son'); if(km)km.classList.remove('sari-yan-son'); if(bm){bm.classList.remove('sari-yan-son-btn');bm.innerHTML='<span>SORULDU</span>';} if(bt){bt.classList.remove('sari-yan-son-btn');bt.innerHTML='<span>SORULDU</span>';} }, 86400000 - (suan - m.soruldu_vakti)); aktifSorulduZamanlayicilari.push(tId); } });
         }
 
+        function yeniKayitKilidiAc() {
+            kayitIslemde = false;
+            gYeniVeriCalisiyor = false;
+            const btn = document.getElementById('btnModalKaydet');
+            if (btn) { btn.disabled = false; btn.innerHTML = 'Kaydet'; }
+        }
+
         function yeniKayitModalAc() {
+            yeniKayitKilidiAc();
             ['inputKategori', 'inputMarka', 'inputKod', 'inputRafNo'].forEach(i => document.getElementById(i).value = '');
             ['inputIkinciEl', 'inputSifirKutusuz', 'inputAcikKutu', 'inputKapaliKutu', 'inputArizali'].forEach(i => document.getElementById(i).value = 0);
             document.getElementById('wrapper-inputKategori').classList.remove('disabled');
@@ -1443,7 +1487,7 @@ function canliYayinBaslat() {
         }
 
         async function yeniVeriKaydet() {
-            if(aktifRol !== 'duzenleyici') return;
+            if (aktifRol !== 'duzenleyici' || kayitIslemde) return;
             const kat = temizKarakter(document.getElementById('inputKategori').value.trim()); const mar = temizKarakter(document.getElementById('inputMarka').value.trim()); const kod = document.getElementById('inputKod').value.trim().toLocaleUpperCase('tr-TR'); const raf = temizKarakter(document.getElementById('inputRafNo').value.trim());
             const e = parseInt(document.getElementById('inputIkinciEl').value)||0;
             const s = parseInt(document.getElementById('inputSifirKutusuz').value)||0;
@@ -1455,45 +1499,84 @@ function canliYayinBaslat() {
             let bos = []; if (!kat) bos.push("Kategori"); if (!mar) bos.push("Marka"); if (!kod) bos.push("Malzeme Kodu");
             if (bos.length > 0) { uyariGoster(`Eksik alanlar:<br><br><b style='color:var(--accent-blue);'>${bos.join("<br>")}</b>`, 'hata'); return; }
             if (genelKontrol <= 0) { uyariGoster("Yeni malzeme eklerken adetlerinden en az birini girmelisiniz.", 'hata'); return; }
-            
-            if (kat !== 'KASALAR') { 
-                const [r1, r2] = await Promise.all([
-                    sbClient.from('kat_2').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR'),
-                    sbClient.from('kat_1').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR')
-                ]);
-                if ((r1.data && r1.data.length > 0) || (r2.data && r2.data.length > 0)) { 
-                    uyariGoster("Bu kod sistemde zaten var!", 'hata'); return; 
-                } 
+
+            kayitIslemde = true;
+            const btn = document.getElementById('btnModalKaydet');
+            if (btn) { btn.disabled = true; btn.innerHTML = 'Kontrol ediliyor...'; }
+
+            try {
+                if (kat !== 'KASALAR') { 
+                    const [r1, r2] = await Promise.all([
+                        sbClient.from('kat_2').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR'),
+                        sbClient.from('kat_1').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR')
+                    ]);
+                    if (r1.error || r2.error) {
+                        yeniKayitKilidiAc();
+                        uyariGoster("Kod kontrolü yapılamadı, internet bağlantınızı kontrol edip tekrar deneyin.", 'hata');
+                        return;
+                    }
+                    if ((r1.data && r1.data.length > 0) || (r2.data && r2.data.length > 0)) { 
+                        yeniKayitKilidiAc();
+                        uyariGoster("Bu kod sistemde zaten var!", 'hata');
+                        return; 
+                    } 
+                }
+            } catch (err) {
+                yeniKayitKilidiAc();
+                uyariGoster("Bağlantı hatası: " + (err.message || "Kod kontrolü yapılamadı."), 'hata');
+                return;
             }
             
-            if (!raf) { uyariGoster(`${kat === 'KASALAR' ? "Kasa" : "Raf"} no boş. Devam mı?`, 'onay', () => gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo)); return; }
-            gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo);
+            if (!raf) {
+                uyariGoster(
+                    `${kat === 'KASALAR' ? "Kasa" : "Raf"} no boş. Devam mı?`,
+                    'onay',
+                    () => gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo),
+                    () => yeniKayitKilidiAc()
+                );
+                return;
+            }
+            await gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo);
         }
 
         async function gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo) {
-            const btn = document.getElementById('btnModalKaydet'); if(btn) { btn.disabled = true; btn.innerHTML = 'Kaydediliyor...'; }
-            const top = e + s + a + k; const t = gununTarihiGGAA();
-            let p = {
-                kategori: kat,
-                marka: mar,
-                kod,
-                ikinci_el: e,
-                sifir_kutusuz: s,
-                acik_kutu: a,
-                kapali_kutu: k,
-                arizali: r,
-                toplam: top,
-                raf_no: raf,
-                guncelleme_tarihi: t,
-                guncelleyen_kisi: kullaniciAdiGetir(aktifKullaniciEmail)
-            };
-            const { error } = await sbClient.from(hTablo).insert([p]);
-            if (!error) { 
-                await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kat}|MRK:${mar}] YENİ KAYIT (Toplam: ${top})<br>İkinci El (${e}) - Sıfır K.suz (${s}) - Açık Kutu (${a})<br>Kapalı Kutu (${k}) - Arızalı (${r})`, kod }]);
-                if(mar) { tumMarkalarSet.add(mar); markaOnerileriniDoldur([...tumMarkalarSet].sort()); }
-                document.getElementById('YeniEkleModal').style.display = 'none'; toastGoster("Eklendi."); stokGetir(true, true);
-            } else { uyariGoster("Hata: " + (error.message || "Bilinmeyen Hata"), 'hata'); }
-            setTimeout(() => { if(btn) { btn.disabled = false; btn.innerHTML = 'Kaydet'; } }, 1500);
+            if (gYeniVeriCalisiyor) return;
+            gYeniVeriCalisiyor = true;
+            kayitIslemde = true;
+            islemKilitZamani = Date.now();
+            const btn = document.getElementById('btnModalKaydet');
+            if (btn) { btn.disabled = true; btn.innerHTML = 'Kaydediliyor...'; }
+            try {
+                const top = e + s + a + k; const t = gununTarihiGGAA();
+                let p = {
+                    kategori: kat,
+                    marka: mar,
+                    kod,
+                    ikinci_el: e,
+                    sifir_kutusuz: s,
+                    acik_kutu: a,
+                    kapali_kutu: k,
+                    arizali: r,
+                    toplam: top,
+                    raf_no: raf,
+                    guncelleme_tarihi: t,
+                    guncelleyen_kisi: kullaniciAdiGetir(aktifKullaniciEmail)
+                };
+                const { error } = await sbClient.from(hTablo).insert([p]);
+                if (!error) { 
+                    await sbClient.from('log_kayitlari').insert([{ kullanici: aktifKullaniciEmail, islem: `[CAT:${kat}|MRK:${mar}] YENİ KAYIT (Toplam: ${top})<br>İkinci El (${e}) - Sıfır K.suz (${s}) - Açık Kutu (${a})<br>Kapalı Kutu (${k}) - Arızalı (${r})`, kod }]);
+                    if (mar) { tumMarkalarSet.add(mar); markaOnerileriniDoldur([...tumMarkalarSet].sort()); }
+                    document.getElementById('YeniEkleModal').style.display = 'none';
+                    toastGoster("Eklendi.");
+                    stokGetir(true, true);
+                } else {
+                    uyariGoster("Hata: " + (error.message || "Bilinmeyen Hata"), 'hata');
+                }
+            } catch (err) {
+                uyariGoster("Bağlantı hatası: " + (err.message || "Kayıt tamamlanamadı."), 'hata');
+            } finally {
+                yeniKayitKilidiAc();
+            }
         }
 
         function logAramaOnerileriniGuncelle() {
