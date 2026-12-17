@@ -1591,8 +1591,13 @@ function canliYayinBaslat() {
         async function logModalAc() {
             document.getElementById('logAramaKriteri').value = 'Malzeme Koduna Göre'; document.getElementById('logAramaKriteriDeğer').value = 'kod'; document.getElementById('logAramaKutusu').style.display = 'block'; document.getElementById('wrapper-logKullaniciSecici').style.display = 'none'; document.getElementById('wrapper-logKategoriSecici').style.display = 'none'; document.getElementById('wrapper-logMarkaSecici').style.display = 'none'; document.getElementById('logAramaKutusu').value = ''; document.getElementById('LogModal').style.display = 'flex';
             const logGövdesi = document.getElementById('logGövdesi'); logGövdesi.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:30px;">Kayıtlar çekiliyor...</div>';
-            const { data: lData, error: lError } = await sbClient.from('log_kayitlari').select('*').order('tarih', { ascending: false }).limit(500);
-            if (lError || !lData) { logGövdesi.innerHTML = '<div style="text-align:center; color:var(--accent-red); padding:30px;">Kayıtlar alınamadı!</div>'; return; }
+            const { data: lData1, error: lError1 } = await sbClient.from('log_kayitlari').select('*').order('tarih', { ascending: false }).range(0, 999);
+            if (lError1 || !lData1) { logGövdesi.innerHTML = '<div style="text-align:center; color:var(--accent-red); padding:30px;">Kayıtlar alınamadı!</div>'; return; }
+            let lData = lData1;
+            if (lData1.length === 1000) {
+                const { data: lData2, error: lError2 } = await sbClient.from('log_kayitlari').select('*').order('tarih', { ascending: false }).range(1000, 1999);
+                if (!lError2 && lData2 && lData2.length > 0) lData = lData.concat(lData2);
+            }
             tumLoglar = lData.map(log => {
                 let kat = '-', mar = '-';
                 if (log.islem && log.islem.startsWith('[CAT:')) {
