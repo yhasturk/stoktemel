@@ -870,17 +870,31 @@
         function saltRafBilgisiGetir(rafStr) {
             const temiz = temizKarakter(rafStr || '').trim();
             const eslesme = temiz.match(/^[ŞS]ALT\s*(\d+)\s*[/\-]?\s*K\s*(\d+)$/);
-            if (!eslesme) return null;
-            const dolapNo = parseInt(eslesme[1], 10);
-            const kasaNo = parseInt(eslesme[2], 10);
-            if (!dolapNo || !kasaNo || dolapNo < 1 || kasaNo < 1) return null;
-            return {
-                dolapNo,
-                kasaNo,
-                dolap: `ŞALT${dolapNo}`,
-                kasa: `K${kasaNo}`,
-                standart: `ŞALT${dolapNo} / K${kasaNo}`
-            };
+            if (eslesme) {
+                const dolapNo = parseInt(eslesme[1], 10);
+                const kasaNo = parseInt(eslesme[2], 10);
+                if (!dolapNo || !kasaNo || dolapNo < 1 || kasaNo < 1) return null;
+                return {
+                    dolapNo,
+                    kasaNo,
+                    dolap: `ŞALT${dolapNo}`,
+                    kasa: `K${kasaNo}`,
+                    standart: `ŞALT${dolapNo} / K${kasaNo}`
+                };
+            }
+            const kasaEslesme = temiz.match(/^K\s*(\d+)$/);
+            if (kasaEslesme) {
+                const kasaNo = parseInt(kasaEslesme[1], 10);
+                if (!kasaNo || kasaNo < 1) return null;
+                return {
+                    dolapNo: null,
+                    kasaNo,
+                    dolap: null,
+                    kasa: `K${kasaNo}`,
+                    standart: `K${kasaNo}`
+                };
+            }
+            return null;
         }
 
         function rafAramaFiltresiHazirla(rafStr) {
@@ -924,7 +938,7 @@
             if (km) {
                 const kNo = parseInt(km[1], 10);
                 if (kNo >= 1) {
-                    return { rOp: 'imatch', rDeg: `(^|[^A-Z0-9])K\\s*0*${kNo}([^0-9]|$)` };
+                    return { rOp: 'imatch', rDeg: `(^|[^A-Z0-9]|[ŞSşs]ALT\\s*\\d+)K\\s*0*${kNo}([^0-9]|$)` };
                 }
             }
 
@@ -932,7 +946,7 @@
         }
 
         async function kasaKayitlariniGetir(kasaNo, haricId = null) {
-            const kasaRegex = `(^|[^A-Z0-9])K\\s*0*${kasaNo}([^0-9]|$)`;
+            const kasaRegex = `(^|[^A-Z0-9]|[ŞSşs]ALT\\s*\\d+)K\\s*0*${kasaNo}([^0-9]|$)`;
             const kayitlar = [];
             const limit = 1000;
             let baslangic = 0;
@@ -968,12 +982,8 @@
             const temizRaf = temizKarakter(rafNo || '').trim();
             if (!temizRaf) return { ok: true, standartRaf: '' };
 
-            if (/^K\s*\d+$/.test(temizRaf)) {
-                const kNo = parseInt(temizRaf.replace(/\D/g, ''), 10);
-                if (!kNo || kNo < 1) {
-                    return { ok: false, mesaj: "Kasa numarası 1 veya büyük olmalıdır.<br>Örn: <b>ŞALT1 / K1</b>" };
-                }
-                return { ok: false, mesaj: `Lütfen dolap adını da yazın.<br>Örn: <b>ŞALT1 / K${kNo}</b>` };
+            if (/^K\s*0+$/.test(temizRaf)) {
+                return { ok: false, mesaj: "Kasa numarası 1 veya büyük olmalıdır.<br>Örn: <b>K1</b> veya <b>ŞALT1 / K1</b>" };
             }
 
             if (/^[ŞS]ALT\s*0+\s*[/\-]?\s*K\s*\d+$/.test(temizRaf) || /^[ŞS]ALT\s*\d+\s*[/\-]?\s*K\s*0+$/.test(temizRaf)) {
@@ -995,16 +1005,14 @@
                 return { ok: false, mesaj: "Kasa kontrolü yapılamadı, internet bağlantınızı kontrol edip tekrar deneyin." };
             }
 
-            const farkliDolap = mevcutlar.find(x => x._kasaBilgi.dolapNo !== bilgi.dolapNo);
-            if (farkliDolap) {
-                return {
-                    ok: false,
-                    mesaj: `<b>${bilgi.kasa}</b> kasası zaten <b>${farkliDolap._kasaBilgi.dolap}</b> dolabında kullanılıyor!<br>Bir kasa sadece bir dolapta olabilir.`
-                };
-            }
-
             const normKod = kodNormallestir(kod);
-            const ayniKod = mevcutlar.find(x => kodNormallestir(x.kod) === normKod);
+            const ayniKod = mevcutlar.find(x => {
+                const diger = x._kasaBilgi;
+                const ayniKasa = (bilgi.dolapNo === null || diger.dolapNo === null)
+                    ? diger.kasaNo === bilgi.kasaNo
+                    : (diger.dolapNo === bilgi.dolapNo && diger.kasaNo === bilgi.kasaNo);
+                return ayniKasa && kodNormallestir(x.kod) === normKod;
+            });
             if (ayniKod) {
                 return {
                     ok: false,
