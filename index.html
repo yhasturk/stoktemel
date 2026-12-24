@@ -1155,7 +1155,40 @@ function canliYayinBaslat() {
             } else { document.getElementById('authEkrani').style.display = 'flex'; document.getElementById('anaUygulama').style.display = 'none'; }
         }
 
-        async function markalariArkaPlandaCek() { const { data, error } = await sbClient.rpc('get_unique_brands'); if (data) data.forEach(i => { if(i.marka) tumMarkalarSet.add(temizKarakter(i.marka).trim()); }); tumMarkalarSet.delete(''); tumMarkalarSet.delete('-'); markaOnerileriniDoldur([...tumMarkalarSet].sort()); }
+        async function markalariArkaPlandaCek() {
+            const parcaBoyutu = 1000;
+            let baslangic = 0;
+            const maxSayfa = 50; // 50.000 benzersiz markaya kadar güvenlik sınırı
+            const yeniSet = new Set();
+
+            for (let sayfa = 0; sayfa < maxSayfa; sayfa++) {
+                const { data, error } = await sbClient
+                    .rpc('get_unique_brands')
+                    .order('marka', { ascending: true })
+                    .range(baslangic, baslangic + parcaBoyutu - 1);
+
+                if (error) {
+                    console.error('Marka listesi alınamadı:', error);
+                    break;
+                }
+                if (!data || data.length === 0) break;
+
+                data.forEach(i => {
+                    if (i.marka) {
+                        const temiz = temizKarakter(i.marka).trim();
+                        if (temiz && temiz !== '-') yeniSet.add(temiz);
+                    }
+                });
+
+                if (data.length < parcaBoyutu) break;
+                baslangic += data.length;
+            }
+
+            yeniSet.forEach(m => tumMarkalarSet.add(m));
+            tumMarkalarSet.delete('');
+            tumMarkalarSet.delete('-');
+            markaOnerileriniDoldur([...tumMarkalarSet].sort());
+        }
 
         async function baslat() {
 
