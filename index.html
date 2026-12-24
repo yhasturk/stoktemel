@@ -291,7 +291,7 @@
         .mobil-gorunum { display: none !important; }
         
         /* MASAÜSTÜ 7 HÜCRE + 2 BUTON DÜZENİ */
-        .stok-sayilar { display: grid; grid-template-columns: 1.25fr repeat(7, 1fr) 1.35fr; gap: 6px; width: 100%; }
+        .stok-sayilar { display: grid; grid-template-columns: 1.2fr repeat(6, 0.92fr) 1.48fr 1.3fr; gap: 6px; width: 100%; }
         .sayi-blogu { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; }
         .stok-buton-alani { display: flex; flex-direction: column; width: 100%; height: 100%; justify-content: flex-end; min-width: 0; }
         
@@ -303,7 +303,7 @@
         .kutu-input { width: 100%; height: 36px; background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); text-align: center; border-radius: 8px; font-weight: 800; font-size: 15px; outline: none; transition: all 0.3s; padding: 0 2px; }
         .kutu-input:focus:not([readonly]) { border-color: var(--accent-cyan); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
         .kutu-input:disabled { opacity: 0.6; cursor: not-allowed; }
-        .kutu-input-raf { color: var(--accent-cyan); font-size: 13px; text-transform: uppercase; }
+        .kutu-input-raf { color: var(--accent-cyan); font-size: 12px; text-transform: uppercase; }
 
         .buton-satiri { display: flex; gap: 3px; margin-top: 5px; width: 100%; }
         .kutu-btn { flex: 1; height: 26px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 900; font-size: 15px; border-radius: 6px; cursor: pointer; display:flex; align-items:center; justify-content:center; transition: background 0.2s; padding: 0; }
@@ -850,6 +850,190 @@
             return { aOp: 'ilike', aDeg: `%${bA}%` };
         }
 
+        const KAT1_KATEGORILER = ['SÜRÜCÜ', 'MOTOR', 'ŞALT'];
+        const MUKERRER_ISTISNA_KATEGORILER = ['KASALAR', 'ŞALT'];
+
+        function regexKacis(str) {
+            return (str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function kodNormallestir(kod) {
+            return temizKarakter(kod || '').replace(/[^A-Z0-9ÇĞÖŞÜ]/g, '');
+        }
+
+        function kodEslesmeRegexHazirla(kod) {
+            const k = temizKarakter(kod || '').trim();
+            const esc = regexKacis(k).replace(/[Iİıi]/g, '[Iİıi]');
+            return '^\\s*' + esc + '\\s*$';
+        }
+
+        function saltRafBilgisiGetir(rafStr) {
+            const temiz = temizKarakter(rafStr || '').trim();
+            const eslesme = temiz.match(/^[ŞS]ALT\s*(\d+)\s*[/\-]?\s*K\s*(\d+)$/);
+            if (!eslesme) return null;
+            const dolapNo = parseInt(eslesme[1], 10);
+            const kasaNo = parseInt(eslesme[2], 10);
+            if (!dolapNo || !kasaNo || dolapNo < 1 || kasaNo < 1) return null;
+            return {
+                dolapNo,
+                kasaNo,
+                dolap: `ŞALT${dolapNo}`,
+                kasa: `K${kasaNo}`,
+                standart: `ŞALT${dolapNo} / K${kasaNo}`
+            };
+        }
+
+        function rafAramaFiltresiHazirla(rafStr) {
+            const ham = temizKarakter(rafStr || '').trim();
+            if (!ham) return { rOp: 'ilike', rDeg: '' };
+
+            if (ham.includes('*')) {
+                if (/^[ŞS]ALT/.test(ham)) {
+                    const parca = regexKacis(ham.slice(4)).replace(/\\\*/g, '.*');
+                    return { rOp: 'imatch', rDeg: `^\\s*[ŞSşs]ALT${parca}$` };
+                }
+                return { rOp: 'ilike', rDeg: ham.replace(/\*/g, '%') };
+            }
+
+            // Dolap + Kasa (örn: ŞALT3 / K4, ŞALT 3/K 4, SALT3 K4, ŞALT3-K4)
+            const dkm = ham.match(/^[ŞS]ALT\s*(\d+)\s*[/\-]?\s*K\s*(\d+)$/);
+            if (dkm) {
+                const dNo = parseInt(dkm[1], 10);
+                const kNo = parseInt(dkm[2], 10);
+                if (dNo >= 1 && kNo >= 1) {
+                    return { rOp: 'imatch', rDeg: `^\\s*[ŞSşs]ALT\\s*0*${dNo}\\s*[/\\- ]?\\s*K\\s*0*${kNo}([^0-9]|$)` };
+                }
+            }
+
+            // Sadece dolap (örn: ŞALT3, ŞALT 3, SALT3, ŞALT3 /, ŞALT3 / K)
+            const dm = ham.match(/^[ŞS]ALT\s*(\d+)\s*(?:[/\-]?\s*K?)?$/);
+            if (dm) {
+                const dNo = parseInt(dm[1], 10);
+                if (dNo >= 1) {
+                    return { rOp: 'imatch', rDeg: `^\\s*[ŞSşs]ALT\\s*0*${dNo}([^0-9]|$)` };
+                }
+            }
+
+            // Sadece ŞALT / SALT kelimesi
+            if (/^[ŞS]ALT$/.test(ham)) {
+                return { rOp: 'imatch', rDeg: '^\\s*[ŞSşs]ALT([^A-ZÇĞÖŞÜa-zçğıöşü]|$)' };
+            }
+
+            // Sadece kasa numarası (örn: K4, K 4, K04)
+            const km = ham.match(/^K\s*(\d+)$/);
+            if (km) {
+                const kNo = parseInt(km[1], 10);
+                if (kNo >= 1) {
+                    return { rOp: 'imatch', rDeg: `(^|[^A-Z0-9])K\\s*0*${kNo}([^0-9]|$)` };
+                }
+            }
+
+            return { rOp: 'ilike', rDeg: ham };
+        }
+
+        async function kasaKayitlariniGetir(kasaNo, haricId = null) {
+            const kasaRegex = `(^|[^A-Z0-9])K\\s*0*${kasaNo}([^0-9]|$)`;
+            const kayitlar = [];
+            const limit = 1000;
+            let baslangic = 0;
+
+            while (true) {
+                const { data, error } = await sbClient
+                    .from('kat_1')
+                    .select('id, kod, raf_no')
+                    .ilike('kategori', 'ŞALT')
+                    .filter('raf_no', 'imatch', kasaRegex)
+                    .order('id')
+                    .range(baslangic, baslangic + limit - 1);
+
+                if (error) return { data: null, error };
+                if (data && data.length > 0) {
+                    data.forEach(satir => {
+                        if (haricId !== null && String(satir.id) === String(haricId)) return;
+                        const b = saltRafBilgisiGetir(satir.raf_no);
+                        if (b && b.kasaNo === kasaNo) {
+                            kayitlar.push({ ...satir, _kasaBilgi: b });
+                        }
+                    });
+                    if (data.length < limit) break;
+                    baslangic += limit;
+                } else {
+                    break;
+                }
+            }
+            return { data: kayitlar, error: null };
+        }
+
+        async function saltKasaKontrolEt(kod, rafNo, haricId = null) {
+            const temizRaf = temizKarakter(rafNo || '').trim();
+            if (!temizRaf) return { ok: true, standartRaf: '' };
+
+            if (/^K\s*\d+$/.test(temizRaf)) {
+                const kNo = parseInt(temizRaf.replace(/\D/g, ''), 10);
+                if (!kNo || kNo < 1) {
+                    return { ok: false, mesaj: "Kasa numarası 1 veya büyük olmalıdır.<br>Örn: <b>ŞALT1 / K1</b>" };
+                }
+                return { ok: false, mesaj: `Lütfen dolap adını da yazın.<br>Örn: <b>ŞALT1 / K${kNo}</b>` };
+            }
+
+            if (/^[ŞS]ALT\s*0+\s*[/\-]?\s*K\s*\d+$/.test(temizRaf) || /^[ŞS]ALT\s*\d+\s*[/\-]?\s*K\s*0+$/.test(temizRaf)) {
+                return { ok: false, mesaj: "Dolap ve kasa numarası 1 veya büyük olmalıdır.<br>Örn: <b>ŞALT1 / K1</b>" };
+            }
+
+            if (/^[ŞS]ALT\s*\d+\s*\/\s*\d+$/.test(temizRaf)) {
+                const parcalar = temizRaf.match(/^[ŞS]ALT\s*(\d+)\s*\/\s*(\d+)$/);
+                return { ok: false, mesaj: `Kasa numarasının başına <b>K</b> ekleyin.<br>Örn: <b>ŞALT${parseInt(parcalar[1], 10)} / K${parseInt(parcalar[2], 10)}</b>` };
+            }
+
+            const bilgi = saltRafBilgisiGetir(temizRaf);
+            if (!bilgi) {
+                return { ok: true, standartRaf: temizRaf };
+            }
+
+            const { data: mevcutlar, error } = await kasaKayitlariniGetir(bilgi.kasaNo, haricId);
+            if (error) {
+                return { ok: false, mesaj: "Kasa kontrolü yapılamadı, internet bağlantınızı kontrol edip tekrar deneyin." };
+            }
+
+            const farkliDolap = mevcutlar.find(x => x._kasaBilgi.dolapNo !== bilgi.dolapNo);
+            if (farkliDolap) {
+                return {
+                    ok: false,
+                    mesaj: `<b>${bilgi.kasa}</b> kasası zaten <b>${farkliDolap._kasaBilgi.dolap}</b> dolabında kullanılıyor!<br>Bir kasa sadece bir dolapta olabilir.`
+                };
+            }
+
+            const normKod = kodNormallestir(kod);
+            const ayniKod = mevcutlar.find(x => kodNormallestir(x.kod) === normKod);
+            if (ayniKod) {
+                return {
+                    ok: false,
+                    mesaj: `<b>${kod}</b> kodu <b>${ayniKod._kasaBilgi.standart}</b> kasasında zaten var!<br>Aynı kasada aynı koddan sadece 1 tane olabilir.`
+                };
+            }
+
+            return { ok: true, standartRaf: bilgi.standart };
+        }
+
+        async function normalKodCakismaKontrolEt(kod, haricTablo = null, haricId = null) {
+            const kodRegex = kodEslesmeRegexHazirla(kod);
+            const [r1, r2] = await Promise.all([
+                sbClient.from('kat_2').select('id, kod').filter('kod', 'imatch', kodRegex).neq('kategori', 'KASALAR'),
+                sbClient.from('kat_1').select('id, kod').filter('kod', 'imatch', kodRegex).neq('kategori', 'KASALAR').neq('kategori', 'ŞALT')
+            ]);
+            if (r1.error || r2.error) {
+                return { ok: false, mesaj: "Kod kontrolü yapılamadı, internet bağlantınızı kontrol edip tekrar deneyin." };
+            }
+            let d1 = r1.data || [];
+            let d2 = r2.data || [];
+            if (haricTablo === 'kat_2' && haricId !== null) d1 = d1.filter(i => String(i.id) !== String(haricId));
+            if (haricTablo === 'kat_1' && haricId !== null) d2 = d2.filter(i => String(i.id) !== String(haricId));
+            if (d1.length > 0 || d2.length > 0) {
+                return { ok: false, mesaj: haricId !== null ? "Bu kod sisteme kayıtlı!" : "Bu kod sistemde zaten var!" };
+            }
+            return { ok: true };
+        }
+
         function sayiDegistir(inputId, artis) {
             const input = document.getElementById(inputId);
             let val = parseInt(input.value) || 0; val += artis; if(val < 0) val = 0; input.value = val;
@@ -879,7 +1063,10 @@
             const r = parseInt(document.getElementById(`arizali_${id}`).value) || 0;
             const top = e + s + a + k;
             const rafInput = document.getElementById(`raf_no_${id}`);
-            const raf = rafInput ? temizKarakter(rafInput.value.trim()) : '';
+            const rafHam = rafInput ? temizKarakter(rafInput.value.trim()) : '';
+            const katBuyuk = temizKarakter(kategori);
+            const rafBilgi = katBuyuk === 'ŞALT' ? saltRafBilgisiGetir(rafHam) : null;
+            let raf = rafBilgi ? rafBilgi.standart : rafHam;
 
             const e_eski = parseInt(document.getElementById(`ikinci_el_${id}`).getAttribute('data-orj')) || 0;
             const s_eski = parseInt(document.getElementById(`sifir_kutusuz_${id}`).getAttribute('data-orj')) || 0;
@@ -898,6 +1085,23 @@
                 btnElement.classList.remove('islem-basarili-buton'); void btnElement.offsetWidth; btnElement.classList.add('islem-basarili-buton');
                 setTimeout(() => btnElement.disabled = false, 3000);
                 return;
+            }
+
+            if (katBuyuk === 'ŞALT' && raf !== raf_eski && raf !== '') {
+                try {
+                    const kontrol = await saltKasaKontrolEt(kod, raf, id);
+                    if (!kontrol.ok) {
+                        btnElement.disabled = false;
+                        uyariGoster(kontrol.mesaj, 'hata');
+                        return;
+                    }
+                    raf = kontrol.standartRaf;
+                    if (rafInput) rafInput.value = raf;
+                } catch (err) {
+                    btnElement.disabled = false;
+                    toastGoster("Kasa kontrolü başarısız: " + (err.message || "Bağlantı hatası"), "hata");
+                    return;
+                }
             }
 
             let degisimler = [];
@@ -1023,6 +1227,7 @@
             const rInp = document.getElementById('inputRafNo');
             if (!rLbl) return;
             if (sec === 'KASALAR') { rLbl.innerText = 'Kasa No:'; rInp.placeholder = "Kasa no..."; }
+            else if (sec === 'ŞALT') { rLbl.innerText = 'Raf / Kasa No:'; rInp.placeholder = "Örn: ŞALT1 / K3"; }
             else { rLbl.innerText = 'Raf No:'; rInp.placeholder = "Örn: A12"; }
         }
 
@@ -1357,13 +1562,14 @@ function canliYayinBaslat() {
                     document.getElementById('listeGövdesi').innerHTML = sHtml;
                 }
 
-                const kat1Kategoriler = ['SÜRÜCÜ', 'MOTOR', 'ŞALT']; let s1 = true, s2 = true;
-                if (kat) { if (kat1Kategoriler.includes(kat)) s1 = false; else s2 = false; }
+                let s1 = true, s2 = true;
+                if (kat) { if (KAT1_KATEGORILER.includes(kat)) s1 = false; else s2 = false; }
 
                 let p1 = Promise.resolve({ data: [] }), p2 = Promise.resolve({ data: [] });
                 let aOp = 'ilike', aDeg = '';
                 if (aranan) { ({ aOp, aDeg } = kodAramaFiltresiHazirla(aranan)); }
-                let rOp = 'ilike', rDeg = raf ? (raf.includes('*') ? raf.replace(/\*/g, '%') : raf) : '';
+                let rOp = 'ilike', rDeg = '';
+                if (raf) { ({ rOp, rDeg } = rafAramaFiltresiHazirla(raf)); }
 
                 if (s1) { let q1 = sbClient.from('kat_2').select('*').limit(aramaLimiti); if(kat) q1 = q1.ilike('kategori', kat); if(mar) q1 = q1.ilike('marka', `%${mar}%`); if(aranan) q1 = q1.filter('kod', aOp, aDeg); if(raf) q1 = q1.filter('raf_no', rOp, rDeg); p1 = q1; }
                 if (s2) { let q2 = sbClient.from('kat_1').select('*').limit(aramaLimiti); if(kat) q2 = q2.ilike('kategori', kat); if(mar) q2 = q2.ilike('marka', `%${mar}%`); if(aranan) q2 = q2.filter('kod', aOp, aDeg); if(raf) q2 = q2.filter('raf_no', rOp, rDeg); p2 = q2; }
@@ -1385,28 +1591,31 @@ function canliYayinBaslat() {
             const yeKat = temizKarakter(document.getElementById('duzenleKategori').value.trim()); const yeMar = temizKarakter(document.getElementById('duzenleMarka').value.trim()); const yeKod = document.getElementById('duzenleKod').value.trim().toLocaleUpperCase('tr-TR');
             if (!yeKat || !yeMar || !yeKod) { uyariGoster("Lütfen alanları doldurun.", "hata"); return; }
             if (esKat === yeKat && esMar === yeMar && esKod === yeKod) { document.getElementById('DuzenleModal').style.display = 'none'; return; }
-            if (['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(esKat) !== ['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(yeKat)) { uyariGoster("Kategori değişimi tablo yapısını bozar. Ürünü silip baştan ekleyin.", "hata"); return; }
+            if (KAT1_KATEGORILER.includes(esKat) !== KAT1_KATEGORILER.includes(yeKat)) { uyariGoster("Kategori değişimi tablo yapısını bozar. Ürünü silip baştan ekleyin.", "hata"); return; }
 
             duzenleIslemde = true;
             const btn = document.getElementById('btnDuzenleKaydet');
             if (btn) { btn.disabled = true; btn.innerHTML = "Kontrol ediliyor..."; }
 
             try {
-                if (esKod !== yeKod && yeKat !== 'KASALAR') { 
-                    const [r1, r2] = await Promise.all([
-                        sbClient.from('kat_2').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR'),
-                        sbClient.from('kat_1').select('id, kod').ilike('kod', yeKod).neq('kategori', 'KASALAR')
-                    ]);
-                    if (r1.error || r2.error) {
-                        uyariGoster("Kod kontrolü yapılamadı, internet bağlantınızı kontrol edip tekrar deneyin.", 'hata');
+                const normalKategoriyeGecis = MUKERRER_ISTISNA_KATEGORILER.includes(esKat) && !MUKERRER_ISTISNA_KATEGORILER.includes(yeKat);
+                if (yeKat === 'ŞALT' && (esKod !== yeKod || esKat !== yeKat)) {
+                    const { data: mevcutKayit, error: rErr } = await sbClient.from(tablo).select('raf_no').eq('id', id).single();
+                    if (rErr || !mevcutKayit) {
+                        uyariGoster("Kasa bilgisi alınamadı, internet bağlantınızı kontrol edip tekrar deneyin.", 'hata');
                         return;
                     }
-                    let d1 = r1.data || []; let d2 = r2.data || [];
-                    if (tablo === 'kat_2') d1 = d1.filter(i => String(i.id) !== String(id));
-                    if (tablo === 'kat_1') d2 = d2.filter(i => String(i.id) !== String(id));
-                    if (d1.length > 0 || d2.length > 0) { 
-                        uyariGoster("Bu kod sisteme kayıtlı!", 'hata'); return; 
-                    } 
+                    const kontrol = await saltKasaKontrolEt(yeKod, mevcutKayit.raf_no || '', id);
+                    if (!kontrol.ok) {
+                        uyariGoster(kontrol.mesaj, 'hata');
+                        return;
+                    }
+                } else if ((esKod !== yeKod || normalKategoriyeGecis) && !MUKERRER_ISTISNA_KATEGORILER.includes(yeKat)) {
+                    const kontrol = await normalKodCakismaKontrolEt(yeKod, tablo, id);
+                    if (!kontrol.ok) {
+                        uyariGoster(kontrol.mesaj, 'hata');
+                        return;
+                    }
                 }
                 
                 if (btn) btn.innerHTML = "Kaydediliyor...";
@@ -1450,6 +1659,7 @@ function canliYayinBaslat() {
                 const katBilgi = getKategoriStil(kBuyuk); const kHTML = `${katBilgi.ikon} <span>${kBuyuk || '-'}</span>`;
                 const dDurum = aktifRol !== 'duzenleyici' ? 'disabled' : ''; const rAttr = aktifRol !== 'duzenleyici' ? 'readonly' : '';
                 const temizRaf = temizKarakter(m.raf_no);
+                const guvenliRaf = temizRaf.replace(/"/g, '&quot;');
                
                 const gTarih = tarihFormatlaAkilli(m.guncelleme_tarihi || '');
                 const gKisi = m.guncelleyen_kisi || '';
@@ -1502,7 +1712,7 @@ function canliYayinBaslat() {
                             <div class="sayi-blogu"><div class="kutu-baslik"><span class="mobil-gizle-inline">KAPALI KUTU</span><span class="masaustu-gizle-inline">K.KUTU</span></div><input type="number" id="kapali_${m.id}" class="kutu-input" data-orj="${m.kapali_kutu ?? 0}" value="${m.kapali_kutu ?? 0}" oninput="inlineToplamHesapla('${m.id}')" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'kapali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu"><div class="kutu-baslik">ARIZA/KIRIK</div><input type="number" id="arizali_${m.id}" class="kutu-input" style="color:var(--accent-red);" data-orj="${m.arizali ?? 0}" value="${m.arizali ?? 0}" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', -1)" ${dDurum}>-</button><button class="kutu-btn" onclick="inlineSayiDegistir('${m.id}', 'arizali', 1)" ${dDurum}>+</button></div></div>
                             <div class="sayi-blogu mobil-gizle"><div class="kutu-baslik">TOPLAM</div><input type="number" id="toplam_${m.id}" class="kutu-input" data-orj="${m.toplam ?? 0}" value="${m.toplam ?? 0}" readonly><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
-                            <div class="sayi-blogu"><div class="kutu-baslik">${rBaslik}</div><input type="text" id="raf_no_${m.id}" class="kutu-input kutu-input-raf" data-orj="${temizRaf}" value="${temizRaf}" autocapitalize="characters" autocorrect="off" spellcheck="false" oninput="this.value = temizKarakter(this.value)" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
+                            <div class="sayi-blogu"><div class="kutu-baslik">${rBaslik}</div><input type="text" id="raf_no_${m.id}" class="kutu-input kutu-input-raf" title="${guvenliRaf}" data-orj="${guvenliRaf}" value="${guvenliRaf}" autocapitalize="characters" autocorrect="off" spellcheck="false" oninput="this.value = temizKarakter(this.value)" ${rAttr}><div class="buton-satiri"><button class="kutu-btn" disabled>-</button><button class="kutu-btn" disabled>+</button></div></div>
                             <div class="stok-buton-alani mobil-gizle"><div class="kutu-baslik" style="opacity:0;">İŞLEM</div>${bGM}</div>
                         </div>
                         <div class="mobil-guncelle-btn-kutu masaustu-gizle">${bGMob}<button id="soruldu_btn_mobil_${m.id}" class="btn-soruldu ${bSari}" ${sBtnA}>${sKisi}</button></div>
@@ -1539,7 +1749,7 @@ function canliYayinBaslat() {
             const k = parseInt(document.getElementById('inputKapaliKutu').value)||0;
             const r = parseInt(document.getElementById('inputArizali').value)||0;
             const genelKontrol = e + s + a + k + r;
-            const hTablo = (kat === 'SÜRÜCÜ' || kat === 'MOTOR' || kat === 'ŞALT') ? 'kat_1' : 'kat_2';
+            const hTablo = KAT1_KATEGORILER.includes(kat) ? 'kat_1' : 'kat_2';
             let bos = []; if (!kat) bos.push("Kategori"); if (!mar) bos.push("Marka"); if (!kod) bos.push("Malzeme Kodu");
             if (bos.length > 0) { uyariGoster(`Eksik alanlar:<br><br><b style='color:var(--accent-blue);'>${bos.join("<br>")}</b>`, 'hata'); return; }
             if (genelKontrol <= 0) { uyariGoster("Yeni malzeme eklerken adetlerinden en az birini girmelisiniz.", 'hata'); return; }
@@ -1548,22 +1758,23 @@ function canliYayinBaslat() {
             const btn = document.getElementById('btnModalKaydet');
             if (btn) { btn.disabled = true; btn.innerHTML = 'Kontrol ediliyor...'; }
 
+            let gRaf = raf;
             try {
-                if (kat !== 'KASALAR') { 
-                    const [r1, r2] = await Promise.all([
-                        sbClient.from('kat_2').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR'),
-                        sbClient.from('kat_1').select('kod').ilike('kod', kod).neq('kategori', 'KASALAR')
-                    ]);
-                    if (r1.error || r2.error) {
+                if (kat === 'ŞALT') {
+                    const kontrol = await saltKasaKontrolEt(kod, raf, null);
+                    if (!kontrol.ok) {
                         yeniKayitKilidiAc();
-                        uyariGoster("Kod kontrolü yapılamadı, internet bağlantınızı kontrol edip tekrar deneyin.", 'hata');
+                        uyariGoster(kontrol.mesaj, 'hata');
                         return;
                     }
-                    if ((r1.data && r1.data.length > 0) || (r2.data && r2.data.length > 0)) { 
+                    gRaf = kontrol.standartRaf;
+                } else if (!MUKERRER_ISTISNA_KATEGORILER.includes(kat)) {
+                    const kontrol = await normalKodCakismaKontrolEt(kod, null, null);
+                    if (!kontrol.ok) {
                         yeniKayitKilidiAc();
-                        uyariGoster("Bu kod sistemde zaten var!", 'hata');
-                        return; 
-                    } 
+                        uyariGoster(kontrol.mesaj, 'hata');
+                        return;
+                    }
                 }
             } catch (err) {
                 yeniKayitKilidiAc();
@@ -1571,16 +1782,16 @@ function canliYayinBaslat() {
                 return;
             }
             
-            if (!raf) {
+            if (!gRaf) {
                 uyariGoster(
-                    `${kat === 'KASALAR' ? "Kasa" : "Raf"} no boş. Devam mı?`,
+                    `${kat === 'KASALAR' ? "Kasa" : (kat === 'ŞALT' ? "Raf / Kasa" : "Raf")} no boş. Devam mı?`,
                     'onay',
-                    () => gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo),
+                    () => gYeniVeri(kat, mar, kod, e, s, a, k, r, gRaf, hTablo),
                     () => yeniKayitKilidiAc()
                 );
                 return;
             }
-            await gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo);
+            await gYeniVeri(kat, mar, kod, e, s, a, k, r, gRaf, hTablo);
         }
 
         async function gYeniVeri(kat, mar, kod, e, s, a, k, r, raf, hTablo) {
@@ -1696,10 +1907,10 @@ function canliYayinBaslat() {
             uyariGoster((!a && !k && !m && !r) ? "TÜM STOK LİSTESİNİ İNDİRMEK İSTİYOR MUSUNUZ?" : "Mevcut filtreyi indirmek istiyor musunuz?", "onay", async () => {
                 const btn = document.querySelector('.btn-excel'); btn.disabled = true; let aD = []; const limit = 1000; 
                 let aOp = 'ilike', aDeg = ''; if (a) { ({ aOp, aDeg } = kodAramaFiltresiHazirla(a)); }
-                let rOp = 'ilike', rDeg = r ? (r.includes('*') ? r.replace(/\*/g, '%') : r) : '';
+                let rOp = 'ilike', rDeg = ''; if (r) { ({ rOp, rDeg } = rafAramaFiltresiHazirla(r)); }
                 
-                if (!k || !['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('kat_2').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'kat_2')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
-                if (!k || ['SÜRÜCÜ', 'MOTOR', 'ŞALT'].includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('kat_1').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'kat_1')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
+                if (!k || !KAT1_KATEGORILER.includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('kat_2').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'kat_2')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
+                if (!k || KAT1_KATEGORILER.includes(k)) { let bs=0, dev=true; while(dev) { let q=sbClient.from('kat_1').select('*').order('id').range(bs, bs+limit-1); if(k) q=q.ilike('kategori', k); if(m) q=q.ilike('marka', `%${m}%`); if(a) q=q.filter('kod', aOp, aDeg); if(r) q=q.filter('raf_no', rOp, rDeg); let { data } = await q; if(data && data.length>0) { aD=aD.concat(verileriNormallestir(data, 'kat_1')); bs+=limit; if(data.length<limit) dev=false; } else dev=false; } }
                 
                 if (aD.length === 0) { btn.disabled = false; alert("Kayıt bulunamadı!"); return; }
 
