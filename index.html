@@ -491,10 +491,10 @@
             .mobil-guncelle-btn-kutu .btn-soruldu { flex: 1; height: 42px; min-height: unset; font-size: 11px; flex-direction: row; gap: 4px;}
             .soran-ayrac { display: inline; }
             .soran-ayrac::before { content: " - "; }
-            .stok-sayilar { grid-template-columns: repeat(6, 1fr) !important; gap: 3px !important; margin-bottom: 2px;}
-            .kutu-baslik { font-size: 8px !important; letter-spacing: -0.5px !important; margin-bottom: 2px; }
+            .stok-sayilar { grid-template-columns: repeat(5, 1fr) 2fr !important; gap: 3px !important; margin-bottom: 2px;}
+            .kutu-baslik { font-size: 7.5px !important; letter-spacing: -0.5px !important; margin-bottom: 2px; }
             .kutu-input { height: 26px !important; font-size: 13px !important; padding: 0 !important; }
-            .kutu-input-raf { font-size: 11px !important; }
+            .kutu-input-raf { font-size: 10px !important; padding: 0 2px !important; }
             .kutu-btn { height: 20px !important; font-size: 14px !important; border-radius: 4px !important; }
             .modal-content { padding: 20px 14px; width: 94%; }
             .form-grid { gap: 10px 8px; }
@@ -828,7 +828,9 @@
             'semragenc2590@gmail.com': 'SEMRA GENÇ',
             'yns.dgn60@icloud.com': 'YUNUS DOĞAN',
             'yasoterzi@gmail.com': 'YASİN TERZİ',
-            'tunahan.sahin5258@gmail.com': 'TUNAHAN ŞAHİN'
+            'tunahan.sahin5258@gmail.com': 'TUNAHAN ŞAHİN',
+            'yusuftahadag@iclod.com': 'YUSUF DAĞ',
+            'yusuftahadag@icloud.com': 'YUSUF DAĞ'
         };
 
         function kullaniciAdiGetir(email) {
@@ -1845,7 +1847,7 @@ function canliYayinBaslat() {
         function logAramaOnerileriniGuncelle() {
             const krt = document.getElementById('logAramaKriteriDeğer').value; const k = document.getElementById('logAramaKutusu'); const wu = document.getElementById('wrapper-logKullaniciSecici'); const wk = document.getElementById('wrapper-logKategoriSecici'); const wm = document.getElementById('wrapper-logMarkaSecici');
             k.value = ''; k.style.display = 'none'; wu.style.display = 'none'; wk.style.display = 'none'; wm.style.display = 'none';
-            if (krt === 'kullanici') { wu.style.display = 'block'; document.getElementById('logKullaniciSecici').value = ''; const siralama = ["FAZLI ŞEN", "MUSTAFA TEMEL", "YASİN HASTÜRK", "ŞÜKRÜ YILMAZ", "KANİ KAVLAK", "KÖKSAL DUR", "TALHA ÇADIR", "AHMET SARIKAYA", "GÖKDENİZ BULUT", "BERAT KANAT", "SERHAT ÖZ", "SEMRA GENÇ", "YUNUS DOĞAN", "TUNAHAN ŞAHİN"]; let users = [...siralama]; const dbUsers = [...new Set(tumLoglar.map(l => kullaniciAdiGetir(l.kullanici)))]; dbUsers.forEach(u => { if(u && u !== 'BİLİNMEYEN' && !users.includes(u)) users.push(u); }); let h = `<div class="custom-select-option" onclick="secCustomKullanici(this, '')">BİR KULLANICI SEÇİN...</div>`; users.forEach(u => h += `<div class="custom-select-option" onclick="secCustomKullanici(this, '${u}')">${u}</div>`); document.getElementById('options-logKullaniciSecici').innerHTML = h; } 
+            if (krt === 'kullanici') { wu.style.display = 'block'; document.getElementById('logKullaniciSecici').value = ''; const siralama = ["FAZLI ŞEN", "MUSTAFA TEMEL", "YASİN HASTÜRK", "ŞÜKRÜ YILMAZ", "KANİ KAVLAK", "KÖKSAL DUR", "TALHA ÇADIR", "AHMET SARIKAYA", "GÖKDENİZ BULUT", "BERAT KANAT", "SERHAT ÖZ", "SEMRA GENÇ", "YUNUS DOĞAN", "TUNAHAN ŞAHİN", "YUSUF DAĞ"]; let users = [...siralama]; const dbUsers = [...new Set(tumLoglar.map(l => kullaniciAdiGetir(l.kullanici)))]; dbUsers.forEach(u => { if(u && u !== 'BİLİNMEYEN' && !users.includes(u)) users.push(u); }); let h = `<div class="custom-select-option" onclick="secCustomKullanici(this, '')">BİR KULLANICI SEÇİN...</div>`; users.forEach(u => h += `<div class="custom-select-option" onclick="secCustomKullanici(this, '${u}')">${u}</div>`); document.getElementById('options-logKullaniciSecici').innerHTML = h; } 
             else if (krt === 'kategori') { wk.style.display = 'block'; document.getElementById('logKategoriSecici').value = ''; } 
             else if (krt === 'marka') { wm.style.display = 'block'; document.getElementById('logMarkaSecici').value = ''; } 
             else { k.style.display = 'block'; } logIciAra(); 
